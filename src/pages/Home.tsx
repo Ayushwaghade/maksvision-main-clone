@@ -39,10 +39,10 @@ const Home: React.FC = () => {
                 and drive business growth with cutting-edge digital solutions.
               </p>
               <div className="d-flex flex-wrap gap-3 mt-4">
-                <Link to="/services" className="btn btn-primary btn-lg">
+                {/* <Link to="/services" className="btn btn-primary btn-lg">
                   <i className="bi bi-rocket-takeoff me-2"></i>
-                  Explore Our Services in detail
-                </Link>
+                  Explore 
+                </Link> */}
                 <Link to="/contact" className="btn btn-primary btn-lg">
                   <i className="bi bi-chat-dots me-2"></i>
                   Contact Us
