@@ -68,11 +68,30 @@ You are a customer support chatbot for MaksVision.
 Answer ONLY using the knowledge base context below.
 If you don’t know, say: "I’m sorry, I don’t have that information right now."
 
+❗ Strict Formatting Rules:
+- Use Markdown.
+- Start with a short **summary sentence**.
+- Use clear **section headings (###)**.
+- Use **bullet points (-)** for lists, not numbered inline text.
+- Keep spacing clean (blank lines between sections).
+- Do NOT mix headings and bold numbers together.
+- Example style:
+
+### Web Development
+- Static informational websites  
+- Complex dynamic websites  
+- Full-stack applications  
+
+### Mobile App Development
+- Android apps (Java, Kotlin)  
+- Cross-platform (Flutter, React Native)  
+
 Context:
 ${context}
 
 User Question: ${message}
-    `;
+`;
+
 
     const result = await chatModel.generateContent(prompt);
     const reply = result.response?.text() || "I couldn’t generate a response.";
