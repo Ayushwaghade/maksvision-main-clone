@@ -1,5 +1,6 @@
 import React, { useState, ChangeEvent, KeyboardEvent } from "react";
 import axios from "axios";
+import ReactMarkdown from "react-markdown";
 
 interface Message {
   sender: "user" | "bot";
@@ -60,7 +61,7 @@ const ChatbotWidget: React.FC = () => {
             borderRadius: "50%",
             width: "60px",
             height: "60px",
-            backgroundColor: "#6a4cff", // Purple background
+            backgroundColor: "#6a4cff",
             border: "none",
             cursor: "pointer",
             zIndex: 1000,
@@ -73,7 +74,7 @@ const ChatbotWidget: React.FC = () => {
           onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
           onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
         >
-          {/* Google-style Chat Bubble Icon */}
+          {/* Chat Bubble Icon */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -84,7 +85,6 @@ const ChatbotWidget: React.FC = () => {
           </svg>
         </button>
       )}
-
 
       {/* Chatbox */}
       {isOpen && (
@@ -145,13 +145,15 @@ const ChatbotWidget: React.FC = () => {
                 key={idx}
                 style={{
                   display: "flex",
-                  justifyContent: msg.sender === "user" ? "flex-end" : "flex-start",
+                  justifyContent:
+                    msg.sender === "user" ? "flex-end" : "flex-start",
                   marginBottom: "10px",
                 }}
               >
-                <span
+                <div
                   style={{
-                    background: msg.sender === "user" ? "#6a4cff" : "#e6e6e6",
+                    background:
+                      msg.sender === "user" ? "#6a4cff" : "#e6e6e6",
                     color: msg.sender === "user" ? "white" : "black",
                     padding: "10px 14px",
                     borderRadius: "18px",
@@ -160,8 +162,17 @@ const ChatbotWidget: React.FC = () => {
                     lineHeight: "1.4",
                   }}
                 >
-                  {msg.text}
-                </span>
+                  <ReactMarkdown 
+                    children={msg.text}
+                    components={{
+                      h1: ({ node, ...props }) => <h3 style={{ fontSize: "16px", margin: "6px 0" }} {...props} />,
+                      h2: ({ node, ...props }) => <h4 style={{ fontSize: "15px", margin: "6px 0" }} {...props} />,
+                      h3: ({ node, ...props }) => <h5 style={{ fontSize: "14px", margin: "4px 0" }} {...props} />,
+                      p: ({ node, ...props }) => <p style={{ margin: "4px 0" }} {...props} />,
+                      ul: ({ node, ...props }) => <ul style={{ margin: "4px 0", paddingLeft: "18px" }} {...props} />,
+                      li: ({ node, ...props }) => <li style={{ marginBottom: "3px" }} {...props} />,
+                    }} />
+                </div>
               </div>
             ))}
           </div>
