@@ -149,8 +149,8 @@ const Services: React.FC = () => {
 
       {/* IT Services - Updated Background */}
      
-      <section className="py-5 bg-light bg-pattern text-dark">
-        <div className="container bg-light">
+      <section className="py-5 text-dark">
+        <div className="container">
           <div className="row mb-5">
             <div className="col-12 text-center scroll-animate">
               <h2 className="section-title display-5 fw-bold">
@@ -167,7 +167,7 @@ const Services: React.FC = () => {
           <div className="row">
             <div className="col-lg-4 mb-4 scroll-animate">
               <div className="card h-100 border-0 shadow-sm">
-                <div className="card-body p-4">
+                <div className="card-body p-4 bg-dark">
                   <div className="text-center mb-3">
                     <i className="fas fa-globe fa-2x" style={{ color: '#3c31d1ff' }}></i>
                   </div>
@@ -189,7 +189,7 @@ const Services: React.FC = () => {
 
             <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
               <div className="card h-100 border-0 shadow-sm">
-                <div className="card-body p-4">
+                <div className="card-body p-4 bg-dark">
                   <div className="text-center mb-3">
                     <i className="fas fa-database fa-2x" style={{ color: '#3c31d1ff' }}></i>
                   </div>
@@ -208,7 +208,7 @@ const Services: React.FC = () => {
 
             <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
               <div className="card h-100 border-0 shadow-sm">
-                <div className="card-body p-4">
+                <div className="card-body p-4 bg-dark">
                   <div className="text-center mb-3">
                     <i className="bi bi-search" style={{ fontSize: '2rem', color: '#3c31d1ff' }}></i>
                   </div>
@@ -320,21 +320,20 @@ const Services: React.FC = () => {
       </section>
 
       {/* Technologies We Use - Updated Background */}
-      <section className="py-5" style={{ backgroundColor: '#f8f9fa' }}>
-        <div className="container">
+      <section className="py-5">
+        <div className="container ">
           <div className="row">
             <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="section-title display-5 fw-bold text-dark">Technologies We Use</h2>
-              <p className="lead text-muted">
+              <h4 >
                 Cutting-edge tools and frameworks for modern solutions
-              </p>
+              </h4>
             </div>
           </div>
 
-          <div className="row">
+          <div className="row ">
             <div className="col-lg-3 col-md-6 mb-4 scroll-animate">
               <div className="card border-0 shadow-sm text-center h-100">
-                <div className="card-body p-4">
+                <div className="card-body p-4 bg-dark">
                   <i className="bi bi-code-slash display-4 text-primary mb-3"></i>
                   <h5 className="fw-bold text-dark">Frontend</h5>
                   <div className="mt-3">
@@ -349,7 +348,7 @@ const Services: React.FC = () => {
 
             <div className="col-lg-3 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
               <div className="card border-0 shadow-sm text-center h-100">
-                <div className="card-body p-4">
+                <div className="card-body p-4 bg-dark">
                   <i className="bi bi-server display-4 text-success mb-3"></i>
                   <h5 className="fw-bold text-dark">Backend</h5>
                   <div className="mt-3">
@@ -364,7 +363,7 @@ const Services: React.FC = () => {
 
             <div className="col-lg-3 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
               <div className="card border-0 shadow-sm text-center h-100">
-                <div className="card-body p-4">
+                <div className="card-body p-4 bg-dark">
                   <i className="bi bi-database display-4 text-warning mb-3"></i>
                   <h5 className="fw-bold text-dark">Database</h5>
                   <div className="mt-3">
@@ -378,7 +377,7 @@ const Services: React.FC = () => {
 
             <div className="col-lg-3 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.6s' }}>
               <div className="card border-0 shadow-sm text-center h-100">
-                <div className="card-body p-4">
+                <div className="card-body p-4 bg-dark">
                   <i className="bi bi-cloud display-4 text-info mb-3"></i>
                   <h5 className="fw-bold text-dark">Cloud & DevOps</h5>
                   <div className="mt-3">
@@ -404,13 +403,13 @@ const Services: React.FC = () => {
                 Let's discuss your project and find the perfect solution for your needs
               </p>
               <div className="d-flex justify-content-center gap-3 flex-wrap">
-                <Link to="/contact" className="btn btn-light btn-lg">
+                <Link to="/contact" className="btn btn-dark btn-lg">
                   <i className="bi bi-chat-dots me-2"></i>
                   Get a Quote
                 </Link>
                 <a
                   href="mailto:maksvisionofficial@gmail.com"
-                  className="btn btn-outline-light btn-lg"
+                  className="btn btn-outline-grey btn-lg"
                 >
                   <i className="bi bi-envelope me-2"></i>
                   Email Us

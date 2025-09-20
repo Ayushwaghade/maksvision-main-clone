@@ -186,7 +186,7 @@ body {
 .service-page-dark span,
 .service-page-dark a,
 .service-page-dark .lead {
-  color: #f0f2f7 !important;
+  color: #e9edf7 !important;
 }
 
 /* Lists */
@@ -212,7 +212,7 @@ body {
 .service-page-dark .text-muted,
 .service-page-dark .text-dark,
 .service-page-dark .text-light {
-  color: #13161ae7 !important;
+  color: #959aa3 !important;
 }
 
 /* Icons inside cards */
