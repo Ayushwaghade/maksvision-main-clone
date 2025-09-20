@@ -19,7 +19,7 @@ const Header: React.FC = () => {
       <div className="container">
         <Link className="navbar-brand d-flex align-items-center" to="/">
           <img src={logo} alt="logo" />
-          MaksVision Edu tech nd IT services
+          MaksVision
         </Link>
 
         <button
