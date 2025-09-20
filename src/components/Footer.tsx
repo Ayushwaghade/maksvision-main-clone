@@ -14,6 +14,20 @@ const Footer: React.FC = () => {
             <p className="text-light">
               Shaping Tomorrow with Clear Vision
             </p>
+             <div className="social-links mt-3">
+              <a href="https://www.linkedin.com/company/maskvision-edutech-it-servises" className="me-3" target="_blank" rel="noopener noreferrer">
+                <i className="bi bi-linkedin fs-5"></i>
+              </a>
+              <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=CllgCKCDkjzZJDQnbGQTBsNbmGWjhtrRQlxsJLrPqDJLTwwTjJGbHlqrzszQdQTrxhxscKjnpvq" className="me-3" target="_blank" rel="noopener noreferrer">
+                <i className="bi bi-envelope-fill fs-5"></i>
+              </a>
+              <a href="https://www.instagram.com/maksvisionofficial/profilecard/?igsh=NzY4M3Eya2syZ3Q0" className="me-3" target="_blank" rel="noopener noreferrer">
+                <i className="bi bi-instagram fs-5"></i>
+              </a>
+              <a href="https://wa.me/919156333691" className="me-3" target="_blank" rel="noopener noreferrer">
+                <i className="bi bi-whatsapp fs-5"></i>
+              </a>
+            </div>
           </div>
 
           <div className="col-lg-2 col-md-6 mb-4">
@@ -74,20 +88,7 @@ const Footer: React.FC = () => {
               </li>
             </ul>
 
-            <div className="social-links mt-3">
-              <a href="https://www.linkedin.com/company/maskvision-edutech-it-servises" className="me-3" target="_blank" rel="noopener noreferrer">
-                <i className="bi bi-linkedin fs-5"></i>
-              </a>
-              <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=CllgCKCDkjzZJDQnbGQTBsNbmGWjhtrRQlxsJLrPqDJLTwwTjJGbHlqrzszQdQTrxhxscKjnpvq" className="me-3" target="_blank" rel="noopener noreferrer">
-                <i className="bi bi-envelope-fill fs-5"></i>
-              </a>
-              <a href="https://www.instagram.com/maksvisionofficial/profilecard/?igsh=NzY4M3Eya2syZ3Q0" className="me-3" target="_blank" rel="noopener noreferrer">
-                <i className="bi bi-instagram fs-5"></i>
-              </a>
-              <a href="https://wa.me/919156333691" className="me-3" target="_blank" rel="noopener noreferrer">
-                <i className="bi bi-whatsapp fs-5"></i>
-              </a>
-            </div>
+           
           </div>
         </div>
 
