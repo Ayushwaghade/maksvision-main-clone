@@ -9,6 +9,8 @@ import Gallery from './pages/Gallery';
 import OurWork from "./pages/OurWork";
 import Contact from './pages/Contact';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+
 
 function App() {
   return (
