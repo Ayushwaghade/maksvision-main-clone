@@ -1,467 +1,242 @@
-import React, { useState, useEffect } from 'react';
-import emailjs from '@emailjs/browser';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 
-const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate');
-        }
-      });
-    }, observerOptions);
-
-    const animateElements = document.querySelectorAll('.scroll-animate');
-    animateElements.forEach(el => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    const { name, email, message } = formData;
-
-    try {
-      const serviceID = import.meta.env.VITE_SERVICE_ID_EMAILJS;
-      const templateID = import.meta.env.VITE_TEMPLATE_ID_EMAILJS;
-      const publicKey = import.meta.env.VITE_PUBLIC_KEY_EMAILJS;
-
-
-      await emailjs.send(serviceID, templateID, {
-        title: 'Contact Us',
-        name,
-        email,
-        message
-      }, publicKey);
-
-      alert('Thank you for your message! We will get back to you soon.');
-      setFormData({ name: '', email: '', message: '' });
-    } catch (error) {
-      console.error('Email sending error:', error);
-      alert('Failed to send message. Please try again later.');
-    }
-
-    setIsSubmitting(false);
-  };
-
-  useEffect(() => {
-    // Add scroll animation
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate');
-        }
-      });
-    }, observerOptions);
-
-    const animateElements = document.querySelectorAll('.scroll-animate');
-    animateElements.forEach(el => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
+const Contact = () => {
   return (
-    <div>
-      {/* Contact Header */}
-      <section className="py-5 bg-primary text-white">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-8 text-center animate-slide-in-top">
-              <h1 className="display-3 fw-bold mb-4">Contact Us</h1>
-              <p className="lead">
-                Get in touch with our team to discuss your project
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Content */}
-      <section className="py-5">
-        <div className="container">
-          <div className="row">
+    <div className="min-h-screen">
+      {/* Contact Section */}
+      <section className="py-16 px-4">
+        <div className="container mx-auto">
+          <div className="grid md:grid-cols-2 gap-12">
             {/* Contact Form */}
-            <div className="col-lg-8 mb-5 scroll-animate">
-              <div className="contact-form">
-                <h3 className="fw-bold mb-4">
-                  <i className="bi bi-send me-2 text-primary"></i>
-                  Send us a Message
-                </h3>
-                <form onSubmit={handleSubmit}>
-                  <div className="row">
-                    <div className="col-md-6 mb-3">
-                      <label htmlFor="name" className="form-label fw-semibold">
-                        Full Name <span className="text-danger">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleInputChange}
-                        required
-                        placeholder="Enter your full name"
-                      />
-                    </div>
-                    <div className="col-md-6 mb-3">
-                      <label htmlFor="email" className="form-label fw-semibold">
-                        Email Address <span className="text-danger">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        className="form-control"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        required
-                        placeholder="Enter your email address"
-                      />
-                    </div>
-                  </div>
-                  <div className="mb-4">
-                    <label htmlFor="message" className="form-label fw-semibold">
-                      Message <span className="text-danger">*</span>
+            <Card className="p-8 border-0 shadow-lg">
+              <CardContent className="pt-0">
+                <div className="flex items-center mb-6">
+                  <MessageCircle className="w-6 h-6 text-brand-blue mr-3" />
+                  <h2 className="text-2xl font-bold">Send us a Message</h2>
+                </div>
+                
+                <form className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">
+                      Full Name <span className="text-red-500">*</span>
                     </label>
-                    <textarea
-                      className="form-control"
-                      id="message"
-                      name="message"
-                      rows={6}
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      required
-                      placeholder="Tell us about your project or requirements..."
-                    ></textarea>
+                    <Input 
+                      placeholder="Enter your full name" 
+                      className="w-full"
+                    />
                   </div>
-                  <button
-                    type="submit"
-                    className="btn btn-primary btn-lg"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <span className="loading-animation me-2"></span>
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <i className="bi bi-send me-2"></i>
-                        Send Message
-                      </>
-                    )}
-                  </button>
+                  
+                  <div>
+                    <label className="block text-sm font-medium mb-2">
+                      Email Address <span className="text-red-500">*</span>
+                    </label>
+                    <Input 
+                      type="email" 
+                      placeholder="Enter your email address" 
+                      className="w-full"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium mb-2">
+                      Message <span className="text-red-500">*</span>
+                    </label>
+                    <Textarea 
+                      placeholder="Tell us about your project or requirements..." 
+                      className="w-full min-h-[120px]"
+                    />
+                  </div>
+                  
+                  <Button className="w-full bg-brand-blue hover:bg-brand-blue/90">
+                    📩 Send Message
+                  </Button>
                 </form>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
 
-            {/* Contact Information */}
-            <div className="col-lg-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="card service-card border-0">
-                <div className="card-body p-4">
-                  <h4 className="card-title fw-bold mb-4">
-                    <i className="bi bi-telephone-fill me-2 text-primary"></i>
-                    Get in Touch
-                  </h4>
-
-                  <div className="contact-item mb-4">
-                    <div className="d-flex align-items-start">
-                      <div className="rounded-circle bg-primary bg-opacity-10 p-3 me-3">
-                        <i className="bi bi-envelope text-primary fs-5"></i>
-                      </div>
-                      <div>
-                        <h6 className="mb-1 fw-bold">Email</h6>
-                        <p className="text-muted mb-0">
-                          <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=CllgCKCDkjzZJDQnbGQTBsNbmGWjhtrRQlxsJLrPqDJLTwwTjJGbHlqrzszQdQTrxhxscKjnpvq" className="text-decoration-none">
-                            maksvisionofficial@gmail.com
-                          </a>
-                        </p>
-                      </div>
-                    </div>
+            {/* Contact Info */}
+            <div>
+              <h2 className="text-2xl font-bold mb-6">📞 Get in Touch</h2>
+              
+              <div className="space-y-6">
+                <div className="flex items-start">
+                  <div className="w-12 h-12 bg-slate-600 rounded-lg flex items-center justify-center mr-4">
+                    <Mail className="w-6 h-6 text-white" />
                   </div>
-
-                  <div className="contact-item mb-4">
-                    <div className="d-flex align-items-start">
-                      <div className="rounded-circle bg-success bg-opacity-10 p-3 me-3">
-                        <i className="bi bi-telephone text-success fs-5"></i>
-                      </div>
-                      <div>
-                        <h6 className="mb-1 fw-bold">Phone</h6>
-                        <p className="text-muted mb-0">
-                          <a href="tel:+919156333691" className="text-decoration-none">
-                            +91 9156333691
-                          </a>
-                        </p>
-                      </div>
-                    </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">Email</h3>
+                    <p className="text-slate-600">maksvisionofficial@gmail.com</p>
                   </div>
-
-                  <div className="contact-item mb-4">
-                    <div className="d-flex align-items-start">
-                      <div className="rounded-circle bg-warning bg-opacity-10 p-3 me-3">
-                        <i className="bi bi-geo-alt text-warning fs-5"></i>
-                      </div>
-                      <div>
-                        <h6 className="mb-1 fw-bold">Office</h6>
-                        <p className="text-muted mb-0">
-                          Khamgaon, Maharashtra, India
-                        </p>
-                      </div>
-                    </div>
+                </div>
+                
+                <div className="flex items-start">
+                  <div className="w-12 h-12 bg-slate-600 rounded-lg flex items-center justify-center mr-4">
+                    <Phone className="w-6 h-6 text-white" />
                   </div>
-
-
-
-                  <hr />
-
-                  <div className="social-links">
-                    <h6 className="mb-3 fw-bold">Connect with Us</h6>
-                    <div className="d-flex gap-1">
-                      <a href="https://www.linkedin.com/company/maskvision-edutech-it-servises" className="text-decoration-none">
-                        <i className="bi bi-linkedin fs-4"></i>
-                      </a>
-                      <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=CllgCKCDkjzZJDQnbGQTBsNbmGWjhtrRQlxsJLrPqDJLTwwTjJGbHlqrzszQdQTrxhxscKjnpvq" className="text-decoration-none">
-                        <i className="bi bi-envelope-fill fs-5"></i>
-                      </a>
-                      <a href="https://www.instagram.com/maksvisionofficial/profilecard/?igsh=NzY4M3Eya2syZ3Q0" className="text-decoration-none">
-                        <i className="bi bi-instagram fs-5"></i>
-                      </a>
-                      <a href="https://wa.me/919156333691"
-                        target="_blank"
-                        rel="noopener noreferrer" className="text-decoration-none">
-                        <i className="bi bi-whatsapp fs-5"></i>
-                      </a>
-                    </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">Phone</h3>
+                    <p className="text-slate-600">+91 9165533691</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start">
+                  <div className="w-12 h-12 bg-slate-600 rounded-lg flex items-center justify-center mr-4">
+                    <MapPin className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">Office</h3>
+                    <p className="text-slate-600">Khamgaon, Maharashtra, India</p>
                   </div>
                 </div>
               </div>
-
-              {/* WhatsApp Button */}
-              <div className="mt-4">
-                <a
-                  href="https://wa.me/919156333691"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-success btn-lg w-100"
-                >
-                  <i className="bi bi-whatsapp me-2"></i>
-                  Chat on WhatsApp
-                </a>
+              
+              <div className="mt-8">
+                <h3 className="font-semibold mb-4">Connect with Us</h3>
+                <div className="flex space-x-4">
+                  <div className="w-10 h-10 bg-slate-600 rounded-lg flex items-center justify-center hover:bg-slate-700 transition-colors cursor-pointer">
+                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                  </div>
+                  <div className="w-10 h-10 bg-slate-600 rounded-lg flex items-center justify-center hover:bg-slate-700 transition-colors cursor-pointer">
+                    <Mail className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="w-10 h-10 bg-slate-600 rounded-lg flex items-center justify-center hover:bg-slate-700 transition-colors cursor-pointer">
+                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.748.099.12.112.22.085.342-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.754-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/>
+                    </svg>
+                  </div>
+                  <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center hover:bg-green-700 transition-colors cursor-pointer">
+                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                    </svg>
+                  </div>
+                </div>
               </div>
+              
+              <Button className="mt-8 bg-green-500 hover:bg-green-600 text-white w-full">
+                💬 Chat on WhatsApp
+              </Button>
             </div>
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="py-5 bg-light bg-pattern">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="section-title display-5 fw-bold">Frequently Asked Questions</h2>
-              <p className="lead text-muted">Common questions about our services</p>
-            </div>
+      <section className="py-16 px-4 bg-gray-900">
+        <div className="container mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold mb-4 text-white">Common questions about our services</h2>
           </div>
 
-          <div className="row justify-content-center">
-            <div className="col-lg-10">
-              <div className="accordion" id="faqAccordion">
-                <div className="accordion-item border-0 mb-3 scroll-animate">
-                  <h2 className="accordion-header">
-                    <button
-                      className="accordion-button fw-semibold"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#faq1"
-                    >
-                      <i className="bi bi-clock me-2 text-primary"></i>
-                      How long does it take to complete a project?
-                    </button>
-                  </h2>
-                  <div id="faq1" className="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                    <div className="accordion-body">
-                      Project timelines vary based on complexity and requirements. Typically, small projects take 1-2 weeks, while advanced solutions or full scale systems can take 4-8 weeks. We always discuss and finalise timelines before starting.
-                    </div>
-                  </div>
-                </div>
+          <div className="max-w-4xl mx-auto">
+            <Accordion type="single" collapsible className="space-y-4">
+              <AccordionItem value="item-1" className="bg-gray-800 border-0 rounded-lg px-6">
+                <AccordionTrigger className="text-left hover:no-underline text-white">
+                  <span className="flex items-center">
+                    <span className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mr-4 text-white font-semibold text-sm">1</span>
+                    What services do you offer?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-300 pt-4 ml-12">
+                  We offer comprehensive web development, mobile app development, UI/UX design, digital marketing, 
+                  and custom software solutions to help businesses grow and succeed in the digital world.
+                </AccordionContent>
+              </AccordionItem>
 
-                <div className="accordion-item border-0 mb-3 scroll-animate" style={{ animationDelay: '0.1s' }}>
-                  <h2 className="accordion-header">
-                    <button
-                      className="accordion-button collapsed fw-semibold"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#faq2"
-                    >
-                      <i className="bi bi-headset me-2 text-success"></i>
-                      Do you provide ongoing support after project completion?
-                    </button>
-                  </h2>
-                  <div id="faq2" className="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div className="accordion-body">
-                      Yes, we offer full post-project support and maintenance packages to ensure smooth performance, resolve issues, and implement future updates as needed.
-                    </div>
-                  </div>
-                </div>
+              <AccordionItem value="item-2" className="bg-gray-800 border-0 rounded-lg px-6">
+                <AccordionTrigger className="text-left hover:no-underline text-white">
+                  <span className="flex items-center">
+                    <span className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center mr-4 text-white font-semibold text-sm">2</span>
+                    How long does a typical project take?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-300 pt-4 ml-12">
+                  Project timelines vary based on complexity and requirements. Small projects typically take 1-2 weeks, 
+                  medium projects 2-4 weeks, and larger enterprise solutions can take 6-12 weeks. We provide detailed 
+                  timelines during our initial consultation.
+                </AccordionContent>
+              </AccordionItem>
 
-                <div className="accordion-item border-0 mb-3 scroll-animate" style={{ animationDelay: '0.2s' }}>
-                  <h2 className="accordion-header">
-                    <button
-                      className="accordion-button collapsed fw-semibold"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#faq3"
-                    >
-                      <i className="bi bi-code-slash me-2 text-warning"></i>
-                      What technologies do you work with?
-                    </button>
-                  </h2>
-                  <div id="faq3" className="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div className="accordion-body">
-                      We work with a wide range of modern technologies, including:
-                      Web: HTML, CSS, JavaScript, React, Node.js, PHP,etc...
-                      Mobile: Flutter, Android (Java/Kotlin).
-                      Data & AI: Python, TensorFlow, Machine Learning frameworks.
-                      Cloud & DevOps: AWS, Firebase, GitHub Actions, CI/CD tools.
-                    </div>
-                  </div>
-                </div>
+              <AccordionItem value="item-3" className="bg-gray-800 border-0 rounded-lg px-6">
+                <AccordionTrigger className="text-left hover:no-underline text-white">
+                  <span className="flex items-center">
+                    <span className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center mr-4 text-white font-semibold text-sm">3</span>
+                    Do you provide ongoing support and maintenance?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-300 pt-4 ml-12">
+                  Yes, we offer comprehensive post-launch support including regular updates, security patches, 
+                  bug fixes, and technical assistance. We provide various maintenance packages to suit different needs and budgets.
+                </AccordionContent>
+              </AccordionItem>
 
-                <div className="accordion-item border-0 mb-3 scroll-animate" style={{ animationDelay: '0.3s' }}>
-                  <h2 className="accordion-header">
-                    <button
-                      className="accordion-button collapsed fw-semibold"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#faq4"
-                    >
-                      <i className="bi bi-people me-2 text-info"></i>
-                      Can you work with our existing team?
-                    </button>
-                  </h2>
-                  <div id="faq4" className="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div className="accordion-body">
-                      Absolutely. We collaborate seamlessly with in-house teams to integrate solutions, share expertise, and ensure project success aligned with your goals.
-                    </div>
-                  </div>
-                </div>
+              <AccordionItem value="item-4" className="bg-gray-800 border-0 rounded-lg px-6">
+                <AccordionTrigger className="text-left hover:no-underline text-white">
+                  <span className="flex items-center">
+                    <span className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center mr-4 text-white font-semibold text-sm">4</span>
+                    What technologies do you work with?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-300 pt-4 ml-12">
+                  We work with cutting-edge technologies including React, Next.js, Node.js, Python, MongoDB, PostgreSQL, 
+                  AWS, Google Cloud, and modern design tools like Figma. We stay updated with the latest industry trends.
+                </AccordionContent>
+              </AccordionItem>
 
-                <div className="accordion-item border-0 mb-3 scroll-animate" style={{ animationDelay: '0.4s' }}>
-                  <h2 className="accordion-header">
-                    <button
-                      className="accordion-button collapsed fw-semibold"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#faq5"
-                    >
-                      <i className="bi bi-currency-dollar me-2 text-danger"></i>
-                      How do you handle pricing and payments?
-                    </button>
-                  </h2>
-                  <div id="faq5" className="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div className="accordion-body">
-                      Our pricing is transparent and project-based. After understanding your requirements, we provide a clear quotation with no hidden costs. Payments are structured in milestones for your convenience and trust.
-                    </div>
-                  </div>
-                </div>
+              <AccordionItem value="item-5" className="bg-gray-800 border-0 rounded-lg px-6">
+                <AccordionTrigger className="text-left hover:no-underline text-white">
+                  <span className="flex items-center">
+                    <span className="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center mr-4 text-white font-semibold text-sm">5</span>
+                    How do you ensure project quality?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-300 pt-4 ml-12">
+                  We follow strict quality assurance processes including code reviews, automated testing, 
+                  performance optimization, and thorough testing across multiple devices and browsers before deployment.
+                </AccordionContent>
+              </AccordionItem>
 
-                <div className="accordion-item border-0 mb-3 scroll-animate" style={{ animationDelay: '0.4s' }}>
-                  <h2 className="accordion-header">
-                    <button
-                      className="accordion-button collapsed fw-semibold"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#faqCustomSolutions"
-                    >
-                      <i className="bi bi-lightbulb me-2 text-warning"></i>
-                      Can you develop customised solutions for unique needs?
-                    </button>
-                  </h2>
-                  <div id="faqCustomSolutions" className="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div className="accordion-body">
-                      Absolutely. We specialise in creating tailored solutions to meet your specific requirements and challenges.
-                    </div>
-                  </div>
-                </div>
-
-                <div className="accordion-item border-0 mb-3 scroll-animate" style={{ animationDelay: '0.4s' }}>
-                  <h2 className="accordion-header">
-                    <button
-                      className="accordion-button collapsed fw-semibold"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#faqTraining"
-                    >
-                      <i className="bi bi-tools me-2 text-primary"></i>
-
-                      Do you provide training for implemented solutions?
-                    </button>
-                  </h2>
-                  <div id="faqTraining" className="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div className="accordion-body">
-                      Definitely. We offer detailed user training sessions and documentation so your team can confidently use and manage the solutions we develop.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+              <AccordionItem value="item-6" className="bg-gray-800 border-0 rounded-lg px-6">
+                <AccordionTrigger className="text-left hover:no-underline text-white">
+                  <span className="flex items-center">
+                    <span className="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center mr-4 text-white font-semibold text-sm">6</span>
+                    Do you provide training and documentation?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-300 pt-4 ml-12">
+                  Absolutely! We provide comprehensive training sessions for your team and detailed documentation 
+                  to ensure you can effectively manage and update your digital solutions independently.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-5 bg-primary text-white">
-        <div className="container text-center scroll-animate">
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              <h2 className="display-5 fw-bold mb-4">Ready to Start Your Project?</h2>
-              <p className="lead mb-5">
-                Let's discuss how we can help bring your vision to life with innovative technology solutions
-              </p>
-              <div className="d-flex justify-content-center gap-3 flex-wrap">
-                <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=CllgCKCDkjzZJDQnbGQTBsNbmGWjhtrRQlxsJLrPqDJLTwwTjJGbHlqrzszQdQTrxhxscKjnpvq" className="btn btn-light btn-lg">
-                  <i className="bi bi-envelope me-2"></i>
-                  Email Us Now
-                </a>
-                <a href="tel:+919156333691" className="btn btn-primary btn-lg">
-                  <i className="bi bi-telephone me-2"></i>
-                  Call Us
-                </a>
-                <a href="https://wa.me/919156333691" target="_blank" rel="noopener noreferrer" className="btn btn-success btn-lg">
-                  <i className="bi bi-whatsapp me-2"></i>
-                  WhatsApp
-                </a>
-              </div>
-            </div>
+      {/* Final CTA Section */}
+      <section className="py-16 px-4 bg-gradient-to-r from-brand-blue to-brand-purple text-white">
+        <div className="container mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-4">Ready to Start Your Project?</h2>
+          <p className="text-xl mb-8 max-w-2xl mx-auto text-white/90">
+            Let's discuss how we can help bring your vision to life with innovative technology
+            solutions
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" variant="secondary" className="bg-white text-brand-blue hover:bg-white/90">
+              📧 Email Us Now
+            </Button>
+            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+              📞 Call Us
+            </Button>
+            <Button size="lg" className="bg-green-500 hover:bg-green-600 border-green-500">
+              💬 WhatsApp
+            </Button>
           </div>
         </div>
       </section>
