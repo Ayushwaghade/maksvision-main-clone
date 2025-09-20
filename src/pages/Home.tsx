@@ -1,308 +1,239 @@
-import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Monitor, Smartphone, Settings, Users, Target, Lightbulb, Code, Database, Globe, ArrowRight, Check } from "lucide-react";
 
-const Home: React.FC = () => {
-  useEffect(() => {
-    // Add scroll animation
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate');
-        }
-      });
-    }, observerOptions);
-
-    const animateElements = document.querySelectorAll('.scroll-animate');
-    animateElements.forEach(el => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
+const Home = () => {
   return (
-    <div>
+    <div className="min-h-screen bg-brand-navy">
       {/* Hero Section */}
-      <section className="hero-section d-flex align-items-center">
-        <div className="container hero-content">
-          <div className="row align-items-center">
-            <div className="col-lg-6 animate-fade-in-left">
-              <h1 className="hero-title">
-                Shaping Tommorow with clear Vision
-              </h1>
-              <p className="hero-subtitle">
-                At Maksvision, we bridge the gap between education and technology,
-                providing innovative solutions that transform learning experiences
-                and drive business growth with cutting-edge digital solutions.
-              </p>
-              <div className="d-flex flex-wrap gap-3 mt-4">
-                <Link to="/services" className="btn btn-primary btn-lg">
-                  <i className="bi bi-rocket-takeoff me-2"></i>
-                  Explore Our Services in detail
-                </Link>
-                <Link to="/contact" className="btn btn-primary btn-lg">
-                  <i className="bi bi-chat-dots me-2"></i>
-                  Contact Us
-                </Link>
-              </div>
-            </div>
-            <div className="col-lg-6 text-center animate-fade-in-right">
-              <div className="hero-image mt-5 mt-lg-0">
-                <div className="animate-float">
-                  <i className="bi bi-laptop display-1 text-white mb-4"></i>
-                </div>
-                <div className="row mt-4">
-                  <div className="col-4">
-                    <div className="animate-float">
-                      <i className="bi bi-book display-4 text-white opacity-75"></i>
-                    </div>
-                  </div>
-                  <div className="col-4">
-                    <div className="animate-float" style={{ animationDelay: '1s' }}>
-                      <i className="bi bi-code-slash display-4 text-white opacity-75"></i>
-                    </div>
-                  </div>
-                  <div className="col-4">
-                    <div className="animate-float" style={{ animationDelay: '0.5s' }}>
-                      <i className="bi bi-gear display-4 text-white opacity-75"></i>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section className="py-5 bg-pattern">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-10 text-center scroll-animate">
-              <h2 className="section-title display-5 fw-bold">
-                About <span className="gradient-text">MaksVision</span>
-              </h2>
-              <p className="lead text-muted mb-5">
-                We are a forward-thinking company specializing in educational technology
-                and IT services. Our mission is to empower institutions and businesses
-                with cutting-edge solutions that enhance learning outcomes and operational efficiency.
-              </p>
-              <div className="row">
-                <div className="col-md-4 mb-4 scroll-animate">
-                  <div className="card service-card h-100">
-                    <div className="feature-item">
-                      <i className="bi bi-award feature-icon"></i>
-                      <h5 className="fw-bold">Excellence</h5>
-                      <p className="text-muted">Delivering top-quality solutions with attention to detail</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-md-4 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-                  <div className="card service-card h-100">
-                    <div className="feature-item">
-                      <i className="bi bi-lightbulb feature-icon"></i>
-                      <h5 className="fw-bold">Innovation</h5>
-                      <p className="text-muted">Cutting-edge technology and creative problem-solving</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-md-4 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
-                  <div className="card service-card h-100">
-                    <div className="feature-item">
-                      <i className="bi bi-people feature-icon"></i>
-                      <h5 className="fw-bold">Partnership</h5>
-                      <p className="text-muted">Building lasting relationships with our clients</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Overview */}
-      <section className="py-5 bg-light">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="section-title display-5 fw-bold">Our Core Services</h2>
-              <p className="lead text-muted">
-                Comprehensive solutions for education and technology needs
-              </p>
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-lg-6 mb-4 scroll-animate">
-              <div className="card service-card h-100">
-                <div className="card-body text-center p-5">
-                  <i className="bi bi-mortarboard service-icon"></i>
-                  <h3 className="card-title fw-bold mb-3">TechEd Solutions</h3>
-                  <p className="card-text text-muted mb-4">
-                    Empowering students and institutions through hands-on workshops, expert-led seminars, and personalized academic project support designed to boost practical skills and real world learning.
-                  </p>
-                  <ul className="list-unstyled text-start mb-4">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Technical Workshops & Training Sessions
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Industry-Relevant Seminars & Expert Talks
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Personal project guidance
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Hands-On Skill Development Programs
-                    </li>
-                  </ul>
-                  <Link to="/services" className="btn btn-outline-primary">
-                    <i className="bi bi-arrow-right me-2"></i>
-                    Learn More
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-6 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="card service-card h-100">
-                <div className="card-body text-center p-5">
-                  <i className="bi bi-laptop service-icon"></i>
-                  <h3 className="card-title fw-bold mb-3">IT Services</h3>
-                  <p className="card-text text-muted mb-4">
-                    We offer comprehensive IT solutions, including modern web development, custom software applications, and expert technology consulting — all tailored to meet your business goals and drive digital growth.
-                  </p>
-                  <ul className="list-unstyled text-start mb-4">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Website & App Development
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Software Solutions
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Tech Consulting
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Digital Transformation
-                    </li>
-                  </ul>
-                  <Link to="/services" className="btn btn-outline-primary">
-                    <i className="bi bi-arrow-right me-2"></i>
-                    Learn More
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="py-5">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="section-title display-5 fw-bold">
-                Why Choose <span className="gradient-text">Maksvision</span>?
-              </h2>
-              <p className="lead text-muted">Three core principles that set us apart</p>
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-lg-4 mb-4 scroll-animate">
-              <div className="feature-item">
-                <i className="bi bi-currency-dollar feature-icon"></i>
-                <h4 className="fw-bold mb-3">Affordable</h4>
-                <p className="text-muted">
-                  Cost-effective solutions that deliver maximum value
-                  without compromising on quality. We believe great
-                  technology should be accessible to everyone.
+      <section className="relative min-h-screen flex items-center px-4">
+        <div className="container mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div className="space-y-8">
+              <div className="space-y-6">
+                <h1 className="text-5xl md:text-7xl font-bold leading-tight">
+                  <span className="text-foreground">Providing The Best</span>
+                  <br />
+                  <span className="text-brand-purple">Services</span>
+                  <span className="text-foreground"> & </span>
+                  <span className="text-brand-blue">IT Solutions</span>
+                </h1>
+                <p className="text-xl text-muted-foreground max-w-lg leading-relaxed">
+                  We specialize in delivering innovative technology solutions that drive business growth and educational excellence through cutting-edge development and strategic consulting.
                 </p>
-                <div className="mt-4">
-                  <span className="badge bg-primary me-1">Transparent Pricing</span>
-                  <span className="badge bg-primary me-2">No Hidden Costs</span>
-                  <span className="badge bg-primary">Flexible Plans</span>
-                </div>
+              </div>
+              
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" className="bg-brand-purple hover:bg-brand-purple/90 text-white">
+                  Get Started
+                  <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+                <Button size="lg" variant="outline" className="border-muted text-foreground hover:bg-muted/10">
+                  Learn More
+                </Button>
               </div>
             </div>
-
-            <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="feature-item">
-                <i className="bi bi-lightbulb feature-icon"></i>
-                <h4 className="fw-bold mb-3">Innovative</h4>
-                <p className="text-muted">
-                  Cutting-edge technology and creative approaches
-                  to solve complex challenges. We stay ahead of
-                  trends to deliver future-ready solutions.
-                </p>
-                <div className="mt-4">
-                  <span className="badge bg-primary me-2">Latest Tech</span>
-                  <span className="badge bg-primary me-2">Creative Solutions</span>
-                  <span className="badge bg-primary">Future-Ready</span>
+            
+            {/* Right Content - Hero Visual */}
+            <div className="relative">
+              <div className="relative bg-gradient-to-br from-brand-card to-brand-navy rounded-2xl p-8 shadow-elegant">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-brand-purple/20 rounded-xl p-6 text-center">
+                    <Monitor className="w-8 h-8 text-brand-purple mx-auto mb-3" />
+                    <p className="text-sm font-medium">Web Development</p>
+                  </div>
+                  <div className="bg-brand-blue/20 rounded-xl p-6 text-center">
+                    <Database className="w-8 h-8 text-brand-blue mx-auto mb-3" />
+                    <p className="text-sm font-medium">Backend Systems</p>
+                  </div>
+                  <div className="bg-brand-accent/20 rounded-xl p-6 text-center">
+                    <Globe className="w-8 h-8 text-brand-accent mx-auto mb-3" />
+                    <p className="text-sm font-medium">Cloud Solutions</p>
+                  </div>
+                  <div className="bg-brand-purple/20 rounded-xl p-6 text-center">
+                    <Code className="w-8 h-8 text-brand-purple mx-auto mb-3" />
+                    <p className="text-sm font-medium">Custom Software</p>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
-              <div className="feature-item">
-                <i className="bi bi-arrows-expand feature-icon"></i>
-                <h4 className="fw-bold mb-3">Scalable</h4>
-                <p className="text-muted">
-                  Future-ready solutions that grow with your
-                  business and adapt to changing needs. Built
-                  for performance and expansion.
-                </p>
-                <div className="mt-5">
-                  <span className="badge bg-primary me-2">Modular Design</span>
-                  <span className="badge bg-primary me-2">Easy Upgrades</span>
-                  <span className="badge bg-primary">High Performance</span>
-                </div>
-              </div>
+              
+              {/* Floating Elements */}
+              <div className="absolute -top-4 -right-4 w-20 h-20 bg-brand-purple/20 rounded-full blur-xl"></div>
+              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-brand-blue/20 rounded-full blur-xl"></div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Services Section */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              <span className="text-foreground">Services We</span> <span className="text-brand-purple">Offer</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Comprehensive solutions designed to accelerate your digital transformation and educational objectives
+            </p>
+          </div>
 
+          {/* Services Grid */}
+          <div className="grid md:grid-cols-3 gap-8 mb-16">
+            <Card className="bg-brand-card border-0 p-8 shadow-card hover:shadow-elegant transition-all duration-300 group">
+              <CardContent className="pt-0">
+                <div className="w-16 h-16 bg-brand-purple/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Monitor className="w-8 h-8 text-brand-purple" />
+                </div>
+                <h3 className="text-xl font-bold mb-4 text-foreground">Web Development</h3>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  Modern, responsive websites and web applications built with the latest technologies and best practices.
+                </p>
+                <ul className="space-y-2 mb-6">
+                  <li className="flex items-center text-sm">
+                    <Check className="w-4 h-4 text-brand-purple mr-2" />
+                    <span>React & Next.js Development</span>
+                  </li>
+                  <li className="flex items-center text-sm">
+                    <Check className="w-4 h-4 text-brand-purple mr-2" />
+                    <span>Progressive Web Apps</span>
+                  </li>
+                  <li className="flex items-center text-sm">
+                    <Check className="w-4 h-4 text-brand-purple mr-2" />
+                    <span>E-commerce Solutions</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-brand-card border-0 p-8 shadow-card hover:shadow-elegant transition-all duration-300 group">
+              <CardContent className="pt-0">
+                <div className="w-16 h-16 bg-brand-blue/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Database className="w-8 h-8 text-brand-blue" />
+                </div>
+                <h3 className="text-xl font-bold mb-4 text-foreground">Backend Systems</h3>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  Robust server-side solutions and APIs that power your applications with security and scalability.
+                </p>
+                <ul className="space-y-2 mb-6">
+                  <li className="flex items-center text-sm">
+                    <Check className="w-4 h-4 text-brand-blue mr-2" />
+                    <span>API Development</span>
+                  </li>
+                  <li className="flex items-center text-sm">
+                    <Check className="w-4 h-4 text-brand-blue mr-2" />
+                    <span>Database Design</span>
+                  </li>
+                  <li className="flex items-center text-sm">
+                    <Check className="w-4 h-4 text-brand-blue mr-2" />
+                    <span>Microservices Architecture</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-brand-card border-0 p-8 shadow-card hover:shadow-elegant transition-all duration-300 group">
+              <CardContent className="pt-0">
+                <div className="w-16 h-16 bg-brand-accent/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Globe className="w-8 h-8 text-brand-accent" />
+                </div>
+                <h3 className="text-xl font-bold mb-4 text-foreground">EdTech Solutions</h3>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  Educational technology platforms that enhance learning experiences and institutional efficiency.
+                </p>
+                <ul className="space-y-2 mb-6">
+                  <li className="flex items-center text-sm">
+                    <Check className="w-4 h-4 text-brand-accent mr-2" />
+                    <span>Learning Management Systems</span>
+                  </li>
+                  <li className="flex items-center text-sm">
+                    <Check className="w-4 h-4 text-brand-accent mr-2" />
+                    <span>Student Information Systems</span>
+                  </li>
+                  <li className="flex items-center text-sm">
+                    <Check className="w-4 h-4 text-brand-accent mr-2" />
+                    <span>Assessment Platforms</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us Section */}
+      <section className="py-20 px-4 bg-gradient-to-b from-brand-navy to-brand-card">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              <span className="text-foreground">Why Choose</span> <span className="text-brand-purple">MaksVision?</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              We deliver exceptional results through innovation, expertise, and dedication to your success
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="text-center group">
+              <div className="w-20 h-20 bg-brand-purple/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                <Target className="w-10 h-10 text-brand-purple" />
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-foreground">Excellence</h3>
+              <p className="text-muted-foreground">Delivering top-quality solutions with attention to every detail</p>
+            </div>
+
+            <div className="text-center group">
+              <div className="w-20 h-20 bg-brand-blue/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                <Lightbulb className="w-10 h-10 text-brand-blue" />
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-foreground">Innovation</h3>
+              <p className="text-muted-foreground">Cutting-edge technology and creative problem-solving approaches</p>
+            </div>
+
+            <div className="text-center group">
+              <div className="w-20 h-20 bg-brand-accent/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                <Users className="w-10 h-10 text-brand-accent" />
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-foreground">Partnership</h3>
+              <p className="text-muted-foreground">Building lasting relationships through trust and collaboration</p>
+            </div>
+
+            <div className="text-center group">
+              <div className="w-20 h-20 bg-brand-purple/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                <Settings className="w-10 h-10 text-brand-purple" />
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-foreground">Support</h3>
+              <p className="text-muted-foreground">Comprehensive ongoing support and maintenance for your solutions</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* CTA Section */}
-      <section className="py-5 bg-pattern">
-        <div className="container text-center scroll-animate">
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              <h2 className="display-5 fw-bold mb-4">
-                Ready to Transform Your <span className="gradient-text">Business</span>?
-              </h2>
-              <p className="lead text-muted mb-5">
-                Let's discuss how Maksvision can help you achieve your goals with
-                innovative technology solutions tailored to your needs.
-              </p>
-              <div className="d-flex justify-content-center gap-3 flex-wrap">
-                <Link to="/contact" className="btn btn-primary btn-lg">
-                  <i className="bi bi-rocket-takeoff me-2"></i>
-                  Get Started Today
-                </Link>
-                <Link to="/ourwork" className="btn btn-outline-primary btn-lg">
-                  <i className="bi bi-eye me-2"></i>
-                  View Our Work
-                </Link>
-              </div>
+      <section className="py-20 px-4">
+        <div className="container mx-auto">
+          <div className="bg-gradient-to-r from-brand-purple to-brand-blue rounded-3xl p-12 text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
+              Ready to Transform Your
+              <br />
+              Digital Future?
+            </h2>
+            <p className="text-xl mb-8 max-w-2xl mx-auto text-white/90">
+              Let's discuss how MaksVision can help you achieve your goals with innovative technology solutions.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" className="bg-white text-brand-purple hover:bg-white/90">
+                Get Started Today
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+                View Our Portfolio
+              </Button>
             </div>
           </div>
         </div>
       </section>
+
     </div>
   );
 };
