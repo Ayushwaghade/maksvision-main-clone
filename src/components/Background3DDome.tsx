@@ -292,69 +292,84 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
       }
     } else if (shape === 'medical') {
       // Iconic Scientific 3D DNA Double-Helix:
-      // 1. Two majestic continuous twisting sugar-phosphate backbone strands
-      //    tuned to exactly ~1.85 graceful twists over height span 3.3
-      // 2. 16 discrete, evenly-spaced horizontal base-pair ladder rungs bridging
-      //    across the major and minor grooves like a twisting spiral staircase
-      // 3. Thick volumetric tubes (radius 0.13 for strands, 0.08 for rungs)
-      const turns = 1.85;
-      const radius = 1.18;
-      const span = 3.3;
-      const tubeRadius = 0.13;
-      const rungRadius = 0.08;
-      const numRungs = 16;
+      // 1. Steep, elegant double-helix pitch (1.15 turns over span 3.4) producing
+      //    the classic figure with distinct intertwining crossings and swells
+      // 2. Slender radius (0.68) with 35-degree helical steepness (eliminating flat horizontal loops)
+      // 3. 11 discrete base-pair ladder rungs with spherical central nucleotide nodes
+      // 4. Subtle lean (12.6 degrees) for dynamic biological presentation
+      const turns = 1.15;
+      const radius = 0.68;
+      const span = 3.4;
+      const tubeRadius = 0.11;
+      const numRungs = 11;
 
-      const strandTotal = Math.floor(count * 0.58);
+      const strandTotal = Math.floor(count * 0.55);
       const rungTotal = count - strandTotal;
 
-      // 1. Two Volumetric Helical Backbones
+      const leanZ = 0.22;
+      const cosZ = Math.cos(leanZ);
+      const sinZ = Math.sin(leanZ);
+
+      // 1. Two Intertwining Helical Backbones
       for (let i = 0; i < strandTotal; i++) {
         const i3 = i * 3;
         const strand = i % 2 === 0 ? 1 : -1;
         const [hu, hv] = h2(i);
-        const y = (hu - 0.5) * span;
-        const theta = (y / span) * Math.PI * 2 * turns;
+        const yRaw = (hu - 0.5) * span;
+        const theta = (yRaw / span) * Math.PI * 2 * turns;
 
         const cx = Math.cos(theta) * radius * strand;
         const cz = Math.sin(theta) * radius * strand;
 
         const crossAngle = hv * Math.PI * 2;
         const crossR = Math.sqrt(halton(i + 1, 5)) * tubeRadius;
-
-        // Normal vector pointing radially outward from axis
         const nx = Math.cos(theta) * strand;
         const nz = Math.sin(theta) * strand;
 
-        positions[i3] = cx + nx * Math.cos(crossAngle) * crossR;
-        positions[i3 + 1] = y + Math.sin(crossAngle) * crossR * 0.7;
-        positions[i3 + 2] = cz + nz * Math.cos(crossAngle) * crossR;
+        const rx = cx + nx * Math.cos(crossAngle) * crossR;
+        const ry = yRaw + Math.sin(crossAngle) * crossR * 0.6;
+        const rz = cz + nz * Math.cos(crossAngle) * crossR;
+
+        positions[i3] = rx * cosZ - ry * sinZ;
+        positions[i3 + 1] = rx * sinZ + ry * cosZ;
+        positions[i3 + 2] = rz;
       }
 
-      // 2. 16 Discrete Base-Pair Rungs (Spiral Staircase Nucleotide Bridges)
+      // 2. 11 Discrete Base-Pair Rungs (Horizontal Nucleotide Ladder Steps)
       for (let i = 0; i < rungTotal; i++) {
         const i3 = (strandTotal + i) * 3;
         const rungIdx = Math.floor(halton(i + 1, 13) * numRungs) % numRungs;
         const [hu, hv] = h2(i);
 
-        // Evenly-spaced height for this discrete rung
         const rungFrac = (rungIdx + 0.5) / numRungs;
-        const yRung = (rungFrac - 0.5) * (span * 0.90);
-        const thetaRung = (yRung / span) * Math.PI * 2 * turns;
+        const yRaw = (rungFrac - 0.5) * (span * 0.88);
+        const theta = (yRaw / span) * Math.PI * 2 * turns;
 
-        // Parameter s along rung bridging from strand -1 to strand +1
-        const s = (hu - 0.5) * 2;
-        const rx = Math.cos(thetaRung) * radius * s;
-        const rz = Math.sin(thetaRung) * radius * s;
+        // 35% of rung particles concentrated in central nucleotide nodes
+        const isNode = halton(i + 1, 7) < 0.35;
+        let rx: number, ry: number, rz: number;
 
-        // Cylindrical thickness of the rung rod
-        const angle = hv * Math.PI * 2;
-        const rDisc = Math.sqrt(halton(i + 1, 7)) * rungRadius;
-        const perpX = -Math.sin(thetaRung);
-        const perpZ = Math.cos(thetaRung);
+        if (isNode) {
+          const thetaN = hu * Math.PI * 2;
+          const phiN = Math.acos(2 * hv - 1);
+          const rN = Math.pow(halton(i + 1, 11), 1 / 3) * 0.12;
+          rx = rN * Math.sin(phiN) * Math.cos(thetaN);
+          ry = yRaw + rN * Math.cos(phiN);
+          rz = rN * Math.sin(phiN) * Math.sin(thetaN);
+        } else {
+          const s = (hu - 0.5) * 2.0;
+          const angle = hv * Math.PI * 2;
+          const rDisc = Math.sqrt(halton(i + 1, 11)) * 0.065;
+          const perpX = -Math.sin(theta);
+          const perpZ = Math.cos(theta);
+          rx = Math.cos(theta) * radius * s + perpX * Math.cos(angle) * rDisc;
+          ry = yRaw + Math.sin(angle) * rDisc;
+          rz = Math.sin(theta) * radius * s + perpZ * Math.cos(angle) * rDisc;
+        }
 
-        positions[i3] = rx + perpX * Math.cos(angle) * rDisc;
-        positions[i3 + 1] = yRung + Math.sin(angle) * rDisc;
-        positions[i3 + 2] = rz + perpZ * Math.cos(angle) * rDisc;
+        positions[i3] = rx * cosZ - ry * sinZ;
+        positions[i3 + 1] = rx * sinZ + ry * cosZ;
+        positions[i3 + 2] = rz;
       }
     } else if (shape === 'ai') {
       // Neural constellation: filled spherical hub clusters connected by
