@@ -406,23 +406,23 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
         }
       }
     } else if (shape === 'ai') {
-      // Iconic 3D Google Gemini Logo Spark Star:
-      // 1. Four sharp, tapered diamond cusps on North, South, East, West
-      // 2. Smooth, sweeping concave arcs matching the exact Gemini astroid profile (n = 2.85)
-      // 3. Faceted 3D diamond body with depth in Z (T = 0.62) and front/back central ridges
-      // 4. Razor-sharp perimeter contour definition
-      // 5. Dense, luminous intelligence spark core at the center
-      const Rx = 1.55;  // Horizontal arm reach
-      const Ry = 1.70;  // Vertical arm reach (tall, elegant Gemini proportion)
-      const n = 2.85;   // Astroid exponent for authentic Gemini concave sweep
-      const T = 0.62;   // Volumetric depth at central apex
+      // 3D Gemini AI Neural Matrix:
+      // Combines the iconic Google Gemini Star outline with an intricate, glowing AI Neural Network inside:
+      // 1. Central dual-hemisphere AI Brain Core
+      // 2. Four cardinal digital circuit bus lines streaming to the 4 star tips
+      // 3. 16 glowing synaptic junction nodes in the 4 quadrants
+      // 4. Interconnecting neural axon filaments forming a deep neural graph
+      // 5. Outer Gemini 4-pointed astroid star perimeter (Rx = 1.55, Ry = 1.70, n = 2.85)
+      const Rx = 1.55;
+      const Ry = 1.70;
+      const n = 2.85;
 
-      const surfaceTotal = Math.floor(count * 0.46);
-      const edgeTotal = Math.floor(count * 0.24);
-      const ridgeTotal = Math.floor(count * 0.16);
-      const coreTotal = count - surfaceTotal - edgeTotal - ridgeTotal;
+      const coreTotal = Math.floor(count * 0.15);       // Dual-lobe AI brain core
+      const circuitTotal = Math.floor(count * 0.19);    // 4 Cardinal digital circuit bus lines
+      const nodeTotal = Math.floor(count * 0.18);       // 16 Synaptic junction nodes
+      const axonTotal = Math.floor(count * 0.24);       // Interconnecting neural axon filaments
+      const shellTotal = count - coreTotal - circuitTotal - nodeTotal - axonTotal; // Gemini perimeter & astroid shell
 
-      // Helper to compute Gemini astroid boundary point at angle parameter t
       const getGeminiBoundary = (t: number): [number, number] => {
         const ct = Math.cos(t);
         const st = Math.sin(t);
@@ -431,83 +431,126 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
         return [bx, by];
       };
 
-      // 1. Faceted 3D Surface (Front & Back Faces)
-      for (let i = 0; i < surfaceTotal; i++) {
-        const i3 = i * 3;
-        const side = i % 2 === 0 ? 1.0 : -1.0;
-        const [hu, hv] = h2(i);
-        const t = hu * Math.PI * 2;
-        const [bx, by] = getGeminiBoundary(t);
-
-        // Area-uniform radial fill from center to boundary
-        const rFrac = Math.sqrt(hv);
-        const x = bx * rFrac;
-        const y = by * rFrac;
-
-        // Diamond facet depth: peaks at center (rFrac = 0), tapers to 0 at perimeter
-        const zHeight = T * Math.pow(Math.max(0.0, 1.0 - rFrac), 0.85);
-        const z = side * zHeight + (halton(i + 1, 7) - 0.5) * 0.04;
-
-        positions[i3] = x;
-        positions[i3 + 1] = y;
-        positions[i3 + 2] = z;
-      }
-
-      // 2. Razor-Sharp Outer Perimeter Contour & 4 Diamond Tips
-      for (let i = 0; i < edgeTotal; i++) {
-        const i3 = (surfaceTotal + i) * 3;
-        const [hu, hv] = h2(i);
-        let t: number;
-
-        // 35% of perimeter particles concentrated at the 4 cardinal tips (N, S, E, W)
-        if (halton(i + 1, 11) < 0.35) {
-          const tipIdx = Math.floor(halton(i + 1, 13) * 4) % 4;
-          const baseT = tipIdx * (Math.PI / 2.0);
-          t = baseT + (hu - 0.5) * 0.20;
-        } else {
-          t = hu * Math.PI * 2;
-        }
-
-        const [bx, by] = getGeminiBoundary(t);
-        const rDist = 0.96 + 0.04 * hv;
-
-        positions[i3] = bx * rDist;
-        positions[i3 + 1] = by * rDist;
-        positions[i3 + 2] = (halton(i + 1, 17) - 0.5) * 0.08;
-      }
-
-      // 3. Diamond Ridge Lines (Connecting Central Apex to 4 Cardinal Tips)
-      for (let i = 0; i < ridgeTotal; i++) {
-        const i3 = (surfaceTotal + edgeTotal + i) * 3;
-        const side = i % 2 === 0 ? 1.0 : -1.0;
-        const tipIdx = Math.floor(halton(i + 1, 19) * 4) % 4;
-        const [hu, hv] = h2(i);
-        const s = hu; // 0 = center apex, 1 = outer tip
-
-        const tipAngles = [0.0, Math.PI / 2.0, Math.PI, 3.0 * Math.PI / 2.0];
-        const [bx, by] = getGeminiBoundary(tipAngles[tipIdx]);
-
-        const rx = s * bx;
-        const ry = s * by;
-        const rz = side * T * (1.0 - s);
-        const spread = (hv - 0.5) * 0.06;
-
-        positions[i3] = rx + spread;
-        positions[i3 + 1] = ry + spread;
-        positions[i3 + 2] = rz + spread;
-      }
-
-      // 4. Luminous Central Intelligence Core / Nucleus
+      // 1. Dual-Hemisphere AI Brain Nucleus at Center
       for (let i = 0; i < coreTotal; i++) {
-        const i3 = (surfaceTotal + edgeTotal + ridgeTotal + i) * 3;
+        const i3 = i * 3;
+        const [hu, hv] = h2(i);
+        const lobe = i % 2 === 0 ? -1.0 : 1.0;
+        const theta = hu * Math.PI * 2;
+        const phi = Math.acos(2 * hv - 1);
+        const r = Math.pow(halton(i + 1, 5), 1 / 3) * 0.22;
+        positions[i3] = lobe * 0.12 + r * Math.sin(phi) * Math.cos(theta) * 0.85;
+        positions[i3 + 1] = r * Math.cos(phi) * 1.15;
+        positions[i3 + 2] = r * Math.sin(phi) * Math.sin(theta) * 0.9;
+      }
+
+      // 2. Four Cardinal Circuit Bus Traces (N, S, E, W)
+      const cardinalDirs: [number, number, number][] = [
+        [0, 1, Ry],
+        [0, -1, Ry],
+        [1, 0, Rx],
+        [-1, 0, Rx],
+      ];
+      for (let i = 0; i < circuitTotal; i++) {
+        const i3 = (coreTotal + i) * 3;
+        const dirIdx = Math.floor(halton(i + 1, 7) * 4) % 4;
+        const [dx, dy, maxR] = cardinalDirs[dirIdx];
+        const [hu, hv] = h2(i);
+        const dist = 0.22 + hu * (maxR - 0.22);
+        const angle = hv * Math.PI * 2;
+        const spread = Math.sqrt(halton(i + 1, 11)) * 0.045;
+        if (dx !== 0) {
+          positions[i3] = dx * dist;
+          positions[i3 + 1] = Math.cos(angle) * spread;
+          positions[i3 + 2] = Math.sin(angle) * spread;
+        } else {
+          positions[i3] = Math.cos(angle) * spread;
+          positions[i3 + 1] = dy * dist;
+          positions[i3 + 2] = Math.sin(angle) * spread;
+        }
+      }
+
+      // 3. 16 Synaptic Junction Nodes (Neural Matrix)
+      const nodes: [number, number, number][] = [
+        // Q1 (top-right)
+        [0.48, 0.52, 0.12], [0.82, 0.35, -0.10], [0.35, 0.92, -0.12], [0.28, 0.42, 0.20],
+        // Q2 (top-left)
+        [-0.48, 0.52, 0.12], [-0.82, 0.35, -0.10], [-0.35, 0.92, -0.12], [-0.28, 0.42, 0.20],
+        // Q3 (bottom-left)
+        [-0.48, -0.52, 0.12], [-0.82, -0.35, -0.10], [-0.35, -0.92, -0.12], [-0.28, -0.42, 0.20],
+        // Q4 (bottom-right)
+        [0.48, -0.52, 0.12], [0.82, -0.35, -0.10], [0.35, -0.92, -0.12], [0.28, -0.42, 0.20],
+      ];
+      for (let i = 0; i < nodeTotal; i++) {
+        const i3 = (coreTotal + circuitTotal + i) * 3;
+        const nodeIdx = Math.floor(halton(i + 1, 13) * nodes.length) % nodes.length;
+        const [nx, ny, nz] = nodes[nodeIdx];
         const [hu, hv] = h2(i);
         const theta = hu * Math.PI * 2;
         const phi = Math.acos(2 * hv - 1);
-        const r = Math.pow(halton(i + 1, 23), 1 / 3) * 0.38;
+        const r = Math.pow(halton(i + 1, 17), 1 / 3) * 0.09;
+        positions[i3] = nx + r * Math.sin(phi) * Math.cos(theta);
+        positions[i3 + 1] = ny + r * Math.cos(phi);
+        positions[i3 + 2] = nz + r * Math.sin(phi) * Math.sin(theta);
+      }
 
-        positions[i3] = r * Math.sin(phi) * Math.cos(theta) * 0.95;
-        positions[i3 + 1] = r * Math.cos(phi) * 1.05;
-        positions[i3 + 2] = r * Math.sin(phi) * Math.sin(theta) * 0.85;
+      // 4. Neural Axon Filaments (Connections between nodes & core)
+      const links: [number, number][] = [
+        [-1, 0], [-1, 3], [-1, 4], [-1, 7], [-1, 8], [-1, 11], [-1, 12], [-1, 15],
+        [0, 1], [0, 2], [0, 3], [1, 3], [2, 3],
+        [4, 5], [4, 6], [4, 7], [5, 7], [6, 7],
+        [8, 9], [8, 10], [8, 11], [9, 11], [10, 11],
+        [12, 13], [12, 14], [12, 15], [13, 15], [14, 15],
+        [2, 6], [10, 14], [1, 13], [5, 9],
+      ];
+      for (let i = 0; i < axonTotal; i++) {
+        const i3 = (coreTotal + circuitTotal + nodeTotal + i) * 3;
+        const linkIdx = Math.floor(halton(i + 1, 19) * links.length) % links.length;
+        const [a, b] = links[linkIdx];
+        const [ax, ay, az] = a === -1 ? [0, 0, 0] : nodes[a];
+        const [bx, by, bz] = nodes[b];
+        const [hu, hv] = h2(i);
+        const t = hu;
+        const angle = hv * Math.PI * 2;
+        const rWire = Math.sqrt(halton(i + 1, 23)) * 0.035;
+
+        const lx = ax + t * (bx - ax);
+        const ly = ay + t * (by - ay);
+        const lz = az + t * (bz - az);
+
+        const dx = bx - ax;
+        const dy = by - ay;
+        const dz = bz - az;
+        const dlen = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+        const px = -dy / dlen;
+        const py = dx / dlen;
+
+        positions[i3] = lx + px * Math.cos(angle) * rWire;
+        positions[i3 + 1] = ly + py * Math.cos(angle) * rWire;
+        positions[i3 + 2] = lz + Math.sin(angle) * rWire;
+      }
+
+      // 5. Outer Gemini Astroid Star Perimeter Shell & Diamond Facets
+      for (let i = 0; i < shellTotal; i++) {
+        const i3 = (coreTotal + circuitTotal + nodeTotal + axonTotal + i) * 3;
+        const [hu, hv] = h2(i);
+        let t: number;
+        if (halton(i + 1, 29) < 0.38) {
+          const tipIdx = Math.floor(halton(i + 1, 31) * 4) % 4;
+          const baseT = tipIdx * (Math.PI / 2.0);
+          t = baseT + (hu - 0.5) * 0.22;
+        } else {
+          t = hu * Math.PI * 2;
+        }
+        const [bx, by] = getGeminiBoundary(t);
+        const isPerimeter = halton(i + 1, 33) < 0.65;
+        const rDist = isPerimeter ? (0.95 + 0.05 * hv) : Math.sqrt(hv) * 0.95;
+        const zDepth = 0.55 * Math.pow(Math.max(0.0, 1.0 - rDist), 0.8);
+        const side = i % 2 === 0 ? 1.0 : -1.0;
+
+        positions[i3] = bx * rDist;
+        positions[i3 + 1] = by * rDist;
+        positions[i3 + 2] = side * zDepth + (halton(i + 1, 37) - 0.5) * 0.06;
       }
     } else {
       // 'iot' and default: a central hub device orbited by satellite
