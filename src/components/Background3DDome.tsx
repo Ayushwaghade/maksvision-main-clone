@@ -522,89 +522,190 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
         }
       }
     } else {
-      // 'iot' and default: a central hub device orbited by satellite
-      // nodes, each linked back to the hub by a thick connection beam —
-      // the classic hub-and-spoke topology that reads as "connected
-      // devices," rather than an abstract torus.
-      const hubRadius = 0.55;
-      const deviceRadius = 0.22;
-      const orbitRadius = 1.75;
+      // 3D Gyroscopic IoT Constellation & Telemetry Matrix:
+      // A high-tech, futuristic representation of IoT & Cloud Systems:
+      // 1. Central Smart Silicon Microcontroller Chip with 8 radiating bus pins
+      // 2. Three grand interlocking gyroscopic orbital telemetry rings (inclined at 0, +55, -55 deg)
+      // 3. Six glowing satellite sensor nodes orbiting on the rings
+      // 4. Concentric spherical RF wireless telemetry ripple shell (MQTT broadcast)
+      // 5. Six high-throughput laser telemetry data beams bridging processor to sensors
+      const chipTotal = Math.floor(count * 0.20);
+      const ringsTotal = Math.floor(count * 0.38);
+      const satsTotal = Math.floor(count * 0.14);
+      const rippleTotal = Math.floor(count * 0.12);
+      const beamsTotal = count - chipTotal - ringsTotal - satsTotal - rippleTotal;
 
-      // Six satellite devices arranged evenly around the hub in 3D,
-      // alternating above/below the equatorial plane for real depth.
-      const deviceCount = 6;
-      const devicePositions: [number, number, number][] = [];
-      for (let d = 0; d < deviceCount; d++) {
-        const a = (d / deviceCount) * Math.PI * 2;
-        const tilt = d % 2 === 0 ? 0.32 : -0.32;
-        devicePositions.push([
-          Math.cos(a) * orbitRadius,
-          Math.sin(tilt) * orbitRadius * 0.5,
-          Math.sin(a) * orbitRadius,
-        ]);
-      }
-
-      const hubTotal = Math.floor(count * 0.26);
-      const deviceTotalAll = Math.floor(count * 0.3);
-      const beamTotal = count - hubTotal - deviceTotalAll;
-      const perDevice = Math.floor(deviceTotalAll / deviceCount);
-
-      // Central hub: filled sphere.
-      for (let i = 0; i < hubTotal; i++) {
+      // 1. Central Silicon Processor Chip (die + 8 contact pins)
+      const chipBody = Math.floor(chipTotal * 0.70);
+      const pinTotal = chipTotal - chipBody;
+      for (let i = 0; i < chipBody; i++) {
         const i3 = i * 3;
         const [hu, hv] = h2(i);
+        const isSurface = halton(i + 1, 5) < 0.65;
+        if (isSurface) {
+          const face = Math.floor(halton(i + 1, 7) * 6) % 6;
+          const u = (hu - 0.5) * 0.72;
+          const v = (hv - 0.5) * 0.72;
+          const w = 0.18;
+          if (face === 0) { positions[i3] = u; positions[i3 + 1] = v; positions[i3 + 2] = w; }
+          else if (face === 1) { positions[i3] = u; positions[i3 + 1] = v; positions[i3 + 2] = -w; }
+          else if (face === 2) { positions[i3] = u; positions[i3 + 1] = 0.36; positions[i3 + 2] = (v / 0.72) * 0.18; }
+          else if (face === 3) { positions[i3] = u; positions[i3 + 1] = -0.36; positions[i3 + 2] = (v / 0.72) * 0.18; }
+          else if (face === 4) { positions[i3] = 0.36; positions[i3 + 1] = u; positions[i3 + 2] = (v / 0.72) * 0.18; }
+          else { positions[i3] = -0.36; positions[i3 + 1] = u; positions[i3 + 2] = (v / 0.72) * 0.18; }
+        } else {
+          positions[i3] = (hu - 0.5) * 0.65;
+          positions[i3 + 1] = (hv - 0.5) * 0.65;
+          positions[i3 + 2] = (halton(i + 1, 11) - 0.5) * 0.28;
+        }
+      }
+
+      // 8 Radiating Contact Pins
+      for (let i = 0; i < pinTotal; i++) {
+        const i3 = (chipBody + i) * 3;
+        const pinIdx = Math.floor(halton(i + 1, 13) * 8) % 8;
+        const ang = pinIdx * (Math.PI / 4.0);
+        const [hu, hv] = h2(i + 333);
+        const dist = 0.36 + hu * 0.22;
+        positions[i3] = Math.cos(ang) * dist - Math.sin(ang) * (hv - 0.5) * 0.05;
+        positions[i3 + 1] = Math.sin(ang) * dist + Math.cos(ang) * (hv - 0.5) * 0.05;
+        positions[i3 + 2] = (halton(i + 1, 17) - 0.5) * 0.08;
+      }
+
+      // 2. Three Interlocking Gyroscopic Orbital Rings
+      const rad55 = (55.0 * Math.PI) / 180.0;
+      const ringNormals: [number, number, number][] = [
+        [0.0, 1.0, 0.0],
+        [Math.sin(rad55), Math.cos(rad55), 0.0],
+        [-Math.sin(rad55), Math.cos(rad55), 0.0],
+      ];
+      const ringRadius = 1.70;
+      const tubeR = 0.040;
+      const perRing = Math.floor(ringsTotal / ringNormals.length);
+      const satellites: [number, number, number][] = [];
+
+      for (let rIdx = 0; rIdx < ringNormals.length; rIdx++) {
+        const norm = ringNormals[rIdx];
+        const nlen = Math.sqrt(norm[0] * norm[0] + norm[1] * norm[1] + norm[2] * norm[2]) || 1;
+        const nx = norm[0] / nlen, ny = norm[1] / nlen, nz = norm[2] / nlen;
+
+        const upHint: [number, number, number] = Math.abs(nz) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+        let ux = ny * upHint[2] - nz * upHint[1];
+        let uy = nz * upHint[0] - nx * upHint[2];
+        let uz = nx * upHint[1] - ny * upHint[0];
+        const ulen = Math.sqrt(ux * ux + uy * uy + uz * uz) || 1;
+        ux /= ulen; uy /= ulen; uz /= ulen;
+
+        const vx = ny * uz - nz * uy;
+        const vy = nz * ux - nx * uz;
+        const vz = nx * uy - ny * ux;
+
+        // 2 satellites per ring at opposite angles
+        const satAngles = [rIdx * 0.50 + 0.2, rIdx * 0.50 + 0.2 + Math.PI];
+        for (let s = 0; s < satAngles.length; s++) {
+          const sa = satAngles[s];
+          satellites.push([
+            (ux * Math.cos(sa) + vx * Math.sin(sa)) * ringRadius,
+            (uy * Math.cos(sa) + vy * Math.sin(sa)) * ringRadius,
+            (uz * Math.cos(sa) + vz * Math.sin(sa)) * ringRadius,
+          ]);
+        }
+
+        for (let i = 0; i < perRing; i++) {
+          const globalI = chipTotal + rIdx * perRing + i;
+          if (globalI >= chipTotal + ringsTotal) break;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i + rIdx * 1117);
+          const theta = hu * Math.PI * 2;
+          const ringPx = (ux * Math.cos(theta) + vx * Math.sin(theta)) * ringRadius;
+          const ringPy = (uy * Math.cos(theta) + vy * Math.sin(theta)) * ringRadius;
+          const ringPz = (uz * Math.cos(theta) + vz * Math.sin(theta)) * ringRadius;
+
+          const angle = hv * Math.PI * 2;
+          const rTube = Math.sqrt(halton(i + 1, 19)) * tubeR;
+          const tx = -ux * Math.sin(theta) + vx * Math.cos(theta);
+          const ty = -uy * Math.sin(theta) + vy * Math.cos(theta);
+          const tz = -uz * Math.sin(theta) + vz * Math.cos(theta);
+
+          const tn2x = ty * nz - tz * ny;
+          const tn2y = tz * nx - tx * nz;
+          const tn2z = tx * ny - ty * nx;
+
+          const offX = nx * Math.cos(angle) * rTube + tn2x * Math.sin(angle) * rTube;
+          const offY = ny * Math.cos(angle) * rTube + tn2y * Math.sin(angle) * rTube;
+          const offZ = nz * Math.cos(angle) * rTube + tn2z * Math.sin(angle) * rTube;
+
+          positions[i3] = ringPx + offX;
+          positions[i3 + 1] = ringPy + offY;
+          positions[i3 + 2] = ringPz + offZ;
+        }
+      }
+
+      // 3. Six Satellite Sensor Nodes (smart edge devices)
+      const satCount = satellites.length;
+      const perSat = Math.floor(satsTotal / satCount);
+      for (let sIdx = 0; sIdx < satCount; sIdx++) {
+        const [sx, sy, sz] = satellites[sIdx];
+        for (let i = 0; i < perSat; i++) {
+          const globalI = chipTotal + ringsTotal + sIdx * perSat + i;
+          if (globalI >= chipTotal + ringsTotal + satsTotal) break;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i + sIdx * 577);
+          const theta = hu * Math.PI * 2;
+          const phi = Math.acos(2 * hv - 1);
+          const r = 0.13 * Math.cbrt(halton(i + 1, 23));
+          positions[i3] = sx + r * Math.sin(phi) * Math.cos(theta);
+          positions[i3 + 1] = sy + r * Math.cos(phi);
+          positions[i3 + 2] = sz + r * Math.sin(phi) * Math.sin(theta);
+        }
+      }
+
+      // 4. Concentric Spherical RF Wireless Telemetry Ripple Shell (MQTT broadcast at R = 0.95)
+      const rippleR = 0.95;
+      for (let i = 0; i < rippleTotal; i++) {
+        const globalI = chipTotal + ringsTotal + satsTotal + i;
+        const i3 = globalI * 3;
+        const [hu, hv] = h2(i + 991);
         const theta = hu * Math.PI * 2;
         const phi = Math.acos(2 * hv - 1);
-        const r = Math.pow(halton(i + 1, 7), 1 / 3) * hubRadius;
+        const r = rippleR + (halton(i + 1, 29) - 0.5) * 0.06;
         positions[i3] = r * Math.sin(phi) * Math.cos(theta);
         positions[i3 + 1] = r * Math.cos(phi);
         positions[i3 + 2] = r * Math.sin(phi) * Math.sin(theta);
       }
 
-      // Satellite device nodes: small filled spheres at each orbit position.
-      for (let i = 0; i < deviceTotalAll; i++) {
-        const i3 = (hubTotal + i) * 3;
-        const deviceIdx = Math.floor(i / perDevice) % deviceCount;
-        const dev = devicePositions[deviceIdx];
-        const [hu, hv] = h2(i);
-        const theta = hu * Math.PI * 2;
-        const phi = Math.acos(2 * hv - 1);
-        const r = Math.pow(halton(i + 1, 5), 1 / 3) * deviceRadius;
-        positions[i3] = dev[0] + r * Math.sin(phi) * Math.cos(theta);
-        positions[i3 + 1] = dev[1] + r * Math.cos(phi);
-        positions[i3 + 2] = dev[2] + r * Math.sin(phi) * Math.sin(theta);
-      }
+      // 5. Telemetry Laser Beams bridging processor to each sensor node
+      const perBeam = Math.floor(beamsTotal / satCount);
+      for (let sIdx = 0; sIdx < satCount; sIdx++) {
+        const [sx, sy, sz] = satellites[sIdx];
+        const lenB = Math.sqrt(sx * sx + sy * sy + sz * sz) || 1;
+        const uDirX = sx / lenB, uDirY = sy / lenB, uDirZ = sz / lenB;
 
-      // Thick connection beams from hub to each device (real cross-section).
-      const perBeam = Math.max(1, Math.floor(beamTotal / deviceCount));
-      for (let d = 0; d < deviceCount; d++) {
-        const dev = devicePositions[d];
-        const len = Math.sqrt(dev[0] * dev[0] + dev[1] * dev[1] + dev[2] * dev[2]) || 1;
-        const ux = dev[0] / len, uy = dev[1] / len, uz = dev[2] / len;
-        const upHint: [number, number, number] = Math.abs(uy) > 0.9 ? [1, 0, 0] : [0, 1, 0];
-        let p1x = uy * upHint[2] - uz * upHint[1];
-        let p1y = uz * upHint[0] - ux * upHint[2];
-        let p1z = ux * upHint[1] - uy * upHint[0];
+        const upHint: [number, number, number] = Math.abs(uDirY) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+        let p1x = uDirY * upHint[2] - uDirZ * upHint[1];
+        let p1y = uDirZ * upHint[0] - uDirX * upHint[2];
+        let p1z = uDirX * upHint[1] - uDirY * upHint[0];
         const p1len = Math.sqrt(p1x * p1x + p1y * p1y + p1z * p1z) || 1;
         p1x /= p1len; p1y /= p1len; p1z /= p1len;
-        const p2x = uy * p1z - uz * p1y;
-        const p2y = uz * p1x - ux * p1z;
-        const p2z = ux * p1y - uy * p1x;
+
+        const p2x = uDirY * p1z - uDirZ * p1y;
+        const p2y = uDirZ * p1x - uDirX * p1z;
+        const p2z = uDirX * p1y - uDirY * p1x;
 
         for (let i = 0; i < perBeam; i++) {
-          const globalI = hubTotal + deviceTotalAll + d * perBeam + i;
+          const globalI = chipTotal + ringsTotal + satsTotal + rippleTotal + sIdx * perBeam + i;
           if (globalI >= count) break;
           const i3 = globalI * 3;
-          const [hu, hv] = h2(i + d * 131);
-          // Keep the beam between the hub's edge and the device's edge.
-          const along = hubRadius + hu * (len - hubRadius - deviceRadius);
+          const [hu, hv] = h2(i + sIdx * 787);
+          const along = 0.48 + hu * (lenB - 0.48 - 0.13);
           const angle = hv * Math.PI * 2;
-          const rr = Math.sqrt(halton(i + 1, 19)) * 0.045;
-          const ox = Math.cos(angle) * rr;
-          const oy = Math.sin(angle) * rr;
-          positions[i3] = ux * along + p1x * ox + p2x * oy;
-          positions[i3 + 1] = uy * along + p1y * ox + p2y * oy;
-          positions[i3 + 2] = uz * along + p1z * ox + p2z * oy;
+          const rw = Math.sqrt(halton(i + 1, 31)) * 0.022;
+          const ox = Math.cos(angle) * rw;
+          const oy = Math.sin(angle) * rw;
+
+          positions[i3] = uDirX * along + p1x * ox + p2x * oy;
+          positions[i3 + 1] = uDirY * along + p1y * ox + p2y * oy;
+          positions[i3 + 2] = uDirZ * along + p1z * ox + p2z * oy;
         }
       }
     }
