@@ -1,28 +1,49 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import { Preloader } from './components/Preloader';
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
-import Gallery from './pages/Gallery';
-import OurWork from "./pages/OurWork";
+import OurWork from './pages/OurWork';
 import Contact from './pages/Contact';
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  return null;
+};
 
 function App() {
+  const [loading, setLoading] = useState(true);
+  const [isLoaded, setIsLoaded] = useState(false);
+
   return (
     <Router>
-      <div className="App">
+      <ScrollToTop />
+      {loading && (
+        <Preloader
+          onStartReveal={() => setIsLoaded(true)}
+          onComplete={() => setLoading(false)}
+        />
+      )}
+      
+      <div className="min-h-screen bg-[#050507] text-white flex flex-col font-sans selection:bg-[#A855F7]/30 selection:text-white">
         <Header />
-        <main>
+        <main className="flex-grow">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home isLoaded={isLoaded || !loading} />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/gallery" element={<Gallery />} />
             <Route path="/ourwork" element={<OurWork />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<Home isLoaded={isLoaded || !loading} />} />
           </Routes>
         </main>
         <Footer />

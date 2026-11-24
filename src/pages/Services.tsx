@@ -1,465 +1,210 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
+import { 
+  ArrowUpRight, 
+  Boxes, 
+  Code2, 
+  BarChart3, 
+  Activity, 
+  Cpu, 
+  Network, 
+  CheckCircle2, 
+  Server, 
+  Database, 
+  Globe, 
+  Cloud 
+} from 'lucide-react';
 
-const Services: React.FC = () => {
-  useEffect(() => {
-    // Add scroll animation
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
+export const Services: React.FC = () => {
+  const serviceOfferings = [
+    {
+      id: '01',
+      title: 'Product Design & 3D Prototyping',
+      icon: <Boxes size={22} className="text-[#A855F7]" />,
+      desc: 'Intuitive user experiences, bespoke 3D WebGL interfaces, and scalable design token architectures that elevate modern web brands.',
+      bullets: [
+        'Interactive Figma Design Systems & Token Sets',
+        '3D Web Visuals & Spline/WebGL Interfaces',
+        'Accessibility (WCAG 2.1 AA) & Performance Design',
+        'User Journey Mapping & Usability Testing',
+      ],
+      tags: ['Figma', 'Spline', 'Three.js', 'Tailwind', 'Design Systems'],
+    },
+    {
+      id: '02',
+      title: 'Full-Stack Development',
+      icon: <Code2 size={22} className="text-[#A855F7]" />,
+      desc: 'Sub-second web platforms, cross-platform mobile apps, and distributed backend systems engineered with contemporary TypeScript tooling.',
+      bullets: [
+        'React, Next.js & Modern TypeScript Stacks',
+        'High-Velocity Flutter iOS & Android Mobile Apps',
+        'Distributed REST & GraphQL Microservice APIs',
+        'Zero-Downtime Deployment & CI/CD Pipelines',
+      ],
+      tags: ['React', 'Next.js', 'Node.js', 'Flutter', 'PostgreSQL'],
+    },
+    {
+      id: '03',
+      title: 'GTM & Growth Strategy',
+      icon: <BarChart3 size={22} className="text-[#A855F7]" />,
+      desc: 'Programmatic SEO, conversion funnel auditing, performance metric optimization, and data-driven client acquisition roadmaps.',
+      bullets: [
+        'Programmatic Technical SEO & Core Web Vitals',
+        'Conversion Funnel & Behavioral Heatmapping',
+        'Custom Growth Dashboards & Metric Tracking',
+        'Multi-Channel Digital Strategy Consultation',
+      ],
+      tags: ['Analytics 4', 'Mixpanel', 'Semrush', 'PostHog'],
+    },
+    {
+      id: '04',
+      title: 'Healthcare & Clinical Apps',
+      icon: <Activity size={22} className="text-[#A855F7]" />,
+      desc: 'Compliant clinical software, patient telemetry portals, automated appointment billing, and encrypted medical data management.',
+      bullets: [
+        'End-to-End Encrypted Patient Health Records',
+        'Telehealth Video Scheduling & WebRTC Queues',
+        'Automated Doctor Prescriptions & Billing',
+        'HIPAA & Clinical Data Compliance Audits',
+      ],
+      tags: ['WebRTC', 'Spring Boot', 'PostgreSQL', 'Security'],
+    },
+    {
+      id: '05',
+      title: 'AI & Neural Systems',
+      icon: <Cpu size={22} className="text-[#A855F7]" />,
+      desc: 'Bespoke machine learning models, fine-tuned LLM agents, intelligent workflow automation, and predictive data pipelines.',
+      bullets: [
+        'Custom LLM Fine-Tuning & Vector RAG Pipelines',
+        'Autonomous Workflow & Document Automation',
+        'Predictive Trend Analysis & Data Science Models',
+        'On-Premise or Cloud Model Deployment',
+      ],
+      tags: ['Python', 'PyTorch', 'LangChain', 'OpenAI', 'Pinecone'],
+    },
+    {
+      id: '06',
+      title: 'IoT & Cloud Systems',
+      icon: <Network size={22} className="text-[#A855F7]" />,
+      desc: 'High-throughput connected device telemetry, industrial IoT dashboards, cloud synchronization, and sensor network management.',
+      bullets: [
+        'Low-Latency MQTT & WebSocket Telemetry',
+        'Industrial Equipment Monitoring Dashboards',
+        'Edge Computing & Embedded Device Sync',
+        'Scalable AWS & GCP Cloud Orchestration',
+      ],
+      tags: ['MQTT', 'AWS IoT', 'Docker', 'Embedded Linux'],
+    },
+  ];
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate');
-        }
-      });
-    }, observerOptions);
-
-    const animateElements = document.querySelectorAll('.scroll-animate');
-    animateElements.forEach(el => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
+  const processFlow = [
+    { num: '01', title: 'Discovery & Audit', desc: 'Understanding technical constraints, market demands, and user goals.' },
+    { num: '02', title: 'System Architecture', desc: 'Wireframing, database schema design, and modular API blueprinting.' },
+    { num: '03', title: 'Agile Engineering', desc: 'Rapid sprint cycles, type-safe development, and automated test suites.' },
+    { num: '04', title: 'Production Launch', desc: 'Zero-downtime deployment, performance benchmarks, and ongoing support.' },
+  ];
 
   return (
-    <div>
-      {/* Services Header */}
-      <section className="py-5 bg-primary text-white">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-8 text-center animate-slide-in-top">
-              <h1 className="display-3 fw-bold mb-4">Our Services</h1>
-              <p className="lead">
-                Comprehensive solutions for education and technology needs
-              </p>
-            </div>
-          </div>
-        </div>
+    <div className="relative min-h-screen bg-[#050507] text-white pt-28 pb-24">
+      {/* Hero */}
+      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-12 text-center md:text-left">
+        <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-3">
+          Our Capabilities
+        </span>
+        <h1 className="text-4xl sm:text-6xl font-light tracking-[-0.03em] max-w-4xl text-white leading-tight">
+          Comprehensive digital & engineering <br className="hidden md:inline" />
+          <span className="font-extrabold text-white">services for modern </span>
+          <span className="font-extrabold text-gradient-indigo">enterprises.</span>
+        </h1>
+        <p className="text-sm sm:text-base text-[#8E929F] max-w-2xl mt-4 leading-relaxed">
+          From concept prototyping to mission-critical software deployment, we deliver high-impact digital solutions.
+        </p>
       </section>
 
-      {/* EdTech Solutions */}
-      <section className="py-5">
-        <div className="container">
-          <div className="row mb-5">
-            <div className="col-12 text-center scroll-animate">
-              <h2 className="section-title display-5 fw-bold">
-                <i className="bi bi-mortarboard text-primary me-3"></i>
-                TechEd Solutions
-              </h2>
-              <p className="lead text-muted">
-                Transform education with our innovative technology solutions
-              </p>
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-lg-4 mb-4 scroll-animate">
-              <div className="card service-card h-100">
-                <div className="card-body text-center p-5">
-                  <i className="bi bi-laptop service-icon"></i>
-                  <h4 className="card-title fw-bold mb-3">Technical Workshops & Expert-Led Seminars</h4>
-                  <p className="card-text text-muted mb-4">
-                    Interactive workshops and expert seminars focused on real-world tech skills and emerging tools for students and educators.
-                  </p>
-                  <ul className="list-unstyled text-start mb-4">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Sessions by professionals
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Using latest tech
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Custom academic content delivery
-                    </li>
-                  </ul>
-                  <div className="mt-auto">
-                    <span className="badge bg-light text-dark me-1 mb-2">AI & ML</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Flutter</span>
-                    <span className="badge bg-light text-dark mb-2">React.js</span>
+      {/* Services Grid (6 Cards) */}
+      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {serviceOfferings.map((svc) => (
+            <div
+              key={svc.id}
+              className="bg-[#0D0E12] border border-white/10 rounded-2xl p-7 flex flex-col justify-between hover:border-[#A855F7]/50 transition-all duration-300 group"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-mono font-bold text-[#8E929F]">
+                    {svc.id}
+                  </span>
+                  <div className="w-8 h-8 rounded-full bg-white/[0.04] flex items-center justify-center text-[#A855F7]">
+                    {svc.icon}
                   </div>
                 </div>
-              </div>
-            </div>
 
-            <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="card service-card h-100">
-                <div className="card-body text-center p-5">
-                  <i className="bi bi-person-workspace service-icon"></i>
-                  <h4 className="card-title fw-bold mb-3">Personal project guidance</h4>
-                  <p className="card-text text-muted mb-4">
-                    Personalized support for academic projects — including mentorship, coding help, and documentation guidance from start to finish.
-                  </p>
-                  <ul className="list-unstyled text-start mb-4">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      One-on-one mentorship
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Technical implementation support
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Project report & documentation help
-                    </li>
-                  </ul>
-                  <div className="mt-auto">
-                    <span className="badge bg-light text-dark me-1 mb-2">Implementation</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Mentorship</span>
-                    <span className="badge bg-light text-dark mb-2">Documention</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
-              <div className="card service-card h-100">
-                <div className="card-body text-center p-5">
-                  <i className="bi bi-phone service-icon"></i>
-                  <h4 className="card-title fw-bold mb-3">Hands-On Skill Development Programs</h4>
-                  <p className="card-text text-muted mb-4">
-                    Hands-on tech learning through interactive sessions, real-time guidance, and practical project work to build job-ready skills.
-                  </p>
-                  <ul className="list-unstyled text-start mb-4">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Real-world project-based learning
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Live coding & tool usage
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Industry-relevant skill development
-                    </li>
-                  </ul>
-                  <div className="mt-auto">
-                    <span className="badge bg-light text-dark me-1 mb-2">Seminars</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Internships</span>
-                    <span className="badge bg-light text-dark mb-2">Courses</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* IT Services */}
-      <section className="py-5 bg-light bg-pattern">
-        <div className="container">
-          <div className="row mb-5">
-            <div className="col-12 text-center scroll-animate">
-              <h2 className="section-title display-5 fw-bold">
-                <i className="bi bi-gear text-primary me-3"></i>
-                IT Services
-              </h2>
-              <p className="lead text-muted">
-                Complete IT solutions to power your business growth
-              </p>
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-lg-4 mb-4 scroll-animate">
-              <div className="card service-card h-100">
-                <div className="card-body text-center p-5">
-                  <i className="bi bi-globe service-icon"></i>
-                  <h4 className="card-title fw-bold mb-3">Website & App Development</h4>
-                  <p className="card-text text-muted mb-4">
-                    Modern, responsive websites and mobile applications built
-                    with the latest technologies, optimized for performance,
-                    security, and user experience.
-                  </p>
-                  <ul className="list-unstyled text-start mb-4">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Responsive web design
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      E-commerce solutions
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Mobile app development
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      SEO optimization
-                    </li>
-                  </ul>
-                  <div className="mt-auto">
-                    <span className="badge bg-light text-dark me-1 mb-2">Firebase</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Kotlin</span>
-                    <span className="badge bg-light text-dark mb-2">MERN</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="card service-card h-100">
-                <div className="card-body text-center p-5">
-                  <i className="bi bi-building service-icon"></i>
-                  <h4 className="card-title fw-bold mb-3">Software Solutions</h4>
-                  <p className="card-text text-muted mb-4">
-                    Custom software solutions built to streamline business operations, improve productivity, and solve real-world problems — from process automation to data management and customer interaction systems.
-                  </p>
-                  <ul className="list-unstyled text-start mb-4">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Workflow automation
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Billing & invoicing systems
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Inventory & asset management
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Customer development
-                    </li>
-                  </ul>
-                  <div className="mt-auto">
-                    <span className="badge bg-light text-dark me-1 mb-2">Java</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Spring Boot</span>
-                    <span className="badge bg-light text-dark mb-2">PostgreSQL</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
-              <div className="card service-card h-100">
-                <div className="card-body text-center p-5">
-                  <i className="bi bi-chat-dots service-icon"></i>
-                  <h4 className="card-title fw-bold mb-3">Tech Consulting & Digital transformation</h4>
-                  <p className="card-text text-muted mb-4">
-                    Strategic technology consulting to help you make informed
-                    decisions about your IT infrastructure, digital transformation,
-                    and technology roadmap.
-                  </p>
-                  <ul className="list-unstyled text-start mb-4">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      IT strategy planning
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Digitalization of business
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Technology audits
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      System optimization
-                    </li>
-                  </ul>
-                  <div className="mt-auto">
-                    <span className="badge bg-light text-dark me-1 mb-2">AWS</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Azure</span>
-                    <span className="badge bg-light text-dark mb-2">DevOps</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Service Process */}
-      <section className="py-5">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="section-title display-5 fw-bold">Our Service Process</h2>
-              <p className="lead text-muted">
-                How we deliver exceptional results for our clients
-              </p>
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-lg-3 col-md-6 mb-4 scroll-animate">
-              <div className="text-center process-step">
-                <div className="process-number">
-                  <span>1</span>
-                </div>
-                <h5 className="fw-bold mb-3">Discovery</h5>
-                <p className="text-muted">
-                  We understand your needs, goals, and challenges through
-                  detailed consultation and requirement analysis.
+                <h3 className="text-lg font-bold text-white group-hover:text-[#A855F7] transition-colors mb-2">
+                  {svc.title}
+                </h3>
+                <p className="text-xs text-[#8E929F] leading-relaxed mb-6">
+                  {svc.desc}
                 </p>
-                <div className="mt-3">
-                  <i className="bi bi-search text-primary fs-4"></i>
-                </div>
+
+                <ul className="space-y-2 mb-6 pt-4 border-t border-white/5">
+                  {svc.bullets.map((b, i) => (
+                    <li key={i} className="flex items-start text-xs text-white/90 leading-snug">
+                      <CheckCircle2 size={13} className="text-[#A855F7] mr-2 flex-shrink-0 mt-0.5" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
 
-            <div className="col-lg-3 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="text-center process-step">
-                <div className="process-number">
-                  <span>2</span>
+              <div>
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/5 mb-6">
+                  {svc.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="text-[10px] px-2.5 py-0.5 rounded-full bg-white/[0.03] text-[#8E929F] border border-white/5 font-mono"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
-                <h5 className="fw-bold mb-3">Planning</h5>
-                <p className="text-muted">
-                  We create a detailed project plan with timelines,
-                  milestones, and resource allocation for optimal results.
-                </p>
-                <div className="mt-3">
-                  <i className="bi bi-calendar-check text-primary fs-4"></i>
-                </div>
-              </div>
-            </div>
 
-            <div className="col-lg-3 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
-              <div className="text-center process-step">
-                <div className="process-number">
-                  <span>3</span>
-                </div>
-                <h5 className="fw-bold mb-3">Development</h5>
-                <p className="text-muted">
-                  Our expert team builds your solution using best practices,
-                  latest technologies, and rigorous quality standards.
-                </p>
-                <div className="mt-3">
-                  <i className="bi bi-code-slash text-primary fs-4"></i>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.6s' }}>
-              <div className="text-center process-step">
-                <div className="process-number">
-                  <span>4</span>
-                </div>
-                <h5 className="fw-bold mb-3">Delivery</h5>
-                <p className="text-muted">
-                  We deploy your solution, provide training, and offer
-                  ongoing support to ensure your success.
-                </p>
-                <div className="mt-3">
-                  <i className="bi bi-rocket-takeoff text-primary fs-4"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Technologies We Use */}
-      <section className="py-5 bg-light bg-pattern">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="section-title display-5 fw-bold">Technologies We Use</h2>
-              <p className="lead text-muted">
-                Cutting-edge tools and frameworks for modern solutions
-              </p>
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-lg-3 col-md-6 mb-4 scroll-animate">
-              <div className="card service-card text-center">
-                <div className="card-body p-4">
-                  <i className="bi bi-code-slash display-4 text-primary mb-3"></i>
-                  <h5 className="fw-bold">Frontend</h5>
-                  <div className="mt-3">
-                    <span className="badge bg-light text-dark me-1 mb-2">React</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Bootstrap</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Angular</span>
-                    <span className="badge bg-light text-dark mb-2">TypeScript</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="card service-card text-center">
-                <div className="card-body p-4">
-                  <i className="bi bi-server display-4 text-success mb-3"></i>
-                  <h5 className="fw-bold">Backend</h5>
-                  <div className="mt-3">
-                    <span className="badge bg-light text-dark me-1 mb-2">Node.js</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Python</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Java</span>
-                    <span className="badge bg-light text-dark mb-2">PHP</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
-              <div className="card service-card text-center">
-                <div className="card-body p-4">
-                  <i className="bi bi-database display-4 text-warning mb-3"></i>
-                  <h5 className="fw-bold">Database</h5>
-                  <div className="mt-3">
-                    <span className="badge bg-light text-dark me-1 mb-2">MongoDB</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">PostgreSQL</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">MySQL</span>
-                    <span className="badge bg-light text-dark mb-2">Redis</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.6s' }}>
-              <div className="card service-card text-center">
-                <div className="card-body p-4">
-                  <i className="bi bi-cloud display-4 text-info mb-3"></i>
-                  <h5 className="fw-bold">Cloud</h5>
-                  <div className="mt-3">
-                    <span className="badge bg-light text-dark me-1 mb-2">AWS</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">Azure</span>
-                    <span className="badge bg-light text-dark me-1 mb-2">GCP</span>
-                    <span className="badge bg-light text-dark mb-2">Docker</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-5 bg-primary text-white">
-        <div className="container text-center scroll-animate">
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              <h2 className="display-5 fw-bold mb-4">Ready to Get Started?</h2>
-              <p className="lead mb-5">
-                Let's discuss your project and find the perfect solution for your needs
-              </p>
-              <div className="d-flex justify-content-center gap-3 flex-wrap">
-                <Link to="/contact" className="btn btn-light btn-lg">
-                  <i className="bi bi-chat-dots me-2"></i>
-                  Get a Quote
+                <Link
+                  to="/contact"
+                  className="w-full py-2.5 rounded-xl bg-white/[0.04] hover:bg-[#A855F7] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors border border-white/10"
+                >
+                  <span>Request Scope</span>
+                  <ArrowUpRight size={13} />
                 </Link>
-                <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=CllgCKCDkjzZJDQnbGQTBsNbmGWjhtrRQlxsJLrPqDJLTwwTjJGbHlqrzszQdQTrxhxscKjnpvq" className="btn btn-primary btn-lg">
-                  <i className="bi bi-envelope me-2"></i>
-                  Email Us
-                </a>
-                <a href="tel:+919156333691" className="btn btn-success btn-lg">
-                  <i className="bi bi-telephone me-2"></i>
-                  Call Now
-                </a>
               </div>
             </div>
-          </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4-Step Methodology */}
+      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-20 border-t border-white/5">
+        <div className="mb-12">
+          <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
+            Process
+          </span>
+          <h2 className="text-3xl font-extrabold text-white">
+            How We Deliver.
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {processFlow.map((p) => (
+            <div
+              key={p.num}
+              className="bg-[#0D0E12] border border-white/10 rounded-2xl p-6 relative group hover:border-[#A855F7]/40 transition-colors"
+            >
+              <div className="text-4xl font-extrabold font-mono text-white/10 group-hover:text-[#A855F7]/30 transition-colors mb-3">
+                {p.num}
+              </div>
+              <h4 className="text-base font-bold text-white mb-2">{p.title}</h4>
+              <p className="text-xs text-[#8E929F] leading-relaxed">{p.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

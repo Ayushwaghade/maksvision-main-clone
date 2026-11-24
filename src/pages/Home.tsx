@@ -1,304 +1,640 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { 
+  ArrowUpRight, 
+  Code2, 
+  Boxes, 
+  BarChart3, 
+  Activity, 
+  Cpu, 
+  Network, 
+  CheckCircle2, 
+  ExternalLink,
+  ChevronRight
+} from 'lucide-react';
+import { Background3DDome, DomeShape } from '../components/Background3DDome';
 
-const Home: React.FC = () => {
+interface HomeProps {
+  isLoaded?: boolean;
+}
+
+export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
+  const [activeShape, setActiveShape] = useState<DomeShape>('sphere');
+  const [activeServiceIndex, setActiveServiceIndex] = useState(0);
+  const [hoveredCaseIndex, setHoveredCaseIndex] = useState(0);
+  const servicesSectionRef = useRef<HTMLElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Calculate starting vertical offset so watermark starts aligned with preloader center
+  const getCenterOffset = () => {
+    if (typeof window === 'undefined') return 250;
+    const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    const containerTop = vw >= 640 ? 96 : 80;
+    const padding = vw >= 640 ? 16 : 8;
+    const textHalfHeight = (0.15 * vw) / 2;
+    return Math.max(0, (vh / 2) - (containerTop + padding) - textHalfHeight);
+  };
+
+  const [startOffset, setStartOffset] = useState(getCenterOffset);
+
   useEffect(() => {
-    // Add scroll animation
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate');
-        }
-      });
-    }, observerOptions);
-
-    const animateElements = document.querySelectorAll('.scroll-animate');
-    animateElements.forEach(el => observer.observe(el));
-
-    return () => observer.disconnect();
+    const updateOffset = () => setStartOffset(getCenterOffset());
+    window.addEventListener('resize', updateOffset);
+    return () => window.removeEventListener('resize', updateOffset);
   }, []);
 
+  // 6 Services matching the exact video showcase
+  const services = [
+    {
+      id: '01',
+      title: 'Product Design',
+      shape: 'cube' as DomeShape,
+      desc: 'End-to-end user experience and interface architecture. We sculpt intuitive, high-conversion visual design systems and 3D web interactions.',
+      bullets: [
+        'User Journey Mapping & Wireframing',
+        'Interactive 3D Prototyping in Figma & WebGL',
+        'Design Systems & Accessible Component Libraries',
+      ],
+      tools: ['Figma', 'Blender', 'Spline', 'Tailwind'],
+    },
+    {
+      id: '02',
+      title: 'Development',
+      shape: 'code' as DomeShape,
+      desc: 'Robust, production-ready web and mobile engineering built with contemporary frameworks, optimized for extreme performance and SEO.',
+      bullets: [
+        'React, Next.js & TypeScript Architectures',
+        'High-Velocity Flutter & Cross-Platform Mobile Apps',
+        'Sub-Second Edge Rendering & Global CDN Hosting',
+      ],
+      tools: ['React', 'Next.js', 'Flutter', 'Node.js', 'PostgreSQL'],
+    },
+    {
+      id: '03',
+      title: 'GTM Strategy',
+      shape: 'chart' as DomeShape,
+      desc: 'Data-informed go-to-market execution, organic search authority, and funnel conversion tracking that accelerates pipeline growth.',
+      bullets: [
+        'Organic Search & Technical SEO Architecture',
+        'Behavioral Funnel Telemetry & Event Tracking',
+        'Product-Led Growth Experiments & A/B Loops',
+      ],
+      tools: ['Mixpanel', 'GA4', 'PostHog', 'Ahrefs'],
+    },
+    {
+      id: '04',
+      title: 'Healthcare Apps',
+      shape: 'medical' as DomeShape,
+      desc: 'HIPAA-compliant medical applications, patient care management systems, EHR software, and encrypted telehealth platforms.',
+      bullets: [
+        'End-to-End Encrypted Health Records',
+        'Telehealth Video Consultations & Queues',
+        'Doctor Appointment & Prescription Billing',
+      ],
+      tools: ['WebRTC', 'HL7/FHIR', 'Spring Boot', 'PostgreSQL'],
+    },
+    {
+      id: '05',
+      title: 'AI Development',
+      shape: 'ai' as DomeShape,
+      desc: 'Custom machine learning models, autonomous agent integrations, intelligent workflow automation, and predictive analytics engines.',
+      bullets: [
+        'Custom LLM Fine-Tuning & Vector RAG Pipelines',
+        'Predictive Data Modeling & Forecasting',
+        'Automated Computer Vision & OCR Systems',
+      ],
+      tools: ['Python', 'PyTorch', 'OpenAI', 'LangChain', 'Pinecone'],
+    },
+    {
+      id: '06',
+      title: 'IoT Development',
+      shape: 'iot' as DomeShape,
+      desc: 'Connected device telemetry, industrial IoT dashboards, firmware cloud synchronization, and sensor network management.',
+      bullets: [
+        'MQTT & WebSocket Device Telemetry',
+        'Low-Latency Edge Computing Pipelines',
+        'Real-Time Industrial Analytics Dashboards',
+      ],
+      tools: ['MQTT', 'AWS IoT', 'Docker', 'Raspberry Pi'],
+    },
+  ];
+
+  // Dynamic scroll listener: shifts shapes smoothly on normal scroll through services
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+
+      if (servicesSectionRef.current) {
+        const sectionRect = servicesSectionRef.current.getBoundingClientRect();
+        const focusY = window.innerHeight * 0.45;
+
+        // Above the services section -> sphere
+        if (sectionRect.top > focusY) {
+          setActiveShape((prev) => (prev !== 'sphere' ? 'sphere' : prev));
+          return;
+        }
+
+        // Inside services section -> shift shape according to nearest card
+        if (sectionRect.bottom > focusY - 120) {
+          let bestIdx = 0;
+          let minDiff = Infinity;
+
+          cardRefs.current.forEach((cardEl, idx) => {
+            if (!cardEl) return;
+            const rect = cardEl.getBoundingClientRect();
+            const center = (rect.top + rect.bottom) / 2;
+            const diff = Math.abs(center - focusY);
+            if (diff < minDiff) {
+              minDiff = diff;
+              bestIdx = idx;
+            }
+          });
+
+          setActiveServiceIndex((prev) => {
+            if (prev !== bestIdx) {
+              setActiveShape(services[bestIdx].shape);
+              return bestIdx;
+            }
+            return prev;
+          });
+          return;
+        }
+
+        // Scrolled past the services section into case studies/footer
+        setActiveShape((prev) => (prev !== 'sphere' ? 'sphere' : prev));
+      } else {
+        if (scrollY < 480) {
+          setActiveShape((prev) => (prev !== 'sphere' ? 'sphere' : prev));
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Case Studies matching video's list & dynamic preview
+  const caseStudies = [
+    {
+      id: '01',
+      client: 'Clinix AI',
+      tags: ['AI Development', 'Healthcare', 'Web App'],
+      title: 'Clinical Diagnostics & Patient Telemetry',
+      desc: 'An AI-driven medical platform providing real-time diagnostic assistance and automated patient record categorization.',
+      metric: '4.2x Faster Patient Triage',
+      mockupBg: 'from-[#7E22CE]/40 to-[#16162C]/60',
+      badge: 'LIVE SYSTEM',
+    },
+    {
+      id: '02',
+      client: 'Synergous',
+      tags: ['E-Commerce', 'Full-Stack', 'Next.js'],
+      title: 'Global Headless B2B Marketplace',
+      desc: 'High-throughput commercial portal processing multi-currency checkout, dynamic supplier catalogs, and custom ERP integration.',
+      metric: '40% Surge in Checkouts',
+      mockupBg: 'from-[#A855F7]/30 to-[#0D0E12]',
+      badge: 'ENTERPRISE',
+    },
+    {
+      id: '03',
+      client: 'Epistas',
+      tags: ['Product Design', 'Fintech', 'Dashboard'],
+      title: 'Algorithmic Asset Management Suite',
+      desc: 'High-density financial terminal dashboard visualizing portfolio risk vectors, order book liquidity, and real-time yield analytics.',
+      metric: '99.99% Execution Reliability',
+      mockupBg: 'from-[#1E1B4B] to-[#0D0E12]',
+      badge: 'PRODUCTION',
+    },
+    {
+      id: '04',
+      client: 'GMR Foundation',
+      tags: ['EdTech', 'LMS', 'Student Portal'],
+      title: 'Statewide University Learning Infrastructure',
+      desc: 'Unified education portal serving over 3,000 enrolled students with automated viva scoring, assignment submissions, and progress rubrics.',
+      metric: '98% Student Approval',
+      mockupBg: 'from-[#2E1065] to-[#0D0E12]',
+      badge: 'EDUCATION',
+    },
+    {
+      id: '05',
+      client: 'Feeture',
+      tags: ['Mobile App', 'IoT', 'Transit'],
+      title: 'Real-Time Smart Fleet & Transit Logistics',
+      desc: 'GPS-guided bus dispatch management system with passenger ticket QR validation, route optimization, and maintenance logs.',
+      metric: '120k Monthly Commuters',
+      mockupBg: 'from-[#172554] to-[#0D0E12]',
+      badge: 'MOBILE & IOT',
+    },
+  ];
+
+  // Testimonials Bento
+  const testimonials = [
+    {
+      quote:
+        'The 3D interactive experience MaksVision delivered blew our expectations away. Client engagement increased by 65% within weeks of launch.',
+      author: 'Ayush M.',
+      role: 'Principal Architect, Clinix AI',
+    },
+    {
+      quote:
+        'Their engineering rigor and mentorship are unmatched. They delivered complex enterprise architectures on schedule with zero compromises.',
+      author: 'Harish Bhamare',
+      role: 'Lead Engineer, Sandip University',
+    },
+    {
+      quote:
+        'Exceptional attention to typography, performance, and clean code. MaksVision operates like an elite global studio.',
+      author: 'Komal D.',
+      role: 'Founder, RetailMax Digital',
+    },
+  ];
+
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="hero-section d-flex align-items-center">
-        <div className="container hero-content">
-          <div className="row align-items-center">
-            <div className="col-lg-6 animate-fade-in-left">
-              <h1 className="hero-title">
-                Shaping Tommorow with clear Vision
-              </h1>
-              <p className="hero-subtitle">
-                At Maksvision, we bridge the gap between education and technology,
-                providing innovative solutions that transform learning experiences
-                and drive business growth with cutting-edge digital solutions.
-              </p>
-              <div className="d-flex flex-wrap gap-3 mt-4">
-                <Link to="/services" className="btn btn-primary btn-lg">
-                  <i className="bi bi-rocket-takeoff me-2"></i>
-                  Explore Our Services in detail
-                </Link>
-                <Link to="/contact" className="btn btn-primary btn-lg">
-                  <i className="bi bi-chat-dots me-2"></i>
-                  Contact Us
-                </Link>
+    <div className="relative min-h-screen bg-[#050507] text-white selection:bg-[#A855F7]/30 selection:text-white pt-24 sm:pt-28">
+      {/* ========================================================================= */}
+      {/* LAYER 1 (BOTTOM): HERO BACKGROUND BRAND TEXT (BEHIND 3D SPHERE)           */}
+      {/* Smoothly glides from loading screen center into aligned homepage position  */}
+      {/* Uses exact loading screen styling: watermark-text text-[15vw] tracking-tighter opacity-40 */}
+      {/* ========================================================================= */}
+      <motion.div
+        initial={isLoaded ? false : { y: startOffset }}
+        animate={{ y: isLoaded ? 0 : startOffset }}
+        transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute top-20 sm:top-24 left-0 right-0 pointer-events-none select-none z-0 overflow-hidden pt-2 sm:pt-4 flex items-center justify-center"
+      >
+        <span className="watermark-text text-[15vw] tracking-tighter block leading-none w-full text-center whitespace-nowrap opacity-40">
+          MAKSVISION
+        </span>
+      </motion.div>
+
+      {/* ========================================================================= */}
+      {/* LAYER 2 (MIDDLE): 3D SPHERE DOME (ABOVE MAKSVISION, BELOW HEADLINE)       */}
+      {/* ========================================================================= */}
+      <Background3DDome
+        activeShape={activeShape}
+      />
+
+      {/* ========================================================================= */}
+      {/* LAYER 3 (TOP): HERO SECTION (ABOVE 3D SPHERE)                             */}
+      {/* ========================================================================= */}
+      <section className="relative z-20 min-h-[calc(100vh-7rem)] flex flex-col justify-between px-6 sm:px-12 max-w-7xl mx-auto pt-4 pb-10">
+        {/* Hero Top Spacer */}
+        <div className="h-4" />
+
+        {/* Hero Centered Headline (In front of 3D particle globe, shifted to bottom) */}
+        <motion.div
+          initial={isLoaded ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 24 }}
+          transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-20 text-center max-w-4xl mx-auto my-auto py-8 sm:py-12 translate-y-6 sm:translate-y-10"
+        >
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-[-0.03em] leading-[1.08] text-white drop-shadow-[0_4px_24px_rgba(5,5,7,0.95)]">
+            Building <span className="font-extrabold text-white">Digital Solutions</span> <br />
+            <span className="font-extrabold text-gradient-indigo">That Matter.</span>
+          </h1>
+        </motion.div>
+
+        {/* Hero Bottom Split: Value Prop + Pill CTA on Left | 3-Column Metrics on Right */}
+        <div className="relative z-20 grid grid-cols-1 md:grid-cols-12 gap-8 items-end pt-8 border-t border-white/5">
+          {/* Bottom Left: Short 2-line value proposition + Indigo Pill CTA */}
+          <div className="md:col-span-6 space-y-4 text-center md:text-left">
+            <p className="text-sm text-[#8E929F] max-w-sm leading-relaxed font-normal">
+              An engineering-led digital studio turning complex challenges into high-performance 3D web systems.
+            </p>
+            <Link
+              to="/contact"
+              className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-semibold tracking-wide transition-all shadow-lg shadow-[#A855F7]/30"
+            >
+              <span>Start Your Project</span>
+              <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center transition-transform group-hover:rotate-45">
+                <ArrowUpRight size={12} className="text-white" />
+              </div>
+            </Link>
+          </div>
+
+          {/* Bottom Right: 3-Column Metric Bar with Tabular Numerals */}
+          <div className="md:col-span-6 grid grid-cols-3 gap-4 border-l-0 md:border-l border-white/5 md:pl-8 text-center md:text-left">
+            <div>
+              <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums font-mono">
+                50<span className="text-[#A855F7]">+</span>
+              </div>
+              <div className="text-[11px] uppercase tracking-wider text-[#8E929F] mt-1 font-semibold">
+                Projects Delivered
               </div>
             </div>
-            <div className="col-lg-6 text-center animate-fade-in-right">
-              <div className="hero-image mt-5 mt-lg-0">
-                <div className="animate-float">
-                  <i className="bi bi-laptop display-1 text-white mb-4"></i>
-                </div>
-                <div className="row mt-4">
-                  <div className="col-4">
-                    <div className="animate-float">
-                      <i className="bi bi-book display-4 text-white opacity-75"></i>
-                    </div>
-                  </div>
-                  <div className="col-4">
-                    <div className="animate-float" style={{ animationDelay: '1s' }}>
-                      <i className="bi bi-code-slash display-4 text-white opacity-75"></i>
-                    </div>
-                  </div>
-                  <div className="col-4">
-                    <div className="animate-float" style={{ animationDelay: '0.5s' }}>
-                      <i className="bi bi-gear display-4 text-white opacity-75"></i>
-                    </div>
-                  </div>
-                </div>
+            <div>
+              <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums font-mono">
+                100<span className="text-[#A855F7]">%</span>
+              </div>
+              <div className="text-[11px] uppercase tracking-wider text-[#8E929F] mt-1 font-semibold">
+                Client Satisfaction
+              </div>
+            </div>
+            <div>
+              <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums font-mono">
+                24<span className="text-[#A855F7]">/7</span>
+              </div>
+              <div className="text-[11px] uppercase tracking-wider text-[#8E929F] mt-1 font-semibold">
+                Support Available
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section className="py-5 bg-pattern">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-10 text-center scroll-animate">
-              <h2 className="section-title display-5 fw-bold">
-                About <span className="gradient-text">MaksVision</span>
+      {/* ========================================================================= */}
+      {/* 2. INTERACTIVE SERVICES SHOWCASE (SPLIT STICKY LAYOUT)                   */}
+      {/* ========================================================================= */}
+      <section ref={servicesSectionRef} className="relative z-20 py-32 px-6 sm:px-12 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left Column: Sticky 3D Particle Canvas that morphs shapes */}
+          <div className="lg:col-span-5 sticky top-32 h-[420px] flex flex-col justify-between p-6 pointer-events-none">
+            <div className="w-fit px-3.5 py-1.5 rounded-full bg-[#0D0E12] border border-white/10 text-xs font-mono text-[#A855F7] flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] animate-pulse" />
+              <span>3D MESH://{activeShape.toUpperCase()}</span>
+            </div>
+
+            <div className="bg-[#0D0E12]/80 backdrop-blur-md p-4 rounded-xl border border-white/10 pointer-events-auto">
+              <span className="text-[10px] font-mono tracking-widest text-[#8E929F] uppercase block mb-1">
+                Active Service Representation:
+              </span>
+              <div className="text-sm font-bold text-white">
+                {services[activeServiceIndex].title}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Cards (Active card has vibrant indigo vertical gradient) */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="mb-8">
+              <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
+                Capabilities
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Our Services.
               </h2>
-              <p className="lead text-muted mb-5">
-                We are a forward-thinking company specializing in educational technology
-                and IT services. Our mission is to empower institutions and businesses
-                with cutting-edge solutions that enhance learning outcomes and operational efficiency.
-              </p>
-              <div className="row">
-                <div className="col-md-4 mb-4 scroll-animate">
-                  <div className="card service-card h-100">
-                    <div className="feature-item">
-                      <i className="bi bi-award feature-icon"></i>
-                      <h5 className="fw-bold">Excellence</h5>
-                      <p className="text-muted">Delivering top-quality solutions with attention to detail</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-md-4 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-                  <div className="card service-card h-100">
-                    <div className="feature-item">
-                      <i className="bi bi-lightbulb feature-icon"></i>
-                      <h5 className="fw-bold">Innovation</h5>
-                      <p className="text-muted">Cutting-edge technology and creative problem-solving</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-md-4 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
-                  <div className="card service-card h-100">
-                    <div className="feature-item">
-                      <i className="bi bi-people feature-icon"></i>
-                      <h5 className="fw-bold">Partnership</h5>
-                      <p className="text-muted">Building lasting relationships with our clients</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Services Overview */}
-      <section className="py-5 bg-light">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="section-title display-5 fw-bold">Our Core Services</h2>
-              <p className="lead text-muted">
-                Comprehensive solutions for education and technology needs
-              </p>
-            </div>
-          </div>
+            {services.map((svc, idx) => {
+              const isActive = idx === activeServiceIndex;
+              return (
+                <div
+                  key={svc.id}
+                  ref={(el) => { cardRefs.current[idx] = el; }}
+                  onClick={() => {
+                    setActiveServiceIndex(idx);
+                    setActiveShape(svc.shape);
+                  }}
+                  onMouseEnter={() => {
+                    setActiveServiceIndex(idx);
+                    setActiveShape(svc.shape);
+                  }}
+                  className={`cursor-pointer rounded-2xl p-6 sm:p-7 transition-all duration-300 ${
+                    isActive
+                      ? 'card-active-gradient shadow-2xl scale-[1.01]'
+                      : 'card-inactive-dark'
+                  }`}
+                >
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <span className={`text-xs font-mono font-bold ${isActive ? 'text-white/80' : 'text-[#8E929F]'}`}>
+                        {svc.id}
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-bold text-white mt-1">
+                        {svc.title}
+                      </h3>
+                    </div>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform ${
+                      isActive ? 'bg-white/20 text-white rotate-45' : 'text-[#8E929F]'
+                    }`}>
+                      <ArrowUpRight size={16} />
+                    </div>
+                  </div>
 
-          <div className="row">
-            <div className="col-lg-6 mb-4 scroll-animate">
-              <div className="card service-card h-100">
-                <div className="card-body text-center p-5">
-                  <i className="bi bi-mortarboard service-icon"></i>
-                  <h3 className="card-title fw-bold mb-3">TechEd Solutions</h3>
-                  <p className="card-text text-muted mb-4">
-                    Empowering students and institutions through hands-on workshops, expert-led seminars, and personalized academic project support designed to boost practical skills and real world learning.
+                  <p className="text-xs sm:text-sm text-[#8E929F] mt-3 leading-relaxed">
+                    {svc.desc}
                   </p>
-                  <ul className="list-unstyled text-start mb-4">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Technical Workshops & Training Sessions
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Industry-Relevant Seminars & Expert Talks
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Personal project guidance
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Hands-On Skill Development Programs
-                    </li>
-                  </ul>
-                  <Link to="/services" className="btn btn-outline-primary">
-                    <i className="bi bi-arrow-right me-2"></i>
-                    Learn More
-                  </Link>
-                </div>
-              </div>
-            </div>
 
-            <div className="col-lg-6 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="card service-card h-100">
-                <div className="card-body text-center p-5">
-                  <i className="bi bi-laptop service-icon"></i>
-                  <h3 className="card-title fw-bold mb-3">IT Services</h3>
-                  <p className="card-text text-muted mb-4">
-                    We offer comprehensive IT solutions, including modern web development, custom software applications, and expert technology consulting — all tailored to meet your business goals and drive digital growth.
-                  </p>
-                  <ul className="list-unstyled text-start mb-4">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Website & App Development
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Software Solutions
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Tech Consulting
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Digital Transformation
-                    </li>
+                  {/* Bulleted deliverables */}
+                  <ul className="space-y-1.5 mt-4 pt-4 border-t border-white/5">
+                    {svc.bullets.map((b, i) => (
+                      <li key={i} className="flex items-center text-xs text-white/90">
+                        <CheckCircle2 size={13} className="text-[#A855F7] mr-2 flex-shrink-0" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
                   </ul>
-                  <Link to="/services" className="btn btn-outline-primary">
-                    <i className="bi bi-arrow-right me-2"></i>
-                    Learn More
-                  </Link>
+
+                  {/* Tool icons pills */}
+                  <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-white/5">
+                    {svc.tools.map((t) => (
+                      <span
+                        key={t}
+                        className={`text-[10px] px-2.5 py-0.5 rounded-full font-medium ${
+                          isActive ? 'bg-black/30 text-white border border-white/10' : 'bg-white/5 text-[#8E929F]'
+                        }`}
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-5">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="section-title display-5 fw-bold">
-                Why Choose <span className="gradient-text">Maksvision</span>?
-              </h2>
-              <p className="lead text-muted">Three core principles that set us apart</p>
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-lg-4 mb-4 scroll-animate">
-              <div className="feature-item">
-                <i className="bi bi-currency-dollar feature-icon"></i>
-                <h4 className="fw-bold mb-3">Affordable</h4>
-                <p className="text-muted">
-                  Cost-effective solutions that deliver maximum value
-                  without compromising on quality. We believe great
-                  technology should be accessible to everyone.
-                </p>
-                <div className="mt-4">
-                  <span className="badge bg-primary me-1">Transparent Pricing</span>
-                  <span className="badge bg-primary me-2">No Hidden Costs</span>
-                  <span className="badge bg-primary">Flexible Plans</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="feature-item">
-                <i className="bi bi-lightbulb feature-icon"></i>
-                <h4 className="fw-bold mb-3">Innovative</h4>
-                <p className="text-muted">
-                  Cutting-edge technology and creative approaches
-                  to solve complex challenges. We stay ahead of
-                  trends to deliver future-ready solutions.
-                </p>
-                <div className="mt-4">
-                  <span className="badge bg-primary me-2">Latest Tech</span>
-                  <span className="badge bg-primary me-2">Creative Solutions</span>
-                  <span className="badge bg-primary">Future-Ready</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
-              <div className="feature-item">
-                <i className="bi bi-arrows-expand feature-icon"></i>
-                <h4 className="fw-bold mb-3">Scalable</h4>
-                <p className="text-muted">
-                  Future-ready solutions that grow with your
-                  business and adapt to changing needs. Built
-                  for performance and expansion.
-                </p>
-                <div className="mt-5">
-                  <span className="badge bg-primary me-2">Modular Design</span>
-                  <span className="badge bg-primary me-2">Easy Upgrades</span>
-                  <span className="badge bg-primary">High Performance</span>
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* ========================================================================= */}
+      {/* 3. CASE STUDIES (INTERACTIVE NUMBERED LIST + DEVICE PREVIEW)              */}
+      {/* ========================================================================= */}
+      <section className="relative z-20 py-32 px-6 sm:px-12 max-w-7xl mx-auto">
+        <div className="mb-14">
+          <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
+            Selected Work
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Case Studies.
+          </h2>
         </div>
-      </section>
 
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          {/* Left Side: Clean Numbered List */}
+          <div className="lg:col-span-6 space-y-2">
+            {caseStudies.map((cs, index) => {
+              const isHovered = index === hoveredCaseIndex;
+              return (
+                <div
+                  key={cs.id}
+                  onMouseEnter={() => setHoveredCaseIndex(index)}
+                  onClick={() => setHoveredCaseIndex(index)}
+                  className={`cursor-pointer rounded-xl p-5 border transition-all duration-200 flex items-center justify-between ${
+                    isHovered
+                      ? 'bg-[#0D0E12] border-[#A855F7]/50 pl-7'
+                      : 'bg-transparent border-white/5 hover:border-white/15'
+                  }`}
+                >
+                  <div className="flex items-center space-x-4">
+                    <span className="text-xs font-mono text-[#8E929F] font-bold">{cs.id}</span>
+                    <div>
+                      <h4 className="text-base font-bold text-white">{cs.client}</h4>
+                      <div className="flex flex-wrap gap-1.5 mt-1">
+                        {cs.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-[10px] font-mono text-[#8E929F] bg-white/[0.03] px-2 py-0.5 rounded"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
 
+                  <ArrowUpRight
+                    size={16}
+                    className={`transition-all duration-200 ${
+                      isHovered ? 'text-[#A855F7] translate-x-1 -translate-y-1 opacity-100' : 'text-transparent opacity-0'
+                    }`}
+                  />
+                </div>
+              );
+            })}
+          </div>
 
-      {/* CTA Section */}
-      <section className="py-5 bg-pattern">
-        <div className="container text-center scroll-animate">
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              <h2 className="display-5 fw-bold mb-4">
-                Ready to Transform Your <span className="gradient-text">Business</span>?
-              </h2>
-              <p className="lead text-muted mb-5">
-                Let's discuss how Maksvision can help you achieve your goals with
-                innovative technology solutions tailored to your needs.
+          {/* Right Side: Floating Device Mockup Frame */}
+          <div className="lg:col-span-6 bg-[#0D0E12] border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden min-h-[380px]">
+            {/* Window bar */}
+            <div className="flex items-center justify-between border-b border-white/5 pb-4">
+              <div className="flex items-center space-x-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
+              </div>
+              <span className="text-[11px] font-mono text-[#8E929F]">
+                https://maksvision.io/work/{caseStudies[hoveredCaseIndex].client.toLowerCase().replace(/\s+/g, '-')}
+              </span>
+            </div>
+
+            {/* Screen Content preview */}
+            <div className="py-8 my-auto space-y-4">
+              <span className="text-[10px] font-mono tracking-widest text-[#A855F7] uppercase font-semibold px-2.5 py-1 rounded bg-[#A855F7]/10 border border-[#A855F7]/20">
+                {caseStudies[hoveredCaseIndex].badge}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+                {caseStudies[hoveredCaseIndex].title}
+              </h3>
+              <p className="text-sm text-[#8E929F] leading-relaxed max-w-md">
+                {caseStudies[hoveredCaseIndex].desc}
               </p>
-              <div className="d-flex justify-content-center gap-3 flex-wrap">
-                <Link to="/contact" className="btn btn-primary btn-lg">
-                  <i className="bi bi-rocket-takeoff me-2"></i>
-                  Get Started Today
-                </Link>
-                <Link to="/ourwork" className="btn btn-outline-primary btn-lg">
-                  <i className="bi bi-eye me-2"></i>
-                  View Our Work
-                </Link>
+              <div className="pt-2 text-xs font-mono text-emerald-400 font-bold">
+                ✓ {caseStudies[hoveredCaseIndex].metric}
               </div>
+            </div>
+
+            {/* Frame Footer */}
+            <div className="pt-4 border-t border-white/5 flex items-center justify-between">
+              <span className="text-xs text-[#8E929F]">Detailed Architecture Ready</span>
+              <Link
+                to="/ourwork"
+                className="text-xs font-semibold text-[#A855F7] hover:underline flex items-center gap-1"
+              >
+                <span>View Full Case Study</span>
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 4. TESTIMONIALS (ASYMMETRIC BENTO GRID) & MONOCHROME LOGO MARQUEE        */}
+      {/* ========================================================================= */}
+      <section className="relative z-20 py-32 px-6 sm:px-12 max-w-7xl mx-auto">
+        <div className="mb-14">
+          <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
+            Endorsements
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            What our clients <br />
+            say about us.
+          </h2>
+        </div>
+
+        {/* Asymmetric Bento Grid of Dark Cards with Oversized Quotation Marks */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+          {testimonials.map((t, idx) => (
+            <div
+              key={idx}
+              className="bg-[#0D0E12] border border-white/10 rounded-2xl p-7 flex flex-col justify-between hover:border-white/20 transition-colors"
+            >
+              <div>
+                <span className="text-5xl font-serif text-[#A855F7] leading-none block mb-2">
+                  “
+                </span>
+                <p className="text-sm text-white/90 leading-relaxed font-normal mb-6">
+                  {t.quote}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-white/5">
+                <div className="text-sm font-bold text-white">{t.author}</div>
+                <div className="text-xs text-[#8E929F] mt-0.5">{t.role}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Seamless Infinite Horizontal Marquee of Monochrome Logos */}
+        <div className="pt-8 text-center">
+          <span className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold block mb-8">
+            Trusted by Industry Leaders
+          </span>
+
+          <div className="overflow-hidden relative select-none marquee-mask">
+            <div className="flex space-x-16 animate-marquee whitespace-nowrap py-3">
+              {[
+                'Cognizant',
+                'Toyota',
+                'Trimble',
+                'e2open',
+                'Lowe’s',
+                'Injazat',
+                'Sandip University',
+                'SSBT Jalgaon',
+                'GMR Tech',
+              ].map((logo, idx) => (
+                <div
+                  key={idx}
+                  className="text-lg font-bold tracking-tight text-[#8E929F]/70 hover:text-white transition-colors cursor-default font-sans"
+                >
+                  {logo}
+                </div>
+              ))}
+            </div>
+
+            <div className="flex space-x-16 animate-marquee whitespace-nowrap py-3" aria-hidden="true">
+              {[
+                'Cognizant',
+                'Toyota',
+                'Trimble',
+                'e2open',
+                'Lowe’s',
+                'Injazat',
+                'Sandip University',
+                'SSBT Jalgaon',
+                'GMR Tech',
+              ].map((logo, idx) => (
+                <div
+                  key={`repeat-${idx}`}
+                  className="text-lg font-bold tracking-tight text-[#8E929F]/70 hover:text-white transition-colors cursor-default font-sans"
+                >
+                  {logo}
+                </div>
+              ))}
             </div>
           </div>
         </div>

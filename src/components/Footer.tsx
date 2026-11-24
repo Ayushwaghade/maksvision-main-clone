@@ -1,108 +1,210 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowUpRight, Clock, Mail, MapPin } from 'lucide-react';
+import { FaLinkedin, FaInstagram, FaWhatsapp, FaGithub } from 'react-icons/fa';
+import AstronautVisual from './AstronautVisual';
 
-const Footer: React.FC = () => {
+export const Footer: React.FC = () => {
+  const [time, setTime] = useState<string>('');
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setTime(
+        now.toLocaleTimeString('en-US', {
+          hour12: true,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          timeZone: 'Asia/Kolkata',
+        })
+      );
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <footer className="footer py-5">
-      <div className="container">
-        <div className="row">
-          <div className="col-lg-4 col-md-6 mb-4">
-            <h5 className="text-white mb-3">
-              <i className="bi bi-lightning-charge-fill me-2"></i>
-              Maksvision
-            </h5>
-            <p className="text-light">
-              Shaping Tomorrow with Clear Vision
-            </p>
-          </div>
+    <footer className="relative bg-[#050507] pt-12 pb-8 overflow-hidden select-none">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
+        {/* ========================================================================= */}
+        {/* CTA BANNER WITH ASTRONAUT & DARK PURPLE/INDIGO SILK WAVE CONTAINER       */}
+        {/* ========================================================================= */}
+        <div className="relative rounded-3xl p-8 sm:p-14 mb-20 overflow-hidden bg-gradient-to-r from-[#16162C] via-[#211E4E] to-[#121324] border border-white/10 shadow-2xl">
+          {/* Ambient silk wave glows */}
+          <div className="absolute -left-20 -top-20 w-96 h-96 rounded-full bg-[#A855F7]/25 blur-3xl pointer-events-none" />
+          <div className="absolute right-10 bottom-0 w-80 h-80 rounded-full bg-[#9333EA]/20 blur-3xl pointer-events-none" />
 
-          <div className="col-lg-2 col-md-6 mb-4">
-            <h6 className="text-white mb-3">Quick Links</h6>
-            <ul className="list-unstyled">
-              {[
-                { path: '/', label: 'Home' },
-                { path: '/about', label: 'About' },
-                { path: '/services', label: 'Services' },
-                { path: '/ourwork', label: 'Our Work' },
-                { path: '/contact', label: 'Contact' }
-              ].map(({ path, label }) => (
-                <li key={path}>
-                  <Link to={path} className="text-white text-decoration-none">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left text & CTA */}
+            <div className="lg:col-span-8 space-y-6 text-center lg:text-left">
+              <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold">
+                Start a Conversation
+              </span>
+              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                Let's Create Something <br />
+                <span className="text-gradient-indigo">That Matters.</span>
+              </h2>
+              <p className="text-sm text-[#8E929F] max-w-lg leading-relaxed">
+                Whether launching a pioneering AI platform, enterprise software, or mentoring the next generation of engineers — we're ready.
+              </p>
+              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                <Link
+                  to="/contact"
+                  className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-xl shadow-[#A855F7]/30 hover:scale-105"
+                >
+                  <span>Start Project</span>
+                  <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center transition-transform group-hover:rotate-45">
+                    <ArrowUpRight size={13} className="text-white" />
+                  </div>
+                </Link>
+                <Link
+                  to="/ourwork"
+                  className="px-6 py-3.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/10 transition-colors"
+                >
+                  Explore Our Work ↗
+                </Link>
+              </div>
+            </div>
 
-          <div className="col-lg-3 col-md-6 mb-4">
-            <h6 className="text-white mb-3">Services</h6>
-            <ul className="list-unstyled">
-              {[
-                'EdTech Solutions',
-                'IT Services',
-                'Web Development',
-                'Cross-Platform App Development',
-                'Custom Solution',
-                'Digital Consulting',
-                'Business Process Automation',
-                'SEO & Performance Optimization'
-              ].map((service, index) => (
-                <li key={index}>
-                  <Link to="/services" className="text-white text-decoration-none">
-                    {service}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="col-lg-3 col-md-6 mb-4">
-            <h6 className="text-white mb-3">Contact Info</h6>
-            <ul className="list-unstyled text-light">
-              <li>
-                <i className="bi bi-envelope me-2"></i>
-                maksvisionofficial@gmail.com
-              </li>
-              <li>
-                <i className="bi bi-telephone me-2"></i>
-                +91 9156333691
-              </li>
-              <li>
-                <i className="bi bi-geo-alt me-2"></i>
-                Khamgaon, Maharashtra
-              </li>
-            </ul>
-
-            <div className="social-links mt-3">
-              <a href="https://www.linkedin.com/company/maskvision-edutech-it-servises" className="me-3" target="_blank" rel="noopener noreferrer">
-                <i className="bi bi-linkedin fs-5"></i>
-              </a>
-              <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=CllgCKCDkjzZJDQnbGQTBsNbmGWjhtrRQlxsJLrPqDJLTwwTjJGbHlqrzszQdQTrxhxscKjnpvq" className="me-3" target="_blank" rel="noopener noreferrer">
-                <i className="bi bi-envelope-fill fs-5"></i>
-              </a>
-              <a href="https://www.instagram.com/maksvisionofficial/profilecard/?igsh=NzY4M3Eya2syZ3Q0" className="me-3" target="_blank" rel="noopener noreferrer">
-                <i className="bi bi-instagram fs-5"></i>
-              </a>
-              <a href="https://wa.me/919156333691" className="me-3" target="_blank" rel="noopener noreferrer">
-                <i className="bi bi-whatsapp fs-5"></i>
-              </a>
+            {/* Right: Floating Astronaut in Space Visual */}
+            <div className="lg:col-span-4 flex justify-center lg:justify-end">
+              <AstronautVisual className="w-64 h-64 sm:w-80 sm:h-80" />
             </div>
           </div>
         </div>
 
-        <hr className="my-4" />
+        {/* ========================================================================= */}
+        {/* 4-COLUMN FOOTER NAVIGATION & LIVE CLOCK TELEMETRY                         */}
+        {/* ========================================================================= */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-white/5">
+          {/* Column 1: Brand & Live Clock */}
+          <div className="md:col-span-4 space-y-4">
+            <div className="flex items-center gap-2">
+              <span className="font-extrabold text-xl tracking-tight text-white">MAKSVISION</span>
+              <span className="w-2 h-2 rounded-full bg-[#A855F7] animate-pulse" />
+            </div>
+            <p className="text-xs text-[#8E929F] max-w-xs leading-relaxed">
+              Engineering-led digital studio architecting advanced 3D web systems, enterprise architectures, and clinical intelligence platforms.
+            </p>
 
-        <div className="row align-items-center">
-          <div className="col-md-6">
-            <p className="mb-0 text-light">
-              © 2025 Maksvision Edu Tech and IT Services. All rights reserved.
-            </p>
+            {/* Live Clock Telemetry Pill */}
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0D0E12] border border-white/10 text-[11px] font-mono text-[#8E929F]">
+              <Clock size={12} className="text-[#A855F7]" />
+              <span>IST</span>
+              <span className="text-white font-semibold tabular-nums">{time || '12:00:00 PM'}</span>
+              <span className="text-white/30">|</span>
+              <span className="flex items-center gap-1">
+                <MapPin size={10} /> IN
+              </span>
+            </div>
+
+            <div className="pt-2 flex items-center gap-2 text-xs text-[#8E929F]">
+              <Mail size={13} className="text-[#A855F7]" />
+              <a
+                href="mailto:maksvisionofficial@gmail.com"
+                className="text-sm text-white hover:text-[#A855F7] transition-colors font-mono"
+              >
+                maksvisionofficial@gmail.com
+              </a>
+            </div>
           </div>
-          <div className="col-md-6 text-md-end">
-            <p className="mb-0 text-light">
-              Made with <i className="bi bi-heart-fill text-danger"></i> in India
-            </p>
+
+          {/* Column 2: Services */}
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold">
+              Services
+            </h4>
+            <ul className="space-y-2 text-sm text-[#8E929F]">
+              <li><Link to="/services" className="hover:text-white transition-colors">Product Design</Link></li>
+              <li><Link to="/services" className="hover:text-white transition-colors">Full-Stack Development</Link></li>
+              <li><Link to="/services" className="hover:text-white transition-colors">GTM & Growth Strategy</Link></li>
+              <li><Link to="/services" className="hover:text-white transition-colors">Healthcare & Clinical Apps</Link></li>
+              <li><Link to="/services" className="hover:text-white transition-colors">AI & Neural Networks</Link></li>
+              <li><Link to="/services" className="hover:text-white transition-colors">IoT & Cloud Architecture</Link></li>
+            </ul>
+          </div>
+
+          {/* Column 3: Case Studies */}
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold">
+              Showcase
+            </h4>
+            <ul className="space-y-2 text-sm text-[#8E929F]">
+              <li><Link to="/ourwork" className="hover:text-white transition-colors">Clinix LMS Portal</Link></li>
+              <li><Link to="/ourwork" className="hover:text-white transition-colors">Synergous E-Commerce</Link></li>
+              <li><Link to="/ourwork" className="hover:text-white transition-colors">Epistas Healthcare</Link></li>
+              <li><Link to="/ourwork" className="hover:text-white transition-colors">GMR Foundation Tracker</Link></li>
+              <li><Link to="/ourwork" className="hover:text-white transition-colors">Feeture Transit Logistics</Link></li>
+            </ul>
+          </div>
+
+          {/* Column 4: Social Channels */}
+          <div className="md:col-span-2 space-y-3">
+            <h4 className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold">
+              Social
+            </h4>
+            <ul className="space-y-2 text-sm text-[#8E929F]">
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/maskvision-edutech-it-servises"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center gap-1.5"
+                >
+                  <FaLinkedin size={14} /> <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/maksvisionofficial/profilecard/?igsh=NzY4M3Eya2syZ3Q0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center gap-1.5"
+                >
+                  <FaInstagram size={14} /> <span>Instagram</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/919156333691"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center gap-1.5"
+                >
+                  <FaWhatsapp size={14} /> <span>WhatsApp</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center gap-1.5"
+                >
+                  <FaGithub size={14} /> <span>GitHub</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* ========================================================================= */}
+        {/* GIANT CROPPED WATERMARK LOGO SPANNING THE VERY BOTTOM EDGE               */}
+        {/* ========================================================================= */}
+        <div className="relative pt-12 pb-4 overflow-hidden flex flex-col items-center">
+          <div className="w-full flex justify-between items-center text-xs text-[#8E929F] mb-6">
+            <p>© 2025 MaksVision Edu Tech and IT Services. All rights reserved.</p>
+            <p className="font-mono text-[11px]">VERSION://3.0.0_3D</p>
+          </div>
+
+          {/* Massive cropped brand watermark text spanning edge-to-edge */}
+          <div className="w-full overflow-hidden text-center pointer-events-none select-none -mb-10 sm:-mb-16">
+            <span className="watermark-text text-[18vw] leading-none tracking-tighter opacity-70 block font-black">
+              MAKSVISION
+            </span>
           </div>
         </div>
       </div>
