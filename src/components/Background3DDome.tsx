@@ -163,39 +163,132 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
         }
       }
     } else if (shape === 'chart') {
-      // Four solid filled bars (full volume, not just a thin core) + a
-      // thick filled arrow wedge instead of a single-pixel-wide line.
-      const barHeights = [0.85, 1.55, 2.2, 2.8];
-      const barX = [-1.4, -0.47, 0.47, 1.4];
-      const barWidth = 0.42;
-      const barDepth = 0.42;
-      const barTotal = Math.floor(count * 0.72);
-      const arrowTotal = count - barTotal;
+      // Iconic 3D Growth Trend & Ascending Metric Chart:
+      // 1. Horizontal X-axis grounding baseline
+      // 2. 4 solid volumetric ascending bars with front/back/lateral faces and top caps
+      // 3. Dynamic upward-sweeping exponential trendline floating in front (z = 0.26)
+      // 4. Prominent 3D notched chevron arrowhead pointing up-right into the future
+      const barHeights = [0.65, 1.25, 1.85, 2.45];
+      const barX = [-1.25, -0.42, 0.42, 1.25];
+      const barWidth = 0.48;
+      const barDepth = 0.40;
+      const yBase = -1.50;
 
-      for (let i = 0; i < barTotal; i++) {
+      const baseLineTotal = Math.floor(count * 0.06);
+      const barTotal = Math.floor(count * 0.44);
+      const curveTotal = Math.floor(count * 0.32);
+      const arrowTotal = count - baseLineTotal - barTotal - curveTotal;
+
+      // 1. Grounding X-Axis Baseline
+      for (let i = 0; i < baseLineTotal; i++) {
         const i3 = i * 3;
-        const barIdx = Math.floor(halton(i + 1, 13) * 4) % 4;
-        const hgt = barHeights[barIdx];
-        const [hu, hv] = h2(i);
-        const hh = halton(i + 1, 19);
-        positions[i3] = barX[barIdx] + (hu - 0.5) * barWidth;
-        positions[i3 + 1] = -1.4 + hh * hgt;
-        positions[i3 + 2] = (hv - 0.5) * barDepth;
+        const [u, v] = h2(i);
+        positions[i3] = (u - 0.5) * 3.1 - 0.05;
+        positions[i3 + 1] = yBase + (v - 0.5) * 0.08 - 0.04;
+        positions[i3 + 2] = (halton(i + 1, 5) - 0.5) * 0.25;
       }
 
+      // 2. Four Ascending Volumetric Architectural Bars
+      for (let i = 0; i < barTotal; i++) {
+        const i3 = (baseLineTotal + i) * 3;
+        const barIdx = Math.floor(halton(i + 1, 13) * 4) % 4;
+        const hgt = barHeights[barIdx];
+        const bx = barX[barIdx] - 0.05;
+        const [u, v] = h2(i);
+        const isFace = halton(i + 1, 7) < 0.74;
+
+        if (isFace) {
+          const face = Math.floor(halton(i + 1, 11) * 5) % 5;
+          if (face === 0) {
+            // Front face
+            positions[i3] = bx + (u - 0.5) * barWidth;
+            positions[i3 + 1] = yBase + v * hgt;
+            positions[i3 + 2] = barDepth / 2;
+          } else if (face === 1) {
+            // Back face
+            positions[i3] = bx + (u - 0.5) * barWidth;
+            positions[i3 + 1] = yBase + v * hgt;
+            positions[i3 + 2] = -barDepth / 2;
+          } else if (face === 2) {
+            // Left lateral face
+            positions[i3] = bx - barWidth / 2;
+            positions[i3 + 1] = yBase + v * hgt;
+            positions[i3 + 2] = (u - 0.5) * barDepth;
+          } else if (face === 3) {
+            // Right lateral face
+            positions[i3] = bx + barWidth / 2;
+            positions[i3 + 1] = yBase + v * hgt;
+            positions[i3 + 2] = (u - 0.5) * barDepth;
+          } else {
+            // Top cap
+            positions[i3] = bx + (u - 0.5) * barWidth;
+            positions[i3 + 1] = yBase + hgt;
+            positions[i3 + 2] = (v - 0.5) * barDepth;
+          }
+        } else {
+          // Soft volumetric interior core
+          positions[i3] = bx + (u - 0.5) * barWidth * 0.8;
+          positions[i3 + 1] = yBase + v * hgt;
+          positions[i3 + 2] = (halton(i + 1, 17) - 0.5) * barDepth * 0.8;
+        }
+      }
+
+      // 3. Dynamic Upward Exponential Growth Curve
+      const curveOffset = baseLineTotal + barTotal;
+      for (let i = 0; i < curveTotal; i++) {
+        const i3 = (curveOffset + i) * 3;
+        const [t, hu] = h2(i);
+        const cx = -1.60 + t * 2.85;
+        const cy = -1.15 + 1.10 * t + 1.25 * (t * t);
+
+        const tx = 2.85;
+        const ty = 1.10 + 2.5 * t;
+        const tlen = Math.sqrt(tx * tx + ty * ty);
+        const nx = -ty / tlen;
+        const ny = tx / tlen;
+
+        const angle = hu * Math.PI * 2;
+        const r = Math.sqrt(halton(i + 1, 19)) * 0.12;
+        positions[i3] = cx + nx * Math.cos(angle) * r;
+        positions[i3 + 1] = cy + ny * Math.cos(angle) * r;
+        positions[i3 + 2] = 0.26 + Math.sin(angle) * r;
+      }
+
+      // 4. Bold 3D Notched Chevron Arrowhead at the Summit
+      const arrowOffset = curveOffset + curveTotal;
+      const P0_x = -1.60 + 2.85;       // 1.25
+      const P0_y = -1.15 + 1.10 + 1.25; // 1.20
+      const P0_z = 0.26;
+
+      const tx = 2.85;
+      const ty = 1.10 + 2.5; // 3.60
+      const tlen = Math.sqrt(tx * tx + ty * ty);
+      const ux = tx / tlen;
+      const uy = ty / tlen;
+      const nx = -uy;
+      const ny = ux;
+
+      const arrowLen = 0.75;
+      const baseW = 0.56;
+      const baseD = 0.28;
+
       for (let i = 0; i < arrowTotal; i++) {
-        const i3 = (barTotal + i) * 3;
-        const [ht, hu] = h2(i);
-        const t = ht;
-        // Thick wedge cross-section (width tapers slightly toward the tip)
-        const spread = 0.22 * (1 - t * 0.4);
-        const perp = (hu - 0.5) * spread;
-        const dirX = 3.1, dirY = 2.2;
-        const len = Math.sqrt(dirX * dirX + dirY * dirY);
-        const nx = -dirY / len, ny = dirX / len;
-        positions[i3] = -1.45 + t * dirX + nx * perp;
-        positions[i3 + 1] = -0.9 + t * dirY + ny * perp;
-        positions[i3 + 2] = (halton(i + 1, 23) - 0.5) * 0.4;
+        const i3 = (arrowOffset + i) * 3;
+        const [u, v] = h2(i);
+        // Area-uniform triangle parameter: s in [0, 1] from base to tip
+        const s = 1.0 - Math.sqrt(Math.max(0.0, 1.0 - u));
+        const localW = baseW * (1.0 - s);
+        const localD = baseD * (1.0 - s);
+        const w = (v - 0.5) * localW;
+        const d = (halton(i + 1, 23) - 0.5) * localD;
+
+        // Chevron barb pull-back near outer corners
+        const barbPull = (1.0 - s) * (Math.abs(w) / (baseW * 0.5)) * 0.18;
+        const along = s * arrowLen - barbPull;
+
+        positions[i3] = P0_x + ux * along + nx * w;
+        positions[i3 + 1] = P0_y + uy * along + ny * w;
+        positions[i3 + 2] = P0_z + d;
       }
     } else if (shape === 'medical') {
       // Thick double-helix TUBES (real cross-sectional radius) connected
