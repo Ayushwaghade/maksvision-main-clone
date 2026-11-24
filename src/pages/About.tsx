@@ -1,122 +1,148 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Compass, ShieldCheck, Heart, Sparkles, MapPin } from 'lucide-react';
 
-const About: React.FC = () => {
-  useEffect(() => {
-    // Add scroll animation
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
+export const About: React.FC = () => {
+  const valuePillars = [
+    {
+      title: 'Design-First Innovation',
+      desc: 'Form follows purpose. We construct intuitive, high-craft digital products where aesthetics and system ergonomics coexist harmoniously.',
+      badge: 'PILLAR://01',
+    },
+    {
+      title: 'Engineering Excellence',
+      desc: 'Zero tolerance for brittle code. We engineer modular, type-safe full-stack systems built for sub-second speeds and fault-tolerant scalability.',
+      badge: 'PILLAR://02',
+    },
+    {
+      title: 'Real-World Impact',
+      desc: 'Innovation is measured by results: accelerated college student graduations, operational automation, and verifiable enterprise conversion growth.',
+      badge: 'PILLAR://03',
+    },
+  ];
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate');
-        }
-      });
-    }, observerOptions);
+  const teamMembers = [
+    {
+      name: 'Prajakta Sadgar',
+      role: 'Lead Architect & Co-Founder',
+      skills: 'Full-Stack, Distributed Systems, Cloud',
+      img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+    },
+    {
+      name: 'Nitin Patil',
+      role: 'Head of Engineering',
+      skills: 'System Design, Security, DevOps',
+      img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    },
+    {
+      name: 'Ayush Muley',
+      role: 'Design & 3D Interactive Director',
+      skills: 'WebGL, Three.js, Product Design',
+      img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+    },
+    {
+      name: 'Snehal Deshmukh',
+      role: 'Senior TechEd Consultant',
+      skills: 'AI & ML Curriculum, IEEE Mentorship',
+      img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',
+    },
+  ];
 
-    const animateElements = document.querySelectorAll('.scroll-animate');
-    animateElements.forEach(el => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
+  const coreBeliefs = [
+    {
+      id: '01',
+      title: 'Design first, always.',
+      detail: 'Every product begins with empathy, intentional storytelling, and rigorous user-journey mapping.',
+    },
+    {
+      id: '02',
+      title: 'Technology should amplify humans, not replace them.',
+      detail: 'Our software and EdTech programs are designed to empower students and operators with greater agency.',
+    },
+    {
+      id: '03',
+      title: 'Innovation is only meaningful when it drives impact.',
+      detail: 'We build for tangible, measurable outcomes — not vanity metrics or fleeting design fads.',
+    },
+    {
+      id: '04',
+      title: 'We move fast — but never at the cost of quality or integrity.',
+      detail: 'Rapid iteration is built upon clean architecture, strict code audits, and uncompromising honesty.',
+    },
+  ];
 
   return (
-    <div>
-      {/* About Header */}
-      <section className="py-5 bg-primary text-white">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-8 text-center animate-slide-in-top">
-              <h1 className="display-3 fw-bold mb-4">About Maksvision</h1>
-              <p className="lead">
-                Empowering Education & Technology Since Day One
-              </p>
-            </div>
-          </div>
-        </div>
+    <div className="relative min-h-screen bg-[#050507] text-white pt-28 pb-24">
+      {/* Hero */}
+      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-12 text-center md:text-left">
+        <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-3">
+          Our Story
+        </span>
+        <h1 className="text-4xl sm:text-6xl font-light tracking-[-0.03em] max-w-4xl text-white leading-tight">
+          We're a design-led AI & digital studio turning <br className="hidden md:inline" />
+          <span className="font-extrabold text-white">complex challenges into </span>
+          <span className="font-extrabold text-gradient-indigo">measurable results.</span>
+        </h1>
       </section>
 
-      {/* Company Overview */}
-      <section className="py-5">
-        <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-6 scroll-animate">
-              <h2 className="section-title display-5 fw-bold">Our Story</h2>
-              <p className="text-muted mb-4 fs-5">
-                MaksVision Edutech & IT Services was founded to bridge the gap between traditional education and modern technology. Our aim is to make technical knowledge practical and accessible for students and businesses.
-
+      {/* Dotted Matrix World Map Section */}
+      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-16">
+        <div className="bg-[#0D0E12] border border-white/10 rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold">
+                Global Footprint
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+                Founded in Khamgaon. <br />
+                Operating Worldwide.
+              </h3>
+              <p className="text-sm text-[#8E929F] leading-relaxed">
+                Founded by engineers and educators, we set out to make modern technical knowledge practical, accessible, and human. We now collaborate with universities, institutions, and enterprise clients across India and globally.
               </p>
-              <p className="text-muted fs-5">
-                With a dedicated team and strong commitment to quality, we deliver industry-standard projects and IT solutions that create real value. We guide students in their academic projects and support organisations with effective technology services.
-
-                We aspire to be a trusted partner for educational institutions and businesses by providing impactful solutions, continuous mentorship, and innovative services for a better tomorrow.
-              </p>
-              <div className="mt-4">
-                <div className="row">
-                  <div className="col-6">
-                    <div className="d-flex align-items-center mb-3">
-                      <i className="bi bi-check-circle-fill text-success me-3 fs-4"></i>
-                      <span className="fw-semibold">Expert Team</span>
-                    </div>
-                    <div className="d-flex align-items-center mb-3">
-                      <i className="bi bi-check-circle-fill text-success me-3 fs-4"></i>
-                      <span className="fw-semibold">Quality Focus</span>
-                    </div>
-                  </div>
-                  <div className="col-6">
-                    <div className="d-flex align-items-center mb-3">
-                      <i className="bi bi-check-circle-fill text-success me-3 fs-4"></i>
-                      <span className="fw-semibold">Growth Oriented</span>
-                    </div>
-                    <div className="d-flex align-items-center mb-3">
-                      <i className="bi bi-check-circle-fill text-success me-3 fs-4"></i>
-                      <span className="fw-semibold">Client Focused</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div className="col-lg-6 text-center scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="about-icons">
-                <div className="row">
-                  <div className="col-4 mb-4">
-                    <div className="animate-float">
-                      <i className="bi bi-people display-3 text-primary mb-3"></i>
-                      <h6 className="fw-bold">Expert Team</h6>
-                    </div>
+
+            {/* Dotted Matrix Map Graphic with glowing dots */}
+            <div className="lg:col-span-7 h-64 sm:h-80 relative flex items-center justify-center bg-black/40 rounded-2xl border border-white/5 p-6 overflow-hidden">
+              {/* Dotted matrix background pattern */}
+              <div
+                className="absolute inset-0 opacity-20"
+                style={{
+                  backgroundImage: 'radial-gradient(circle, #8E929F 1px, transparent 1px)',
+                  backgroundSize: '16px 16px',
+                }}
+              />
+
+              {/* Glowing Indicator Dots for Hub Locations */}
+              <div className="relative z-10 w-full h-full flex items-center justify-around">
+                {/* Node 1: Khamgaon / India HQ */}
+                <div className="flex flex-col items-center group cursor-pointer">
+                  <div className="relative flex items-center justify-center">
+                    <span className="w-4 h-4 rounded-full bg-[#A855F7] animate-ping opacity-75" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white absolute" />
                   </div>
-                  <div className="col-4 mb-4">
-                    <div className="animate-float" style={{ animationDelay: '1s' }}>
-                      <i className="bi bi-award display-3 text-primary mb-3"></i>
-                      <h6 className="fw-bold">Quality Focus</h6>
-                    </div>
+                  <span className="text-xs font-mono font-bold text-white mt-2">Khamgaon, IN</span>
+                  <span className="text-[10px] text-[#8E929F]">Central Engineering Hub</span>
+                </div>
+
+                {/* Node 2: Partner Network */}
+                <div className="flex flex-col items-center group cursor-pointer">
+                  <div className="relative flex items-center justify-center">
+                    <span className="w-3 h-3 rounded-full bg-emerald-400 animate-ping opacity-75" />
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 absolute" />
                   </div>
-                  <div className="col-4 mb-4">
-                    <div className="animate-float" style={{ animationDelay: '2s' }}>
-                      <i className="bi bi-graph-up display-3 text-primary mb-3"></i>
-                      <h6 className="fw-bold">Growth Oriented</h6>
-                    </div>
+                  <span className="text-xs font-mono font-bold text-white mt-2">Pune / Mumbai</span>
+                  <span className="text-[10px] text-[#8E929F]">University Alliances</span>
+                </div>
+
+                {/* Node 3: Global Clients */}
+                <div className="flex flex-col items-center group cursor-pointer">
+                  <div className="relative flex items-center justify-center">
+                    <span className="w-3 h-3 rounded-full bg-[#A855F7] animate-pulse opacity-75" />
+                    <span className="w-2 h-2 rounded-full bg-white absolute" />
                   </div>
-                  <div className="col-4 mb-4">
-                    <div className="animate-pulse">
-                      <i className="bi bi-lightbulb display-3 text-warning mb-3"></i>
-                      <h6 className="fw-bold">Innovation</h6>
-                    </div>
-                  </div>
-                  <div className="col-4 mb-4">
-                    <div className="animate-pulse" style={{ animationDelay: '0.5s' }}>
-                      <i className="bi bi-shield-check display-3 text-success mb-3"></i>
-                      <h6 className="fw-bold">Reliability</h6>
-                    </div>
-                  </div>
-                  <div className="col-4 mb-4">
-                    <div className="animate-pulse" style={{ animationDelay: '1s' }}>
-                      <i className="bi bi-heart display-3 text-danger mb-3"></i>
-                      <h6 className="fw-bold">Passion</h6>
-                    </div>
-                  </div>
+                  <span className="text-xs font-mono font-bold text-white mt-2">Global Remote</span>
+                  <span className="text-[10px] text-[#8E929F]">Commercial Clients</span>
                 </div>
               </div>
             </div>
@@ -124,277 +150,96 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="py-5 bg-light bg-pattern">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-6 mb-4 scroll-animate">
-              <div className="card service-card h-100 border-0">
-                <div className="card-body p-5 text-center">
-                  <div className="mb-4">
-                    <i className="bi bi-bullseye display-3 text-primary"></i>
-                  </div>
-                  <h3 className="card-title fw-bold mb-4">Our Mission</h3>
-                  <p className="card-text text-muted fs-5">
-                    To empower students, institutions, and businesses with practical and innovative technology solutions that enhance learning, improve efficiency, and drive growth. We are committed to making quality education and IT services accessible for a better tomorrow.
-                  </p>
-                  <div className="mt-4">
-                    <span className="badge bg-primary me-2 p-2">Education First</span>
-                    <span className="badge bg-primary me-2 p-2">Innovation Driven</span>
-                    <span className="badge bg-primary p-2">Growth Focused</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+      {/* 3-Column Value Pillars with Full-Height Vertical Divider Lines */}
+      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-16">
+        <div className="mb-10">
+          <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
+            Key Highlights
+          </span>
+          <h2 className="text-3xl font-extrabold text-white">
+            Our Core Pillars.
+          </h2>
+        </div>
 
-            <div className="col-lg-6 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="card service-card h-100 border-0">
-                <div className="card-body p-5 text-center">
-                  <div className="mb-4">
-                    <i className="bi bi-eye display-3 text-primary"></i>
-                  </div>
-                  <h3 className="card-title fw-bold mb-4">Our Vision</h3>
-                  <p className="card-text text-muted fs-5">
-                    To be India’s most trusted Edutech and IT solutions provider, known for innovation, reliability, and client-focused services. We envision a future where technology seamlessly integrates with education for limitless opportunities.
-                  </p>
-                  <div className="mt-5">
-                    <span className="badge bg-success me-2 p-2">Global Leader</span>
-                    <span className="badge bg-success me-2 p-2">Tech Pioneer</span>
-                    <span className="badge bg-success p-2">Future Ready</span>
-                  </div>
-                </div>
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 border border-white/10 rounded-2xl bg-[#0D0E12] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-white/10">
+          {valuePillars.map((p) => (
+            <div key={p.badge} className="p-8 sm:p-10 space-y-4">
+              <span className="text-xs font-mono text-[#A855F7] font-bold block">
+                {p.badge}
+              </span>
+              <h3 className="text-xl font-bold text-white">{p.title}</h3>
+              <p className="text-sm text-[#8E929F] leading-relaxed">{p.desc}</p>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-5">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="section-title display-5 fw-bold">
-                Why Choose <span className="gradient-text">Maksvision</span>?
-              </h2>
-              <p className="lead text-muted">
-                Three core principles that set us apart
-              </p>
-            </div>
-          </div>
+      {/* Team Grid: Grayscale Portrait Cards that Lift & Color on Hover */}
+      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-16">
+        <div className="mb-10">
+          <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
+            The Collective
+          </span>
+          <h2 className="text-3xl font-extrabold text-white">
+            Meet the Team Behind MaksVision.
+          </h2>
+        </div>
 
-          <div className="row">
-            <div className="col-lg-4 mb-4 scroll-animate">
-              <div className="card service-card h-100 text-center">
-                <div className="card-body p-5">
-                  <i className="bi bi-currency-dollar display-3 text-success mb-4"></i>
-                  <h4 className="card-title fw-bold mb-3">Affordable</h4>
-                  <p className="card-text text-muted mb-4">
-                    Quality solutions at fair prices, ensuring maximum value without compromising functionality.
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {teamMembers.map((member) => (
+            <div
+              key={member.name}
+              className="group bg-[#0D0E12] border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-[#A855F7]/50"
+            >
+              {/* Grayscale photo that shifts to color on hover */}
+              <div className="h-64 w-full overflow-hidden relative">
+                <img
+                  src={member.img}
+                  alt={member.name}
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0E12] via-transparent to-transparent" />
+              </div>
 
-                  </p>
-                  <ul className="list-unstyled text-start">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Transparent pricing
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      No hidden costs
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Flexible payment options
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-success me-2"></i>
-                      Value for money
-                    </li>
-                  </ul>
-                </div>
+              <div className="p-5">
+                <h4 className="text-base font-bold text-white group-hover:text-[#A855F7] transition-colors">
+                  {member.name}
+                </h4>
+                <div className="text-xs text-[#A855F7] font-medium mt-0.5">{member.role}</div>
+                <div className="text-[11px] text-[#8E929F] mt-2 font-mono">{member.skills}</div>
               </div>
             </div>
-
-            <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="card service-card h-100 text-center">
-                <div className="card-body p-5">
-                  <i className="bi bi-lightbulb display-3 text-warning mb-4"></i>
-                  <h4 className="card-title fw-bold mb-3">Innovative</h4>
-                  <p className="card-text text-muted mb-4">
-                    We stay ahead with the latest technologies to solve real-world problems creatively.
-
-                  </p>
-                  <ul className="list-unstyled text-start">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-warning me-2"></i>
-                      Latest technologies
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-warning me-2"></i>
-                      Creative problem-solving
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-warning me-2"></i>
-                      Future-ready solutions
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-warning me-2"></i>
-                      Continuous learning
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
-              <div className="card service-card h-100 text-center">
-                <div className="card-body p-5">
-                  <i className="bi bi-arrows-expand display-3 text-info mb-4"></i>
-                  <h4 className="card-title fw-bold mb-3">Scalable</h4>
-                  <p className="card-text text-muted mb-4">
-                    Our solutions grow with your needs, from startups to large enterprises.
-
-                  </p>
-                  <ul className="list-unstyled text-start">
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-info me-2"></i>
-                      Modular architecture
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-info me-2"></i>
-                      Easy upgrades
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-info me-2"></i>
-                      Performance optimization
-                    </li>
-                    <li className="mb-2">
-                      <i className="bi bi-check-circle text-info me-2"></i>
-                      Future-proof design
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Our Values */}
-      <section className="py-5 bg-primary text-white">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="display-5 fw-bold mb-4">Our Values</h2>
-              <p className="lead">
-                The principles that guide our work and relationships
-              </p>
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-md-3 mb-4 text-center scroll-animate">
-              <div className="animate-float">
-                <i className="bi bi-shield-check display-4 mb-3"></i>
-                <h5 className="fw-bold">Integrity</h5>
-                <p>Honest, transparent, and ethical in all our dealings</p>
-              </div>
-            </div>
-            <div className="col-md-3 mb-4 text-center scroll-animate" style={{ animationDelay: '0.1s' }}>
-              <div className="animate-float" style={{ animationDelay: '1s' }}>
-                <i className="bi bi-heart display-4 mb-3"></i>
-                <h5 className="fw-bold">Passion</h5>
-                <p>Genuinely passionate about technology and education</p>
-              </div>
-            </div>
-            <div className="col-md-3 mb-4 text-center scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="animate-float" style={{ animationDelay: '2s' }}>
-                <i className="bi bi-trophy display-4 mb-3"></i>
-                <h5 className="fw-bold">Excellence</h5>
-                <p>Committed to delivering the highest quality results</p>
-              </div>
-            </div>
-            <div className="col-md-3 mb-4 text-center scroll-animate" style={{ animationDelay: '0.3s' }}>
-              <div className="animate-float" style={{ animationDelay: '3s' }}>
-                <i className="bi bi-people display-4 mb-3"></i>
-                <h5 className="fw-bold">Collaboration</h5>
-                <p>Working together to achieve common goals</p>
-              </div>
-            </div>
-          </div>
+      {/* Core Beliefs List Separated by Subtle Horizontal Hairlines */}
+      <section className="px-6 sm:px-12 max-w-5xl mx-auto py-16">
+        <div className="mb-10 text-center md:text-left">
+          <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
+            Core Beliefs
+          </span>
+          <h2 className="text-3xl font-extrabold text-white">
+            How We Think.
+          </h2>
         </div>
-      </section>
 
-      {/* Team Section */}
-      <section className="py-5 bg-light bg-pattern">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 text-center mb-5 scroll-animate">
-              <h2 className="section-title display-5 fw-bold">Meet Our Team</h2>
-              <p className="lead text-muted">
-                Passionate professionals dedicated to your success
-              </p>
-            </div>
-          </div>
-
-          <div className="row justify-content-center">
-            <div className="col-lg-4 col-md-6 mb-4 scroll-animate">
-              <div className="card service-card text-center">
-                <div className="card-body p-4">
-                  <div className="mb-3">
-                    <div className="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center" style={{ width: '80px', height: '80px' }}>
-                      <i className="bi bi-person-fill text-white fs-2"></i>
-                    </div>
-                  </div>
-                  <h5 className="fw-bold">Development Team</h5>
-                  <p className="text-muted">Expert developers and designers</p>
-                  <div className="mt-3">
-                    <span className="badge bg-light text-dark me-1">MERN</span>
-                    <span className="badge bg-light text-dark me-1">AI & ML</span>
-                    <span className="badge bg-light text-dark">Android</span>
-                  </div>
-                </div>
+        <div className="border-t border-white/10 divide-y divide-white/10">
+          {coreBeliefs.map((b) => (
+            <div key={b.id} className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline group hover:pl-2 transition-all">
+              <div className="md:col-span-5 flex items-center space-x-3">
+                <span className="text-xs font-mono text-[#A855F7] font-bold">{b.id}</span>
+                <h4 className="text-base font-bold text-white group-hover:text-[#A855F7] transition-colors">
+                  {b.title}
+                </h4>
+              </div>
+              <div className="md:col-span-7">
+                <p className="text-xs sm:text-sm text-[#8E929F] leading-relaxed">
+                  {b.detail}
+                </p>
               </div>
             </div>
-
-            <div className="col-lg-4 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-              <div className="card service-card text-center">
-                <div className="card-body p-4">
-                  <div className="mb-3">
-                    <div className="rounded-circle bg-success d-inline-flex align-items-center justify-content-center" style={{ width: '80px', height: '80px' }}>
-                      <i className="bi bi-headset text-white fs-2"></i>
-                    </div>
-                  </div>
-                  <h5 className="fw-bold">Support Team</h5>
-                  <p className="text-muted">24/7 customer support specialists</p>
-                  <div className="mt-3">
-                    <span className="badge bg-light text-dark me-1">Support</span>
-                    <span className="badge bg-light text-dark me-1">Training</span>
-                    <span className="badge bg-light text-dark">Maintenance</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-4 col-md-6 mb-4 scroll-animate" style={{ animationDelay: '0.4s' }}>
-              <div className="card service-card text-center">
-                <div className="card-body p-4">
-                  <div className="mb-3">
-                    <div className="rounded-circle bg-warning d-inline-flex align-items-center justify-content-center" style={{ width: '80px', height: '80px' }}>
-                      <i className="bi bi-lightbulb-fill text-white fs-2"></i>
-                    </div>
-                  </div>
-                  <h5 className="fw-bold">Strategy Team</h5>
-                  <p className="text-muted">Business analysts and consultants</p>
-                  <div className="mt-3">
-                    <span className="badge bg-light text-dark me-1">Strategy</span>
-                    <span className="badge bg-light text-dark me-1">Analysis</span>
-                    <span className="badge bg-light text-dark">Planning</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
     </div>

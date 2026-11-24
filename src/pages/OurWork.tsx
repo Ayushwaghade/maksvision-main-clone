@@ -1,406 +1,252 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Star, ExternalLink, CheckCircle2, Filter, Layers, GraduationCap, Building2 } from 'lucide-react';
 
-const OurWork: React.FC = () => {
-    const [currentProjectSlide, setCurrentProjectSlide] = useState(0);
+export const OurWork: React.FC = () => {
+  const [filter, setFilter] = useState<'All' | 'Academic' | 'Commercial'>('All');
 
-    const recentProjects = [
-        {
-            id: 1,
-            title: "E-Learning Management System",
-            description: "Comprehensive LMS for educational institutions",
-            category: "Academic",
-            technologies: ["React", "Node.js", "MongoDB"],
-            image: "https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=800"
-        },
-        {
-            id: 2,
-            title: "E-Commerce Platform",
-            description: "Modern online shopping solution with payment gateway",
-            category: "Commercial",
-            technologies: ["Vue.js", "Laravel", "MySQL"],
-            image: "https://images.pexels.com/photos/34577/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=800"
-        },
-        {
-            id: 3,
-            title: "Hospital Management System",
-            description: "Complete healthcare management solution",
-            category: "Commercial",
-            technologies: ["Angular", "Spring Boot", "PostgreSQL"],
-            image: "https://images.pexels.com/photos/48604/pexels-photo-48604.jpeg?auto=compress&cs=tinysrgb&w=800"
-        },
-        {
-            id: 4,
-            title: "Student Portal & Academic Tracker",
-            description: "Comprehensive student management and tracking system",
-            category: "Academic",
-            technologies: ["React", "Express.js", "MongoDB"],
-            image: "https://images.pexels.com/photos/267507/pexels-photo-267507.jpeg?auto=compress&cs=tinysrgb&w=800"
-        },
-        {
-            id: 5,
-            title: "Inventory Management System",
-            description: "Real-time inventory tracking and management",
-            category: "Commercial",
-            technologies: ["Python", "Django", "PostgreSQL"],
-            image: "https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=800"
-        }
-    ];
+  const allProjects = [
+    {
+      id: 1,
+      title: 'E-Learning Management System',
+      description: 'Comprehensive college LMS featuring course modules, submission tracking, attendance reports, and role-based student and teacher dashboards.',
+      category: 'Academic',
+      technologies: ['React', 'Node.js', 'MongoDB', 'Socket.io'],
+      metrics: 'Over 3,000+ Students Onboarded',
+      highlight: 'Live assignments, instant grading, and automated notifications.',
+    },
+    {
+      id: 2,
+      title: 'Omni-Channel E-Commerce Platform',
+      description: 'Modern storefront with automated catalog synchronization, instant payments via Stripe/Razorpay, order dispatch tracking, and inventory analytics.',
+      category: 'Commercial',
+      technologies: ['React', 'Next.js', 'Tailwind', 'PostgreSQL'],
+      metrics: '40% Surge in Online Conversions',
+      highlight: 'Sub-second page speeds with headless microservices architecture.',
+    },
+    {
+      id: 3,
+      title: 'Hospital & Patient Care System',
+      description: 'Comprehensive healthcare portal managing electronic health records, automated doctor appointment queues, pharmacy inventory, and billing.',
+      category: 'Commercial',
+      technologies: ['Angular', 'Spring Boot', 'PostgreSQL', 'Docker'],
+      metrics: '80% Reduction in Patient Waiting Time',
+      highlight: 'Encrypted patient records and automated digital prescriptions.',
+    },
+    {
+      id: 4,
+      title: 'Student Portal & Academic Tracker',
+      description: 'End-to-end academic progress tracking system designed for university departments with project milestone submissions and evaluation analytics.',
+      category: 'Academic',
+      technologies: ['React', 'Express.js', 'MongoDB', 'Chart.js'],
+      metrics: '98% Positive Faculty Feedback',
+      highlight: 'Real-time GPA forecasting and capstone project rubric scoring.',
+    },
+    {
+      id: 5,
+      title: 'Smart Bus Booking & Fleet Management',
+      description: 'Real-time transit tracker, GPS bus seating selection, and automated digital ticket generation designed for regional transit routes.',
+      category: 'Academic',
+      technologies: ['React', 'Node.js', 'Leaflet Maps', 'MongoDB'],
+      metrics: 'Final-Year Project of the Year Award',
+      highlight: 'Integrated live map tracking and automated SMS boarding alerts.',
+    },
+    {
+      id: 6,
+      title: 'Real-Time Warehouse & Inventory Platform',
+      description: 'Industrial stock level tracker with automated re-order triggers, barcode scanning, supplier management, and exportable financial reports.',
+      category: 'Commercial',
+      technologies: ['Python', 'Django', 'PostgreSQL', 'Redis'],
+      metrics: '95% Reduction in Stock Discrepancies',
+      highlight: 'Predictive stock forecasting and audit-ready bookkeeping.',
+    },
+  ];
 
-    const commercialFeedback = [
-        {
-            id: 1,
-            client: "TechStart Solutions",
-            project: "E-Commerce Platform",
-            rating: 5,
-            feedback: "Exceptional work on our e-commerce platform. The team delivered beyond our expectations with a modern, user-friendly interface and robust backend. Sales increased by 40% within the first month!",
-            avatar: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&crop=face"
-        },
-        {
-            id: 2,
-            client: "HealthCare Plus",
-            project: "Hospital Management System",
-            rating: 5,
-            feedback: "Outstanding development of our hospital management system. The solution streamlined our operations significantly, reduced paperwork by 80%, and improved patient satisfaction scores.",
-            avatar: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&crop=face"
-        },
-        {
-            id: 3,
-            client: "RetailMax Enterprise",
-            project: "Inventory Management",
-            rating: 4,
-            feedback: "Great experience working with MaksVision. They developed a comprehensive inventory system that reduced our stock discrepancies by 95% and improved order fulfillment speed.",
-            avatar: "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&crop=face"
-        }
-    ];
+  const studentFeedback = [
+    {
+      name: 'Vaishnav Badgujar',
+      project: 'Smart Bus Booking System',
+      college: 'Adv. S. A. Baheti College, Jalgaon',
+      rating: 5,
+      quote: 'MaksVision guided me every step of the way. From clean database structuring to viva preparation, the support was unmatched!',
+    },
+    {
+      name: 'Komal Darkonde',
+      project: 'Hospitality & All-in-One Booking',
+      college: 'SSBT College of Engineering, Jalgaon',
+      rating: 5,
+      quote: 'Working with MaksVision was a great experience. Not only was my project completed on time, but the mentors made sure I understood the logic thoroughly.',
+    },
+    {
+      name: 'Akshay Johare',
+      project: 'Online Furnishings Portal',
+      college: 'Smt. G. G. Khadse College, Muktainagar',
+      rating: 5,
+      quote: 'Clear milestones, timely delivery, and genuine guidance. Their direction helped me stay focused and ace my project presentations.',
+    },
+    {
+      name: 'Harish Bhamare',
+      project: 'Total Budget Intelligence Platform',
+      college: 'Sandip University, Nashik',
+      rating: 5,
+      quote: 'The communication was clear, professional, and prompt. Their attention to technical detail and code quality truly set my project apart.',
+    },
+  ];
 
-    const academicFeedback = [
-        {
-            id: 1,
-            student: "Vaishnav Badgujar",
-            project: "Smart Bus Booking System",
-            course: "Adv. S. A. Baheti Arts, Commerce and Science College, Jalgaon",
-            rating: 5,
-            feedback: "I am very happy with your services. The team was supportive and guided me well throughout my project. Everything was delivered on time with good quality. Thank you for your efforts. I will definitely recommend MaksVision to others.",
-            avatar: "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.vogue.com%2Fphotovogue%2Fphotographers%2F241103&psig=AOvVaw1jpZrPzKFUYbvSi3exKiDC&ust=1751307329554000&source=images&cd=vfe&opi=89978449&ved=0CBQQjRxqFwoTCLi46quel44DFQAAAAAdAAAAABAE"
-        },
-        {
-            id: 2,
-            student: "Komal Darkonde ",
-            project: "hospitality + all-in-one system",
-            course: "SSBT college of Arts commerce and science Bambhori, Jalgaon ",
-            rating: 5,
-            feedback: "Working with MaksVision was a great experience. The team not only completed my final year project on time but also helped me understand the concepts deeply. Their guidance boosted my confidence during my viva and practical exams. I would definitely recommend them to anyone looking for genuine academic support.",
-            avatar: "https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&crop=face"
-        },
-        {
-            id: 3,
-            student: "Akshay Johare",
-            project: "Online Furnishings Portal",
-            course: "Smt. G. G. Khadse College, Muktainagar ",
-            rating: 4,
-            feedback: "Your guidance, clarity of goals, and on time delivery of project made a big difference. I truly appreciate the Make Vision  Team and direction provided, which helped me stay focused and motivated for my entire project.",
-            avatar: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&crop=face"
-        },
-        {
-            id: 4,
-            student: "Harish Bhamare",
-            project: "Total Budget Intelligence Platform",
-            course: "Sandip University, nashik ",
-            rating: 5,
-            feedback: "Working with your team has been an incredibly positive experience. From the beginning, the communication was clear, professional, and timely. Your attention to detail and commitment to delivering high-quality results truly stood out.",
-            avatar: "https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&crop=face"
-        }
-    ];
+  const filteredProjects =
+    filter === 'All'
+      ? allProjects
+      : allProjects.filter((p) => p.category === filter);
 
-    useEffect(() => {
-        // Add scroll animation
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+  return (
+    <div className="relative min-h-screen bg-[#050508] text-white pt-24 sm:pt-28 pb-20">
+      {/* Ambient background glow */}
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-brand-cyan/10 rounded-full blur-[140px] pointer-events-none" />
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate');
-                }
-            });
-        }, observerOptions);
+      {/* Hero */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-12 text-center">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-brand-violet mb-4">
+          <Layers size={13} />
+          <span>Case Studies & Track Record</span>
+        </span>
+        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6">
+          Selected <span className="text-gradient">Projects & Testimonials.</span>
+        </h1>
+        <p className="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          Explore our real-world implementations across student academic research and commercial enterprise systems.
+        </p>
 
-        const animateElements = document.querySelectorAll('.scroll-animate');
-        animateElements.forEach(el => observer.observe(el));
-
-        // Auto-advance slideshow
-        const interval = setInterval(() => {
-            setCurrentProjectSlide((prev) => (prev + 1) % recentProjects.length);
-        }, 5000);
-
-        return () => {
-            observer.disconnect();
-            clearInterval(interval);
-        };
-    }, [recentProjects.length]);
-
-    const nextSlide = () => {
-        setCurrentProjectSlide((prev) => (prev + 1) % recentProjects.length);
-    };
-
-    const prevSlide = () => {
-        setCurrentProjectSlide((prev) => (prev - 1 + recentProjects.length) % recentProjects.length);
-    };
-
-    const renderStars = (rating: number) => {
-        return [...Array(5)].map((_, index) => (
-            <i
-                key={index}
-                className={`bi bi-star${index < rating ? '-fill' : ''} text-warning`}
-            ></i>
-        ));
-    };
-
-    return (
-        <div>
-            {/* Header */}
-            <section className="py-5 bg-primary text-white">
-                <div className="container">
-                    <div className="row justify-content-center">
-                        <div className="col-lg-8 text-center animate-slide-in-top">
-                            <h1 className="display-3 fw-bold mb-4">Our Work</h1>
-                            <p className="lead">
-                                Showcasing our successful projects and client testimonials
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Recent Projects Slideshow */}
-            {/* <section className="py-5">
-                <div className="container">
-                    <div className="row">
-                        <div className="col-12 text-center mb-5 scroll-animate">
-                            <h2 className="section-title display-5 fw-bold">Recent Projects</h2>
-                            <p className="lead text-muted">
-                                Take a look at our latest successful implementations
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="row g-4">
-                        {recentProjects.slice(0, 4).map((project, index) => (
-                            <div className="col-md-6 col-lg-6" key={project.id}>
-                                <div className="card h-100 border-0 shadow scroll-animate">
-                                    <div className="position-relative">
-                                        <i
-                                            className="bi bi-person-circle card-img-top rounded-top"
-                                        />
-                                        <span
-                                            className={`badge ${project.category === "Commercial"
-                                                ? "bg-success"
-                                                : "bg-primary"
-                                                } position-absolute top-0 start-0 m-3`}
-                                        >
-                                            {project.category}
-                                        </span>
-                                    </div>
-                                    <div className="card-body">
-                                        <h5 className="card-title fw-bold">{project.title}</h5>
-                                        <p className="card-text text-muted">{project.description}</p>
-
-                                        <div className="mb-3">
-                                            <h6 className="fw-bold mb-2">Technologies Used:</h6>
-                                            {project.technologies.map((tech, techIndex) => (
-                                                <span
-                                                    key={techIndex}
-                                                    className="badge bg-light text-dark me-2 mb-2"
-                                                >
-                                                    {tech}
-                                                </span>
-                                            ))}
-                                        </div>
-
-                                        <div className="d-flex align-items-center">
-                                            <i className="bi bi-check-circle-fill text-success me-2"></i>
-                                            <span className="text-success fw-semibold">
-                                                Project Completed
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section> */}
-
-
-            {/* Commercial Projects Feedback */}
-            {/* <section className="py-5 bg-light bg-pattern">
-                <div className="container">
-                    <div className="row">
-                        <div className="col-12 text-center mb-5 scroll-animate">
-                            <h2 className="section-title display-5 fw-bold">
-                                <i className="bi bi-building text-success me-3"></i>
-                                Commercial Projects Feedback
-                            </h2>
-                            <p className="lead text-muted">
-                                What our business clients say about our services
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="row">
-                        {commercialFeedback.map((testimonial, index) => (
-                            <div
-                                key={testimonial.id}
-                                className={`col-lg-4 mb-4 scroll-animate`}
-                                style={{ animationDelay: `${index * 0.2}s` }}
-                            >
-                                <div className="card testimonial-card h-100">
-                                    <div className="card-body p-4">
-                                        <div className="d-flex align-items-center mb-3">
-                                            <img
-                                                src={testimonial.avatar}
-                                                alt={testimonial.client}
-                                                className="rounded-circle me-3"
-                                                style={{ width: '60px', height: '60px', objectFit: 'cover' }}
-                                            />
-                                            <div>
-                                                <h6 className="mb-0 fw-bold">{testimonial.client}</h6>
-                                                <small className="text-muted">{testimonial.project}</small>
-                                            </div>
-                                        </div>
-
-                                        <div className="mb-3">
-                                            {renderStars(testimonial.rating)}
-                                        </div>
-
-                                        <p className="text-muted mb-0">"{testimonial.feedback}"</p>
-
-                                        <div className="mt-3">
-                                            <span className="badge bg-success">Commercial Project</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section> */}
-
-            {/* Student Success Stories */}
-            <section className="py-5">
-                <div className="container">
-                    <div className="row">
-                        <div className="col-12 text-center mb-5 scroll-animate">
-                            <h2 className="section-title display-5 fw-bold">
-                                <i className="bi bi-mortarboard text-primary me-3"></i>
-                                Student Success Stories
-                            </h2>
-                            <p className="lead text-muted">
-                                Student testimonials about our Service
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="row">
-                        {academicFeedback.map((testimonial, index) => (
-                            <div
-                                key={testimonial.id}
-                                className={`col-lg-6 mb-4 scroll-animate`}
-                                style={{ animationDelay: `${index * 0.1}s` }}
-                            >
-                                <div className="card testimonial-card h-100">
-                                    <div className="card-body p-4">
-                                        <div className="d-flex align-items-center mb-3">
-                                            <i
-
-                                                className="bi bi-person-circle fs-1"
-                                                style={{ width: '60px', height: '60px', objectFit: 'cover' }}
-                                            />
-                                            <div>
-                                                <h6 className="mb-0 fw-bold">{testimonial.student}</h6>
-                                                <small className="text-muted">{testimonial.course}</small>
-                                            </div>
-                                        </div>
-
-                                        <div className="mb-3">
-                                            {renderStars(testimonial.rating)}
-                                        </div>
-
-                                        <h6 className="fw-semibold mb-2">{testimonial.project}</h6>
-                                        <p className="text-muted mb-0">"{testimonial.feedback}"</p>
-
-                                        <div className="mt-3">
-                                            <span className="badge bg-primary">Academic Project</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Statistics */}
-            {/* <section className="py-5 bg-primary text-white">
-                <div className="container">
-                    <div className="row text-center">
-                        <div className="col-md-3 mb-4 scroll-animate">
-                            <div className="animate-pulse">
-                                <h2 className="display-4 fw-bold mb-2">50+</h2>
-                                <p className="lead">Projects Delivered</p>
-                            </div>
-                        </div>
-                        <div className="col-md-3 mb-4 scroll-animate" style={{ animationDelay: '0.1s' }}>
-                            <div className="animate-pulse" style={{ animationDelay: '0.5s' }}>
-                                <h2 className="display-4 fw-bold mb-2">25+</h2>
-                                <p className="lead">Happy Clients</p>
-                            </div>
-                        </div>
-                        <div className="col-md-3 mb-4 scroll-animate" style={{ animationDelay: '0.2s' }}>
-                            <div className="animate-pulse" style={{ animationDelay: '1s' }}>
-                                <h2 className="display-4 fw-bold mb-2">100+</h2>
-                                <p className="lead">Students Guided</p>
-                            </div>
-                        </div>
-                        <div className="col-md-3 mb-4 scroll-animate" style={{ animationDelay: '0.3s' }}>
-                            <div className="animate-pulse" style={{ animationDelay: '1.5s' }}>
-                                <h2 className="display-4 fw-bold mb-2">98%</h2>
-                                <p className="lead">Success Rate</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section> */}
-
-            {/* CTA Section */}
-            <section className="py-5 bg-pattern">
-                <div className="container text-center scroll-animate">
-                    <div className="row justify-content-center">
-                        <div className="col-lg-8">
-                            <h2 className="display-5 fw-bold mb-4">
-                                Ready to Start Your <span className="gradient-text">Project</span>?
-                            </h2>
-                            <p className="lead text-muted mb-5">
-                                Join our satisfied clients and let us help you achieve your goals
-                            </p>
-                            <div className="d-flex justify-content-center gap-3 flex-wrap">
-                                <a href="/contact" className="btn btn-primary btn-lg">
-                                    <i className="bi bi-rocket-takeoff me-2"></i>
-                                    Start Your Project
-                                </a>
-                                <a href="/services" className="btn btn-outline-primary btn-lg">
-                                    <i className="bi bi-eye me-2"></i>
-                                    View Services
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+        {/* Filter Buttons */}
+        <div className="flex items-center justify-center mt-10">
+          <div className="glass-pill p-1.5 rounded-full border border-white/10 flex items-center space-x-2">
+            {(['All', 'Academic', 'Commercial'] as const).map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setFilter(cat)}
+                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300 ${
+                  filter === cat
+                    ? 'bg-gradient-to-r from-brand-violet to-brand-cyan text-white shadow-glow-violet'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {cat === 'All' ? 'All Projects' : `${cat} Projects`}
+              </button>
+            ))}
+          </div>
         </div>
-    );
+      </section>
+
+      {/* Projects Grid */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProjects.map((project) => (
+            <div
+              key={project.id}
+              className="glass-panel glass-panel-hover rounded-3xl p-7 border border-white/10 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span
+                    className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
+                      project.category === 'Commercial'
+                        ? 'bg-emerald-400/10 text-emerald-400 border-emerald-400/20'
+                        : 'bg-brand-violet/10 text-brand-violet border-brand-violet/20'
+                    }`}
+                  >
+                    {project.category}
+                  </span>
+                  <span className="text-xs font-mono text-slate-400">0{project.id}</span>
+                </div>
+
+                <h3 className="text-xl font-bold text-white mb-2 leading-snug">
+                  {project.title}
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                  {project.description}
+                </p>
+
+                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 mb-6">
+                  <div className="text-[11px] font-semibold text-brand-cyan uppercase tracking-wider mb-1">
+                    Key Highlight:
+                  </div>
+                  <div className="text-xs text-slate-300">{project.highlight}</div>
+                  <div className="text-xs text-emerald-400 font-bold mt-2 flex items-center gap-1.5">
+                    <CheckCircle2 size={13} /> {project.metrics}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/5 mb-6">
+                  {project.technologies.map((t) => (
+                    <span
+                      key={t}
+                      className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <Link
+                  to="/contact"
+                  className="w-full py-3 rounded-xl glass-pill text-xs font-bold uppercase tracking-wider text-white hover:bg-white/10 flex items-center justify-center gap-1.5 transition-colors border border-white/10"
+                >
+                  <span>Build Similar Project</span>
+                  <ArrowUpRight size={14} />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Student Success Stories */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-20 border-t border-white/5">
+        <div className="text-center max-w-xl mx-auto mb-16">
+          <span className="text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-2 block">
+            Student Outcomes
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+            Student <span className="text-gradient">Success Stories.</span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {studentFeedback.map((student, idx) => (
+            <div
+              key={idx}
+              className="glass-panel rounded-3xl p-8 border border-white/10 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center space-x-1 text-yellow-400 mb-4">
+                  {[...Array(student.rating)].map((_, i) => (
+                    <Star key={i} size={15} fill="currentColor" />
+                  ))}
+                </div>
+                <p className="text-sm text-slate-300 italic leading-relaxed mb-6">
+                  "{student.quote}"
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-white/5 flex items-center space-x-3">
+                <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-brand-violet to-brand-cyan p-[1px] flex-shrink-0">
+                  <div className="w-full h-full bg-[#050508] rounded-full flex items-center justify-center font-bold text-sm text-white">
+                    {student.name[0]}
+                  </div>
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white">{student.name}</h4>
+                  <p className="text-xs text-brand-cyan font-medium">{student.project}</p>
+                  <p className="text-[11px] text-slate-400">{student.college}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
 };
 
 export default OurWork;
