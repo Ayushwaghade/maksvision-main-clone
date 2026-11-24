@@ -406,151 +406,120 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
         }
       }
     } else if (shape === 'ai') {
-      // 3D Gemini AI Neural Matrix:
-      // Combines the iconic Google Gemini Star outline with an intricate, glowing AI Neural Network inside:
-      // 1. Central dual-hemisphere AI Brain Core
-      // 2. Four cardinal digital circuit bus lines streaming to the 4 star tips
-      // 3. 16 glowing synaptic junction nodes in the 4 quadrants
-      // 4. Interconnecting neural axon filaments forming a deep neural graph
-      // 5. Outer Gemini 4-pointed astroid star perimeter (Rx = 1.55, Ry = 1.70, n = 2.85)
-      const Rx = 1.55;
-      const Ry = 1.70;
-      const n = 2.85;
+      // 3D Deep Neural Network (Multi-Layer Perceptron Graph):
+      // A classic, authentic deep learning network with 5 vertical layers of glowing
+      // neuron nodes interconnected by volumetric synaptic axon filaments.
+      // - Layer 0 (Input Layer): 4 neurons at X = -1.50
+      // - Layer 1 (Hidden Layer 1): 6 neurons at X = -0.75
+      // - Layer 2 (Deep Core Layer): 6 neurons at X = 0.00
+      // - Layer 3 (Hidden Layer 3): 6 neurons at X = +0.75
+      // - Layer 4 (Output Layer): 4 neurons at X = +1.50
+      // Total: 26 spherical neuron cell bodies, 120 inter-layer synaptic connection beams.
+      const layerSizes = [4, 6, 6, 6, 4];
+      const layerX = [-1.50, -0.75, 0.00, 0.75, 1.50];
 
-      const coreTotal = Math.floor(count * 0.15);       // Dual-lobe AI brain core
-      const circuitTotal = Math.floor(count * 0.19);    // 4 Cardinal digital circuit bus lines
-      const nodeTotal = Math.floor(count * 0.18);       // 16 Synaptic junction nodes
-      const axonTotal = Math.floor(count * 0.24);       // Interconnecting neural axon filaments
-      const shellTotal = count - coreTotal - circuitTotal - nodeTotal - axonTotal; // Gemini perimeter & astroid shell
+      // Generate 3D coordinates for all 26 neurons
+      const neurons: [number, number, number][] = [];
+      const layerNodeIndices: number[][] = [];
 
-      const getGeminiBoundary = (t: number): [number, number] => {
-        const ct = Math.cos(t);
-        const st = Math.sin(t);
-        const bx = Rx * Math.sign(ct) * Math.pow(Math.abs(ct), n);
-        const by = Ry * Math.sign(st) * Math.pow(Math.abs(st), n);
-        return [bx, by];
-      };
-
-      // 1. Dual-Hemisphere AI Brain Nucleus at Center
-      for (let i = 0; i < coreTotal; i++) {
-        const i3 = i * 3;
-        const [hu, hv] = h2(i);
-        const lobe = i % 2 === 0 ? -1.0 : 1.0;
-        const theta = hu * Math.PI * 2;
-        const phi = Math.acos(2 * hv - 1);
-        const r = Math.pow(halton(i + 1, 5), 1 / 3) * 0.22;
-        positions[i3] = lobe * 0.12 + r * Math.sin(phi) * Math.cos(theta) * 0.85;
-        positions[i3 + 1] = r * Math.cos(phi) * 1.15;
-        positions[i3 + 2] = r * Math.sin(phi) * Math.sin(theta) * 0.9;
+      let currNodeIdx = 0;
+      for (let l = 0; l < layerSizes.length; l++) {
+        const size = layerSizes[l];
+        const lx = layerX[l];
+        const indices: number[] = [];
+        for (let n = 0; n < size; n++) {
+          const spacing = size === 6 ? 0.52 : 0.72;
+          const y = (n - (size - 1) / 2.0) * spacing;
+          // Subtle 3D parallax depth so layers separate cleanly when rotating
+          const z = Math.sin(l * 1.3 + n * 1.7) * 0.28;
+          neurons.push([lx, y, z]);
+          indices.push(currNodeIdx);
+          currNodeIdx++;
+        }
+        layerNodeIndices.push(indices);
       }
 
-      // 2. Four Cardinal Circuit Bus Traces (N, S, E, W)
-      const cardinalDirs: [number, number, number][] = [
-        [0, 1, Ry],
-        [0, -1, Ry],
-        [1, 0, Rx],
-        [-1, 0, Rx],
-      ];
-      for (let i = 0; i < circuitTotal; i++) {
-        const i3 = (coreTotal + i) * 3;
-        const dirIdx = Math.floor(halton(i + 1, 7) * 4) % 4;
-        const [dx, dy, maxR] = cardinalDirs[dirIdx];
-        const [hu, hv] = h2(i);
-        const dist = 0.22 + hu * (maxR - 0.22);
-        const angle = hv * Math.PI * 2;
-        const spread = Math.sqrt(halton(i + 1, 11)) * 0.045;
-        if (dx !== 0) {
-          positions[i3] = dx * dist;
-          positions[i3 + 1] = Math.cos(angle) * spread;
-          positions[i3 + 2] = Math.sin(angle) * spread;
-        } else {
-          positions[i3] = Math.cos(angle) * spread;
-          positions[i3 + 1] = dy * dist;
-          positions[i3 + 2] = Math.sin(angle) * spread;
+      // Build all synaptic connections bridging adjacent layers (24 + 36 + 36 + 24 = 120 links)
+      const links: [number, number][] = [];
+      for (let l = 0; l < layerSizes.length - 1; l++) {
+        const fromNodes = layerNodeIndices[l];
+        const toNodes = layerNodeIndices[l + 1];
+        for (let fn = 0; fn < fromNodes.length; fn++) {
+          for (let tn = 0; tn < toNodes.length; tn++) {
+            links.push([fromNodes[fn], toNodes[tn]]);
+          }
         }
       }
 
-      // 3. 16 Synaptic Junction Nodes (Neural Matrix)
-      const nodes: [number, number, number][] = [
-        // Q1 (top-right)
-        [0.48, 0.52, 0.12], [0.82, 0.35, -0.10], [0.35, 0.92, -0.12], [0.28, 0.42, 0.20],
-        // Q2 (top-left)
-        [-0.48, 0.52, 0.12], [-0.82, 0.35, -0.10], [-0.35, 0.92, -0.12], [-0.28, 0.42, 0.20],
-        // Q3 (bottom-left)
-        [-0.48, -0.52, 0.12], [-0.82, -0.35, -0.10], [-0.35, -0.92, -0.12], [-0.28, -0.42, 0.20],
-        // Q4 (bottom-right)
-        [0.48, -0.52, 0.12], [0.82, -0.35, -0.10], [0.35, -0.92, -0.12], [0.28, -0.42, 0.20],
-      ];
-      for (let i = 0; i < nodeTotal; i++) {
-        const i3 = (coreTotal + circuitTotal + i) * 3;
-        const nodeIdx = Math.floor(halton(i + 1, 13) * nodes.length) % nodes.length;
-        const [nx, ny, nz] = nodes[nodeIdx];
-        const [hu, hv] = h2(i);
-        const theta = hu * Math.PI * 2;
-        const phi = Math.acos(2 * hv - 1);
-        const r = Math.pow(halton(i + 1, 17), 1 / 3) * 0.09;
-        positions[i3] = nx + r * Math.sin(phi) * Math.cos(theta);
-        positions[i3 + 1] = ny + r * Math.cos(phi);
-        positions[i3 + 2] = nz + r * Math.sin(phi) * Math.sin(theta);
+      const totalNeurons = neurons.length; // 26
+      const totalLinks = links.length;     // 120
+
+      // Budget: 40% of particles for the 26 glowing spherical neuron bodies,
+      // 60% for the 120 inter-layer synaptic connection filaments.
+      const nodeTotal = Math.floor(count * 0.40);
+      const synapseTotal = count - nodeTotal;
+
+      // 1. Spherical Neuron Bodies (40% particles)
+      const perNeuron = Math.floor(nodeTotal / totalNeurons);
+      for (let n = 0; n < totalNeurons; n++) {
+        const [nx, ny, nz] = neurons[n];
+        for (let i = 0; i < perNeuron; i++) {
+          const globalI = n * perNeuron + i;
+          if (globalI >= nodeTotal) break;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i + n * 101);
+          const theta = hu * Math.PI * 2;
+          const phi = Math.acos(2 * hv - 1);
+          // Volume-uniform sphere fill, radius 0.11
+          const r = Math.cbrt(halton(i + 1, 7)) * 0.11;
+          positions[i3] = nx + r * Math.sin(phi) * Math.cos(theta);
+          positions[i3 + 1] = ny + r * Math.cos(phi);
+          positions[i3 + 2] = nz + r * Math.sin(phi) * Math.sin(theta);
+        }
       }
 
-      // 4. Neural Axon Filaments (Connections between nodes & core)
-      const links: [number, number][] = [
-        [-1, 0], [-1, 3], [-1, 4], [-1, 7], [-1, 8], [-1, 11], [-1, 12], [-1, 15],
-        [0, 1], [0, 2], [0, 3], [1, 3], [2, 3],
-        [4, 5], [4, 6], [4, 7], [5, 7], [6, 7],
-        [8, 9], [8, 10], [8, 11], [9, 11], [10, 11],
-        [12, 13], [12, 14], [12, 15], [13, 15], [14, 15],
-        [2, 6], [10, 14], [1, 13], [5, 9],
-      ];
-      for (let i = 0; i < axonTotal; i++) {
-        const i3 = (coreTotal + circuitTotal + nodeTotal + i) * 3;
-        const linkIdx = Math.floor(halton(i + 1, 19) * links.length) % links.length;
-        const [a, b] = links[linkIdx];
-        const [ax, ay, az] = a === -1 ? [0, 0, 0] : nodes[a];
-        const [bx, by, bz] = nodes[b];
-        const [hu, hv] = h2(i);
-        const t = hu;
-        const angle = hv * Math.PI * 2;
-        const rWire = Math.sqrt(halton(i + 1, 23)) * 0.035;
-
-        const lx = ax + t * (bx - ax);
-        const ly = ay + t * (by - ay);
-        const lz = az + t * (bz - az);
+      // 2. Synaptic Connection Filaments (60% particles)
+      const perLink = Math.floor(synapseTotal / totalLinks);
+      for (let l = 0; l < totalLinks; l++) {
+        const [aIdx, bIdx] = links[l];
+        const [ax, ay, az] = neurons[aIdx];
+        const [bx, by, bz] = neurons[bIdx];
 
         const dx = bx - ax;
         const dy = by - ay;
         const dz = bz - az;
-        const dlen = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
-        const px = -dy / dlen;
-        const py = dx / dlen;
+        const lenLink = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+        const ux = dx / lenLink;
+        const uy = dy / lenLink;
+        const uz = dz / lenLink;
 
-        positions[i3] = lx + px * Math.cos(angle) * rWire;
-        positions[i3 + 1] = ly + py * Math.cos(angle) * rWire;
-        positions[i3 + 2] = lz + Math.sin(angle) * rWire;
-      }
+        // Normal frame perpendicular to the synaptic link
+        const upHint: [number, number, number] = Math.abs(uz) < 0.9 ? [0, 0, 1] : [0, 1, 0];
+        let p1x = uy * upHint[2] - uz * upHint[1];
+        let p1y = uz * upHint[0] - ux * upHint[2];
+        let p1z = ux * upHint[1] - uy * upHint[0];
+        const p1len = Math.sqrt(p1x * p1x + p1y * p1y + p1z * p1z) || 1;
+        p1x /= p1len; p1y /= p1len; p1z /= p1len;
 
-      // 5. Outer Gemini Astroid Star Perimeter Shell & Diamond Facets
-      for (let i = 0; i < shellTotal; i++) {
-        const i3 = (coreTotal + circuitTotal + nodeTotal + axonTotal + i) * 3;
-        const [hu, hv] = h2(i);
-        let t: number;
-        if (halton(i + 1, 29) < 0.38) {
-          const tipIdx = Math.floor(halton(i + 1, 31) * 4) % 4;
-          const baseT = tipIdx * (Math.PI / 2.0);
-          t = baseT + (hu - 0.5) * 0.22;
-        } else {
-          t = hu * Math.PI * 2;
+        const p2x = uy * p1z - uz * p1y;
+        const p2y = uz * p1x - ux * p1z;
+        const p2z = ux * p1y - uy * p1x;
+
+        for (let i = 0; i < perLink; i++) {
+          const globalI = nodeTotal + l * perLink + i;
+          if (globalI >= count) break;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i + l * 83);
+          const along = hu * lenLink;
+          const angle = hv * Math.PI * 2;
+          const rWire = Math.sqrt(halton(i + 1, 13)) * 0.024;
+          const ox = Math.cos(angle) * rWire;
+          const oy = Math.sin(angle) * rWire;
+
+          positions[i3] = ax + ux * along + p1x * ox + p2x * oy;
+          positions[i3 + 1] = ay + uy * along + p1y * ox + p2y * oy;
+          positions[i3 + 2] = az + uz * along + p1z * ox + p2z * oy;
         }
-        const [bx, by] = getGeminiBoundary(t);
-        const isPerimeter = halton(i + 1, 33) < 0.65;
-        const rDist = isPerimeter ? (0.95 + 0.05 * hv) : Math.sqrt(hv) * 0.95;
-        const zDepth = 0.55 * Math.pow(Math.max(0.0, 1.0 - rDist), 0.8);
-        const side = i % 2 === 0 ? 1.0 : -1.0;
-
-        positions[i3] = bx * rDist;
-        positions[i3 + 1] = by * rDist;
-        positions[i3 + 2] = side * zDepth + (halton(i + 1, 37) - 0.5) * 0.06;
       }
     } else {
       // 'iot' and default: a central hub device orbited by satellite
