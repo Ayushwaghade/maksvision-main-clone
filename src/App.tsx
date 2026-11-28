@@ -9,6 +9,7 @@ import About from './pages/About';
 import Services from './pages/Services';
 import OurWork from './pages/OurWork';
 import Contact from './pages/Contact';
+import Activities from './pages/Activities';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -42,6 +43,8 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/ourwork" element={<OurWork />} />
+            <Route path="/activities" element={<Activities />} />
+            <Route path="/campus" element={<Activities />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<Home isLoaded={isLoaded || !loading} />} />
           </Routes>

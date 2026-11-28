@@ -36,8 +36,8 @@ export const Header: React.FC = () => {
   const navLinks = [
     { label: 'Work', path: '/ourwork' },
     { label: 'Services', path: '/services', hasDropdown: true },
+    { label: 'Activities', path: '/activities' },
     { label: 'Company', path: '/about' },
-    { label: 'History', path: '/about' },
     { label: 'Contact', path: '/contact' },
   ];
 

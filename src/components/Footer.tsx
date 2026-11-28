@@ -127,17 +127,17 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Column 3: Case Studies */}
+          {/* Column 3: Case Studies & Campus */}
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold">
-              Showcase
+              Ecosystem & Work
             </h4>
             <ul className="space-y-2 text-sm text-[#8E929F]">
-              <li><Link to="/ourwork" className="hover:text-white transition-colors">Clinix LMS Portal</Link></li>
-              <li><Link to="/ourwork" className="hover:text-white transition-colors">Synergous E-Commerce</Link></li>
-              <li><Link to="/ourwork" className="hover:text-white transition-colors">Epistas Healthcare</Link></li>
-              <li><Link to="/ourwork" className="hover:text-white transition-colors">GMR Foundation Tracker</Link></li>
-              <li><Link to="/ourwork" className="hover:text-white transition-colors">Feeture Transit Logistics</Link></li>
+              <li><Link to="/ourwork" className="hover:text-white transition-colors">Client Case Studies</Link></li>
+              <li><Link to="/activities" className="hover:text-white transition-colors flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-[#A855F7]" /> <span>College Workshops</span></Link></li>
+              <li><Link to="/activities" className="hover:text-white transition-colors flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" /> <span>NextGen Internships</span></Link></li>
+              <li><Link to="/activities" className="hover:text-white transition-colors flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> <span>Institutional MoUs</span></Link></li>
+              <li><Link to="/about" className="hover:text-white transition-colors">Our Company Mission</Link></li>
             </ul>
           </div>
 
