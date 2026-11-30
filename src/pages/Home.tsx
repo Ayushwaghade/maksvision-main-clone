@@ -176,79 +176,79 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Case Studies matching video's list & dynamic preview
-  const caseStudies = [
+  // Real Selected Builds, R&D Prototypes & Mentor-Guided Capstones
+  const selectedBuilds = [
     {
       id: '01',
-      client: 'Clinix AI',
-      tags: ['AI Development', 'Healthcare', 'Web App'],
-      title: 'Clinical Diagnostics & Patient Telemetry',
-      desc: 'An AI-driven medical platform providing real-time diagnostic assistance and automated patient record categorization.',
-      metric: '4.2x Faster Patient Triage',
+      client: 'MaksVision 3D Engine',
+      tags: ['Three.js', 'GLSL Shaders', 'React'],
+      title: 'Interactive 3D Particle Morphing Platform',
+      desc: 'Custom 6,200-particle Three.js visualization engine using Halton low-discrepancy sampling, critically-damped spring physics, and cursor repulsion.',
+      metric: '60fps GPU-Accelerated WebGL',
       mockupBg: 'from-[#7E22CE]/40 to-[#16162C]/60',
-      badge: 'LIVE SYSTEM',
+      badge: 'STUDIO SHOWCASE',
     },
     {
       id: '02',
-      client: 'Synergous',
-      tags: ['E-Commerce', 'Full-Stack', 'Next.js'],
-      title: 'Global Headless B2B Marketplace',
-      desc: 'High-throughput commercial portal processing multi-currency checkout, dynamic supplier catalogs, and custom ERP integration.',
-      metric: '40% Surge in Checkouts',
+      client: 'AI Vision & Verification',
+      tags: ['Python', 'Computer Vision', 'ML'],
+      title: 'Rice Quality Analysis & Signature Verification',
+      desc: 'Machine learning R&D systems for automated agricultural grain grading and handwritten document signature verification.',
+      metric: 'Automated ML Inspection Pipeline',
       mockupBg: 'from-[#A855F7]/30 to-[#0D0E12]',
-      badge: 'ENTERPRISE',
+      badge: 'R&D PROTOTYPE',
     },
     {
       id: '03',
-      client: 'Epistas',
-      tags: ['Product Design', 'Fintech', 'Dashboard'],
-      title: 'Algorithmic Asset Management Suite',
-      desc: 'High-density financial terminal dashboard visualizing portfolio risk vectors, order book liquidity, and real-time yield analytics.',
-      metric: '99.99% Execution Reliability',
+      client: 'Smart Bus & Fleet',
+      tags: ['React', 'Node.js', 'Leaflet Maps'],
+      title: 'Real-Time Transit & Route Management',
+      desc: 'GPS-guided transit booking platform with live route visualization and digital seat ticketing mentored at Adv. S. A. Baheti College.',
+      metric: 'Final-Year Project Award',
       mockupBg: 'from-[#1E1B4B] to-[#0D0E12]',
-      badge: 'PRODUCTION',
+      badge: 'CAPSTONE ARCHITECTURE',
     },
     {
       id: '04',
-      client: 'GMR Foundation',
-      tags: ['EdTech', 'LMS', 'Student Portal'],
-      title: 'Statewide University Learning Infrastructure',
-      desc: 'Unified education portal serving over 3,000 enrolled students with automated viva scoring, assignment submissions, and progress rubrics.',
-      metric: '98% Student Approval',
+      client: 'Call-App Log Sync',
+      tags: ['Mobile Telemetry', 'REST APIs', 'Cloud'],
+      title: 'Mobile-to-Backend Call Synchronization',
+      desc: 'Real-time mobile communication sync architecture connecting edge call logs with cloud backend pipelines for unified tracking.',
+      metric: 'Low-Latency Sync Architecture',
       mockupBg: 'from-[#2E1065] to-[#0D0E12]',
-      badge: 'EDUCATION',
+      badge: 'INTERNAL BUILD',
     },
     {
       id: '05',
-      client: 'Feeture',
-      tags: ['Mobile App', 'IoT', 'Transit'],
-      title: 'Real-Time Smart Fleet & Transit Logistics',
-      desc: 'GPS-guided bus dispatch management system with passenger ticket QR validation, route optimization, and maintenance logs.',
-      metric: '120k Monthly Commuters',
+      client: 'Diet & Budget Systems',
+      tags: ['Python', 'React', 'Analytics'],
+      title: 'Smart Diet & Budget Intelligence Platforms',
+      desc: 'Personalized nutrition recommendation engine paired with the Total Budget Intelligence platform mentored for Sandip University.',
+      metric: 'Full-Stack & Python Delivery',
       mockupBg: 'from-[#172554] to-[#0D0E12]',
-      badge: 'MOBILE & IOT',
+      badge: 'CAPSTONE ARCHITECTURE',
     },
   ];
 
-  // Testimonials Bento
+  // Real Student & Campus Outcomes
   const testimonials = [
     {
       quote:
-        'The 3D interactive experience MaksVision delivered blew our expectations away. Client engagement increased by 65% within weeks of launch.',
-      author: 'Ayush M.',
-      role: 'Principal Architect, Clinix AI',
+        'MaksVision guided me every step of the way. From clean database structuring to viva preparation, the mentorship and attention to detail was unmatched!',
+      author: 'Vaishnav Badgujar',
+      role: 'Smart Bus Booking • Adv. S. A. Baheti College',
     },
     {
       quote:
-        'Their engineering rigor and mentorship are unmatched. They delivered complex enterprise architectures on schedule with zero compromises.',
+        'The communication was clear, professional, and prompt. Their attention to technical detail and code quality truly set my Total Budget Intelligence project apart.',
       author: 'Harish Bhamare',
-      role: 'Lead Engineer, Sandip University',
+      role: 'Lead Student Developer • Sandip University',
     },
     {
       quote:
-        'Exceptional attention to typography, performance, and clean code. MaksVision operates like an elite global studio.',
-      author: 'Komal D.',
-      role: 'Founder, RetailMax Digital',
+        'Working with MaksVision was a great experience. Not only was my project completed on time, but the mentors made sure I understood every piece of logic thoroughly.',
+      author: 'Komal Darkonde',
+      role: 'All-in-One Booking • SSBT COET, Jalgaon',
     },
   ];
 
@@ -306,10 +306,10 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
             </p>
             <Link
               to="/contact"
-              className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-semibold tracking-wide transition-all shadow-lg shadow-[#A855F7]/30"
+              className="btn-editorial group inline-flex items-center gap-3 px-6 py-3 bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-semibold tracking-wide transition-all shadow-lg shadow-[#A855F7]/30"
             >
               <span>Start Your Project</span>
-              <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center transition-transform group-hover:rotate-45">
+              <div className="w-5 h-5 rounded-[2px] bg-white/20 flex items-center justify-center transition-transform group-hover:rotate-45">
                 <ArrowUpRight size={12} className="text-white" />
               </div>
             </Link>
@@ -352,7 +352,7 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Sticky 3D Particle Canvas that morphs shapes */}
           <div className="lg:col-span-5 sticky top-32 h-[420px] flex flex-col justify-between p-6 pointer-events-none">
-            <div className="w-fit px-3.5 py-1.5 rounded-full bg-[#0D0E12] border border-white/10 text-xs font-mono text-[#A855F7] flex items-center gap-2">
+            <div className="w-fit px-3.5 py-1.5 rounded-md bg-[#0D0E12] border border-white/10 text-xs font-mono text-[#A855F7] flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] animate-pulse" />
               <span>3D MESH://{activeShape.toUpperCase()}</span>
             </div>
@@ -407,7 +407,7 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
                         {svc.title}
                       </h3>
                     </div>
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform ${
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-transform ${
                       isActive ? 'bg-white/20 text-white rotate-45' : 'text-[#8E929F]'
                     }`}>
                       <ArrowUpRight size={16} />
@@ -428,12 +428,12 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
                     ))}
                   </ul>
 
-                  {/* Tool icons pills */}
+                  {/* Tool tags */}
                   <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-white/5">
                     {svc.tools.map((t) => (
                       <span
                         key={t}
-                        className={`text-[10px] px-2.5 py-0.5 rounded-full font-medium ${
+                        className={`text-[10px] px-2.5 py-0.5 rounded-[4px] font-medium ${
                           isActive ? 'bg-black/30 text-white border border-white/10' : 'bg-white/5 text-[#8E929F]'
                         }`}
                       >
@@ -449,22 +449,22 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. CASE STUDIES (INTERACTIVE NUMBERED LIST + DEVICE PREVIEW)              */}
+      {/* 3. SELECTED BUILDS (INTERACTIVE NUMBERED LIST + DEVICE PREVIEW)           */}
       {/* ========================================================================= */}
       <section className="relative z-20 py-32 px-6 sm:px-12 max-w-7xl mx-auto">
         <div className="mb-14">
           <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
-            Selected Work
+            Engineering &amp; R&amp;D
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Case Studies.
+            Selected Builds.
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           {/* Left Side: Clean Numbered List */}
           <div className="lg:col-span-6 space-y-2">
-            {caseStudies.map((cs, index) => {
+            {selectedBuilds.map((cs, index) => {
               const isHovered = index === hoveredCaseIndex;
               return (
                 <div
@@ -515,34 +515,34 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
               </div>
               <span className="text-[11px] font-mono text-[#8E929F]">
-                https://maksvision.io/work/{caseStudies[hoveredCaseIndex].client.toLowerCase().replace(/\s+/g, '-')}
+                maksvision://builds/{selectedBuilds[hoveredCaseIndex].client.toLowerCase().replace(/\s+/g, '-')}
               </span>
             </div>
 
             {/* Screen Content preview */}
             <div className="py-8 my-auto space-y-4">
               <span className="text-[10px] font-mono tracking-widest text-[#A855F7] uppercase font-semibold px-2.5 py-1 rounded bg-[#A855F7]/10 border border-[#A855F7]/20">
-                {caseStudies[hoveredCaseIndex].badge}
+                {selectedBuilds[hoveredCaseIndex].badge}
               </span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-                {caseStudies[hoveredCaseIndex].title}
+                {selectedBuilds[hoveredCaseIndex].title}
               </h3>
               <p className="text-sm text-[#8E929F] leading-relaxed max-w-md">
-                {caseStudies[hoveredCaseIndex].desc}
+                {selectedBuilds[hoveredCaseIndex].desc}
               </p>
               <div className="pt-2 text-xs font-mono text-emerald-400 font-bold">
-                ✓ {caseStudies[hoveredCaseIndex].metric}
+                ✓ {selectedBuilds[hoveredCaseIndex].metric}
               </div>
             </div>
 
             {/* Frame Footer */}
             <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-              <span className="text-xs text-[#8E929F]">Detailed Architecture Ready</span>
+              <span className="text-xs text-[#8E929F]">Full System Breakdown</span>
               <Link
                 to="/ourwork"
                 className="text-xs font-semibold text-[#A855F7] hover:underline flex items-center gap-1"
               >
-                <span>View Full Case Study</span>
+                <span>Explore All Builds</span>
                 <ArrowUpRight size={13} />
               </Link>
             </div>
@@ -588,24 +588,24 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
           ))}
         </div>
 
-        {/* Seamless Infinite Horizontal Marquee of Monochrome Logos */}
+        {/* Seamless Infinite Horizontal Marquee of Real Partners */}
         <div className="pt-8 text-center">
           <span className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold block mb-8">
-            Trusted by Industry Leaders
+            Academic &amp; Ecosystem Collaborations
           </span>
 
           <div className="overflow-hidden relative select-none marquee-mask">
             <div className="flex space-x-16 animate-marquee whitespace-nowrap py-3">
               {[
-                'Cognizant',
-                'Toyota',
-                'Trimble',
-                'e2open',
-                'Lowe’s',
-                'Injazat',
+                'SITRC Nashik',
                 'Sandip University',
-                'SSBT Jalgaon',
-                'GMR Tech',
+                'STC Shegaon',
+                'ACS Kurha Kakoda',
+                'ACS Bodwad',
+                'AI Story Software Pvt. Ltd.',
+                'SSBT COET Jalgaon',
+                'Adv. S. A. Baheti College',
+                'MG Vidyalaya Varangaon',
               ].map((logo, idx) => (
                 <div
                   key={idx}
@@ -618,15 +618,15 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
 
             <div className="flex space-x-16 animate-marquee whitespace-nowrap py-3" aria-hidden="true">
               {[
-                'Cognizant',
-                'Toyota',
-                'Trimble',
-                'e2open',
-                'Lowe’s',
-                'Injazat',
+                'SITRC Nashik',
                 'Sandip University',
-                'SSBT Jalgaon',
-                'GMR Tech',
+                'STC Shegaon',
+                'ACS Kurha Kakoda',
+                'ACS Bodwad',
+                'AI Story Software Pvt. Ltd.',
+                'SSBT COET Jalgaon',
+                'Adv. S. A. Baheti College',
+                'MG Vidyalaya Varangaon',
               ].map((logo, idx) => (
                 <div
                   key={`repeat-${idx}`}
