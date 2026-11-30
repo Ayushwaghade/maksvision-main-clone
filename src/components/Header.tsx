@@ -24,7 +24,8 @@ export const Header: React.FC = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -36,8 +37,8 @@ export const Header: React.FC = () => {
   const navLinks = [
     { label: 'Work', path: '/ourwork' },
     { label: 'Services', path: '/services', hasDropdown: true },
+    { label: 'Activities', path: '/activities' },
     { label: 'Company', path: '/about' },
-    { label: 'History', path: '/about' },
     { label: 'Contact', path: '/contact' },
   ];
 
@@ -51,7 +52,13 @@ export const Header: React.FC = () => {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-6 sm:px-10 py-5 transition-all duration-300">
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 px-6 sm:px-10 transition-all duration-300 border-b ${
+        isScrolled
+          ? 'py-3.5 bg-[#050507]/[0.05] backdrop-blur-2xl backdrop-saturate-150 border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.2)]'
+          : 'py-5 bg-transparent border-transparent'
+      }`}
+    >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Brand Wordmark on Left */}
         <Link to="/" className="flex items-center space-x-2 group">
@@ -78,7 +85,9 @@ export const Header: React.FC = () => {
                     className={`text-sm tracking-wide transition-colors flex items-center gap-1 py-2 ${
                       isActive || servicesDropdown
                         ? 'text-white font-medium'
-                        : 'text-[#8E929F] hover:text-white'
+                        : isScrolled
+                          ? 'text-white/90 hover:text-white'
+                          : 'text-[#8E929F] hover:text-white'
                     }`}
                   >
                     <span>{link.label}</span>
@@ -96,29 +105,29 @@ export const Header: React.FC = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.98 }}
                         transition={{ duration: 0.18 }}
-                        className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-[#0D0E12] border border-white/10 rounded-2xl p-6 shadow-2xl grid grid-cols-12 gap-6"
+                        className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-[#0D0E12]/90 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl grid grid-cols-12 gap-6"
                       >
-                        {/* Featured "Latest Work" Card on Left */}
+                        {/* Featured "Latest Build" Card on Left */}
                         <div className="col-span-5 bg-black/50 border border-white/5 rounded-xl p-4 flex flex-col justify-between group/card hover:border-[#A855F7]/40 transition-colors">
                           <div>
                             <span className="text-[10px] font-mono tracking-widest text-[#A855F7] uppercase block mb-2 font-semibold">
-                              Latest Work
+                              Studio Showcase
                             </span>
                             <div className="h-28 rounded-lg bg-gradient-to-tr from-[#7E22CE]/40 to-[#16162C]/60 border border-white/5 flex items-center justify-center p-3 mb-3">
-                              <span className="text-xs font-mono text-white/80">E-Learning Management Platform</span>
+                              <span className="text-xs font-mono text-white/80">3D Particle Morphing Engine</span>
                             </div>
                             <h4 className="text-sm font-bold text-white group-hover/card:text-[#A855F7] transition-colors">
-                              Sandip University LMS
+                              MaksVision 3D WebGL
                             </h4>
                             <p className="text-[11px] text-[#8E929F] mt-1 leading-relaxed">
-                              Modern cloud learning infrastructure serving 3,000+ active students.
+                              Custom Three.js &amp; GLSL point-cloud engine with spring physics.
                             </p>
                           </div>
                           <Link
                             to="/ourwork"
                             className="mt-4 inline-flex items-center gap-1 text-xs text-[#A855F7] font-semibold hover:underline"
                           >
-                            <span>Case study</span>
+                            <span>View selected builds</span>
                             <ArrowUpRight size={13} />
                           </Link>
                         </div>
@@ -153,7 +162,11 @@ export const Header: React.FC = () => {
                 key={link.label}
                 to={link.path}
                 className={`text-sm tracking-wide transition-colors ${
-                  isActive ? 'text-white font-medium' : 'text-[#8E929F] hover:text-white'
+                  isActive
+                    ? 'text-white font-medium'
+                    : isScrolled
+                      ? 'text-white/90 hover:text-white'
+                      : 'text-[#8E929F] hover:text-white'
                 }`}
               >
                 {link.label}
@@ -162,14 +175,14 @@ export const Header: React.FC = () => {
           })}
         </nav>
 
-        {/* Pill-shaped CTA Button with Small Circular Arrow on Right */}
+        {/* Editorial CTA Button with Corner Brackets */}
         <div className="hidden sm:flex items-center">
           <Link
             to="/contact"
-            className="group inline-flex items-center gap-3 px-5 py-2 rounded-full bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-semibold tracking-wide transition-all duration-300 shadow-lg shadow-[#A855F7]/25"
+            className="btn-editorial group inline-flex items-center gap-3 px-5 py-2 bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-semibold tracking-wide transition-all duration-300 shadow-lg shadow-[#A855F7]/25"
           >
             <span>Start Your Project</span>
-            <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center transition-transform group-hover:rotate-45">
+            <div className="w-5 h-5 rounded-[2px] bg-white/20 flex items-center justify-center transition-transform group-hover:rotate-45">
               <ArrowUpRight size={12} className="text-white" />
             </div>
           </Link>
@@ -207,7 +220,7 @@ export const Header: React.FC = () => {
               <Link
                 to="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 rounded-full bg-[#A855F7] text-white text-xs font-semibold flex items-center justify-center gap-2"
+                className="btn-editorial w-full py-2.5 bg-[#A855F7] text-white text-xs font-semibold flex items-center justify-center gap-2"
               >
                 Start Your Project <ArrowUpRight size={13} />
               </Link>

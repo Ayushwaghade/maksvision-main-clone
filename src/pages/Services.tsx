@@ -134,7 +134,7 @@ export const Services: React.FC = () => {
                   <span className="text-xs font-mono font-bold text-[#8E929F]">
                     {svc.id}
                   </span>
-                  <div className="w-8 h-8 rounded-full bg-white/[0.04] flex items-center justify-center text-[#A855F7]">
+                  <div className="w-8 h-8 rounded-lg bg-white/[0.04] flex items-center justify-center text-[#A855F7]">
                     {svc.icon}
                   </div>
                 </div>
@@ -161,7 +161,7 @@ export const Services: React.FC = () => {
                   {svc.tags.map((t) => (
                     <span
                       key={t}
-                      className="text-[10px] px-2.5 py-0.5 rounded-full bg-white/[0.03] text-[#8E929F] border border-white/5 font-mono"
+                      className="text-[10px] px-2.5 py-0.5 rounded-[4px] bg-white/[0.03] text-[#8E929F] border border-white/5 font-mono"
                     >
                       {t}
                     </span>
@@ -170,7 +170,7 @@ export const Services: React.FC = () => {
 
                 <Link
                   to="/contact"
-                  className="w-full py-2.5 rounded-xl bg-white/[0.04] hover:bg-[#A855F7] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors border border-white/10"
+                  className="btn-editorial w-full py-2.5 bg-white/[0.04] hover:bg-[#A855F7] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors border border-white/10"
                 >
                   <span>Request Scope</span>
                   <ArrowUpRight size={13} />

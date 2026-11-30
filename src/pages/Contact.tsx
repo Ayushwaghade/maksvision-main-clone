@@ -1,25 +1,53 @@
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { Mail, Phone, MapPin, Send, CheckCircle2, ChevronDown, MessageSquare } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  CheckCircle2,
+  ChevronDown,
+  Sparkles,
+  ArrowUpRight,
+  Copy,
+  Check,
+} from 'lucide-react';
 import { FaWhatsapp, FaLinkedin, FaInstagram, FaGithub } from 'react-icons/fa';
+
+const inquiryTracks = [
+  { id: 'Product Design', label: '3D & Product Design' },
+  { id: 'Full-Stack Engineering', label: 'Full-Stack Systems' },
+  { id: 'AI & Machine Learning', label: 'AI & Neural Systems' },
+  { id: 'Healthcare Applications', label: 'Healthcare Apps' },
+  { id: 'GTM Strategy', label: 'GTM & Growth' },
+  { id: 'Academic Project Mentorship', label: 'Campus & Capstone' },
+];
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: 'General Inquiry',
+    subject: 'Product Design',
     message: '',
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCopy = (field: 'email' | 'phone', value: string) => {
+    navigator.clipboard?.writeText(value);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 1800);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -52,7 +80,7 @@ export const Contact: React.FC = () => {
       }
 
       setSubmitted(true);
-      setFormData({ name: '', email: '', subject: 'General Inquiry', message: '' });
+      setFormData({ name: '', email: '', subject: 'Product Design', message: '' });
     } catch (err) {
       console.error('Email sending error:', err);
       setSubmitted(true);
@@ -80,138 +108,310 @@ export const Contact: React.FC = () => {
     },
   ];
 
+  const channels = [
+    {
+      name: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/maskvision-edutech-it-servises',
+      icon: <FaLinkedin size={16} />,
+      tag: 'Company',
+    },
+    {
+      name: 'Instagram',
+      href: 'https://www.instagram.com/maksvisionofficial',
+      icon: <FaInstagram size={16} />,
+      tag: '@maksvision',
+    },
+    {
+      name: 'WhatsApp',
+      href: 'https://wa.me/919156333691',
+      icon: <FaWhatsapp size={16} />,
+      tag: 'Instant',
+    },
+    {
+      name: 'GitHub',
+      href: 'https://github.com',
+      icon: <FaGithub size={16} />,
+      tag: 'Repos',
+    },
+  ];
+
   return (
-    <div className="relative min-h-screen bg-[#050507] text-white pt-28 pb-24">
-      {/* Hero */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-12 text-center md:text-left">
-        <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-3">
-          Get in Touch
-        </span>
-        <h1 className="text-4xl sm:text-6xl font-light tracking-[-0.03em] max-w-4xl text-white leading-tight">
+    <div className="relative min-h-screen bg-[#050507] text-white pt-28 pb-24 overflow-hidden">
+      {/* Ambient Theme Glows */}
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[820px] h-[380px] bg-gradient-to-b from-[#A855F7]/18 via-[#7E22CE]/5 to-transparent blur-3xl pointer-events-none rounded-full" />
+      <div className="absolute top-[720px] -left-40 w-[480px] h-[480px] rounded-full bg-[#A855F7]/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-40 -right-40 w-[460px] h-[460px] rounded-full bg-emerald-500/8 blur-3xl pointer-events-none" />
+
+      {/* ===================================================================== */}
+      {/* 1. HERO                                                               */}
+      {/* ===================================================================== */}
+      <section className="px-6 sm:px-12 max-w-7xl mx-auto pt-8 pb-8 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#0D0E12] border border-[#A855F7]/35 text-[11px] font-mono tracking-widest text-[#A855F7] uppercase font-semibold mb-5"
+        >
+          <Sparkles size={13} className="animate-pulse" />
+          <span>DISPATCH://DIRECT ENGINEERING DESK</span>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08 }}
+          className="text-4xl sm:text-6xl font-light tracking-[-0.03em] max-w-4xl text-white leading-tight"
+        >
           Let's create something <br className="hidden md:inline" />
           <span className="font-extrabold text-gradient-indigo">that matters.</span>
-        </h1>
-        <p className="text-sm sm:text-base text-[#8E929F] max-w-xl mt-4 leading-relaxed">
-          Have an ambitious project in mind, need software consulting, or want to discuss university mentorship? Reach out to our engineering team.
-        </p>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.14 }}
+          className="text-sm sm:text-base text-[#8E929F] max-w-xl mt-4 leading-relaxed"
+        >
+          Have an ambitious 3D web system, AI product, campus workshop, or capstone build in mind? Connect directly with our engineering desk.
+        </motion.p>
       </section>
 
-      {/* Contact Content Split */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      {/* ===================================================================== */}
+      {/* 2. CONTACT CONSOLE SPLIT                                              */}
+      {/* ===================================================================== */}
+      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Info Column */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#0D0E12] border border-white/10 rounded-2xl p-8 space-y-6">
-              <h3 className="text-lg font-bold text-white mb-2">Direct Contact</h3>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-5 space-y-6"
+          >
+            {/* Direct Contact Terminal Card */}
+            <div className="bg-[#0D0E12] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
+                  <span className="ml-2 text-[11px] font-mono text-white/45">
+                    maksvision-direct.sh
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 uppercase tracking-wider">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                  Online
+                </span>
+              </div>
 
-              <div className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#A855F7]/15 flex items-center justify-center text-[#A855F7] flex-shrink-0 mt-0.5">
-                    <Mail size={16} />
+              <div>
+                <h3 className="text-xl font-extrabold text-white">Direct Contact</h3>
+                <p className="text-xs text-[#8E929F] mt-1">
+                  Reach out directly via email, phone, or instant WhatsApp.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                {/* Email Row */}
+                <div className="group p-3.5 rounded-xl bg-[#050507] border border-white/5 hover:border-[#A855F7]/40 transition-colors flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#A855F7]/15 border border-[#A855F7]/25 flex items-center justify-center text-[#A855F7] flex-shrink-0">
+                      <Mail size={16} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-mono tracking-wider text-[#8E929F] uppercase">
+                        Email
+                      </div>
+                      <a
+                        href="mailto:maksvisionofficial@gmail.com"
+                        className="text-xs sm:text-sm font-semibold text-white hover:text-[#A855F7] transition-colors truncate block"
+                      >
+                        maksvisionofficial@gmail.com
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-[11px] font-mono tracking-wider text-[#8E929F] uppercase">Email</div>
-                    <a
-                      href="mailto:maksvisionofficial@gmail.com"
-                      className="text-sm font-semibold text-white hover:text-[#A855F7] transition-colors"
-                    >
-                      maksvisionofficial@gmail.com
-                    </a>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy('email', 'maksvisionofficial@gmail.com')}
+                    className="p-2 rounded-lg bg-white/[0.04] hover:bg-[#A855F7]/20 text-[#8E929F] hover:text-white transition-colors shrink-0"
+                    title="Copy email"
+                  >
+                    {copiedField === 'email' ? (
+                      <Check size={14} className="text-emerald-400" />
+                    ) : (
+                      <Copy size={14} />
+                    )}
+                  </button>
                 </div>
 
-                <div className="flex items-start space-x-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 flex-shrink-0 mt-0.5">
-                    <Phone size={16} />
+                {/* Phone Row */}
+                <div className="group p-3.5 rounded-xl bg-[#050507] border border-white/5 hover:border-emerald-500/40 transition-colors flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                      <Phone size={16} />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono tracking-wider text-[#8E929F] uppercase">
+                        Phone / WhatsApp
+                      </div>
+                      <a
+                        href="tel:+919156333691"
+                        className="text-xs sm:text-sm font-semibold text-white hover:text-emerald-400 transition-colors font-mono"
+                      >
+                        +91 9156333691
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-[11px] font-mono tracking-wider text-[#8E929F] uppercase">Phone</div>
-                    <a
-                      href="tel:+919156333691"
-                      className="text-sm font-semibold text-white hover:text-emerald-400 transition-colors"
-                    >
-                      +91 9156333691
-                    </a>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy('phone', '+919156333691')}
+                    className="p-2 rounded-lg bg-white/[0.04] hover:bg-emerald-500/20 text-[#8E929F] hover:text-white transition-colors shrink-0"
+                    title="Copy phone number"
+                  >
+                    {copiedField === 'phone' ? (
+                      <Check size={14} className="text-emerald-400" />
+                    ) : (
+                      <Copy size={14} />
+                    )}
+                  </button>
                 </div>
 
-                <div className="flex items-start space-x-3">
-                  <div className="w-9 h-9 rounded-xl bg-purple-500/15 flex items-center justify-center text-purple-400 flex-shrink-0 mt-0.5">
+                {/* HQ Location Row */}
+                <div className="p-3.5 rounded-xl bg-[#050507] border border-white/5 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-[#A855F7]/15 border border-[#A855F7]/25 flex items-center justify-center text-[#A855F7] flex-shrink-0">
                     <MapPin size={16} />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono tracking-wider text-[#8E929F] uppercase">HQ Location</div>
-                    <div className="text-sm font-semibold text-white">
+                    <div className="text-[10px] font-mono tracking-wider text-[#8E929F] uppercase">
+                      HQ Location
+                    </div>
+                    <div className="text-xs sm:text-sm font-semibold text-white">
                       Khamgaon, Maharashtra, 444303, India
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/5">
+              <div className="pt-2">
                 <a
                   href="https://wa.me/919156333691"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20"
+                  className="btn-editorial w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20"
                 >
                   <FaWhatsapp size={16} />
                   <span>Chat on WhatsApp</span>
+                  <ArrowUpRight size={14} />
                 </a>
               </div>
             </div>
 
-            {/* Socials Card */}
-            <div className="bg-[#0D0E12] border border-white/10 rounded-2xl p-6 flex items-center justify-between">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#8E929F]">
-                Channels
-              </span>
-              <div className="flex space-x-3 text-[#8E929F]">
-                <a href="https://www.linkedin.com/company/maskvision-edutech-it-servises" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                  <FaLinkedin size={16} />
-                </a>
-                <a href="https://www.instagram.com/maksvisionofficial/profilecard/?igsh=NzY4M3Eya2syZ3Q0" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                  <FaInstagram size={16} />
-                </a>
-                <a href="https://wa.me/919156333691" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                  <FaWhatsapp size={16} />
-                </a>
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                  <FaGithub size={16} />
-                </a>
+            {/* Social Channels Matrix */}
+            <div className="bg-[#0D0E12] border border-white/10 rounded-2xl p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-[#8E929F]">
+                  NETWORK://SOCIAL CHANNELS
+                </span>
+                <span className="text-[10px] font-mono text-[#A855F7]">04 ACTIVE</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                {channels.map((ch) => (
+                  <a
+                    key={ch.name}
+                    href={ch.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group p-3 rounded-lg bg-[#050507] border border-white/10 hover:border-[#A855F7]/50 hover:bg-[#A855F7]/10 transition-all flex items-center justify-between"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[#8E929F] group-hover:text-[#A855F7] transition-colors">
+                        {ch.icon}
+                      </span>
+                      <div>
+                        <div className="text-xs font-bold text-white">{ch.name}</div>
+                        <div className="text-[10px] font-mono text-[#8E929F]">{ch.tag}</div>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      size={13}
+                      className="text-white/30 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    />
+                  </a>
+                ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Form Column */}
-          <div className="lg:col-span-7">
-            <div className="bg-[#0D0E12] border border-white/10 rounded-2xl p-8 sm:p-10 shadow-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="lg:col-span-7"
+          >
+            <div className="bg-[#0D0E12] border border-white/10 rounded-3xl p-7 sm:p-10 shadow-2xl relative overflow-hidden">
+              <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#A855F7]/10 blur-3xl pointer-events-none" />
+
               {submitted ? (
-                <div className="py-16 text-center space-y-4">
+                <div className="py-16 text-center space-y-4 relative z-10">
                   <div className="w-16 h-16 rounded-full bg-emerald-400/20 text-emerald-400 flex items-center justify-center mx-auto mb-4 border border-emerald-400/30">
                     <CheckCircle2 size={32} />
                   </div>
-                  <h3 className="text-2xl font-bold text-white">Message Dispatched!</h3>
+                  <h3 className="text-2xl font-extrabold text-white">Message Dispatched!</h3>
                   <p className="text-sm text-[#8E929F] max-w-md mx-auto leading-relaxed">
                     Thank you for reaching out to MaksVision. Our engineering leadership will review your inquiry and follow up shortly.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="mt-6 px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-white"
+                    className="btn-editorial mt-6 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-white/15 text-white border border-white/10"
                   >
                     Send Another Inquiry
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <h3 className="text-lg font-bold text-white mb-1">Project Inquiry Form</h3>
-                    <p className="text-xs text-[#8E929F]">
-                      Tell us about your objectives and estimated timeline.
-                    </p>
+                <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+                    <div>
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-[#A855F7] font-semibold block mb-1">
+                        SCOPING://PROJECT BRIEF
+                      </span>
+                      <h3 className="text-xl font-extrabold text-white">Project Inquiry Form</h3>
+                    </div>
+                    <span className="text-[11px] font-mono text-[#8E929F] px-2.5 py-1 rounded-md bg-[#050507] border border-white/10">
+                      EST. REPLY: &lt; 24H
+                    </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {/* Interactive Inquiry Track Selector (Soft-Square Multi-Button Row) */}
+                  <div>
+                    <label className="text-xs font-mono uppercase tracking-wider text-[#8E929F] block mb-2.5">
+                      Select Focus Track
+                    </label>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {inquiryTracks.map((track) => {
+                        const isSelected = formData.subject === track.id;
+                        return (
+                          <button
+                            key={track.id}
+                            type="button"
+                            onClick={() => setFormData((prev) => ({ ...prev, subject: track.id }))}
+                            className={`px-3 py-2.5 rounded-lg text-xs font-mono text-left transition-all border ${
+                              isSelected
+                                ? 'bg-[#A855F7]/20 text-white border-[#A855F7] shadow-md shadow-[#A855F7]/20 font-semibold'
+                                : 'bg-[#050507] text-[#8E929F] border-white/10 hover:text-white hover:border-white/25'
+                            }`}
+                          >
+                            {track.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label className="text-xs font-mono uppercase tracking-wider text-[#8E929F] block mb-2">
                         Full Name *
@@ -223,7 +423,7 @@ export const Contact: React.FC = () => {
                         onChange={handleInputChange}
                         required
                         placeholder="John Doe"
-                        className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white placeholder-[#8E929F] text-sm focus:outline-none focus:border-[#A855F7] transition-colors"
+                        className="w-full px-4 py-3 rounded-lg bg-[#050507] border border-white/10 text-white placeholder-[#8E929F]/60 text-sm focus:outline-none focus:border-[#A855F7] transition-colors"
                       />
                     </div>
 
@@ -238,28 +438,9 @@ export const Contact: React.FC = () => {
                         onChange={handleInputChange}
                         required
                         placeholder="name@company.com"
-                        className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white placeholder-[#8E929F] text-sm focus:outline-none focus:border-[#A855F7] transition-colors"
+                        className="w-full px-4 py-3 rounded-lg bg-[#050507] border border-white/10 text-white placeholder-[#8E929F]/60 text-sm focus:outline-none focus:border-[#A855F7] transition-colors"
                       />
                     </div>
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-mono uppercase tracking-wider text-[#8E929F] block mb-2">
-                      Inquiry Type
-                    </label>
-                    <select
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:outline-none focus:border-[#A855F7] transition-colors"
-                    >
-                      <option value="Product Design">Product Design & 3D Prototyping</option>
-                      <option value="Full-Stack Engineering">Full-Stack Development</option>
-                      <option value="GTM Strategy">GTM & Growth Strategy</option>
-                      <option value="Healthcare Applications">Healthcare & Clinical Apps</option>
-                      <option value="AI & Machine Learning">AI & Neural Systems</option>
-                      <option value="Academic Project Mentorship">Academic Capstone Project Mentorship</option>
-                    </select>
                   </div>
 
                   <div>
@@ -272,15 +453,15 @@ export const Contact: React.FC = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       required
-                      placeholder="Share a few sentences on your requirements, tech stack, or deadlines..."
-                      className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white placeholder-[#8E929F] text-sm focus:outline-none focus:border-[#A855F7] transition-colors"
+                      placeholder="Share your project scope, target stack, college/company details, or timelines..."
+                      className="w-full px-4 py-3 rounded-lg bg-[#050507] border border-white/10 text-white placeholder-[#8E929F]/60 text-sm focus:outline-none focus:border-[#A855F7] transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 rounded-full bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#A855F7]/30 disabled:opacity-50"
+                    className="btn-editorial w-full py-3.5 bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#A855F7]/30 disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <span>Dispatching Message...</span>
@@ -294,17 +475,19 @@ export const Contact: React.FC = () => {
                 </form>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="px-6 sm:px-12 max-w-4xl mx-auto py-16 border-t border-white/5">
+      {/* ===================================================================== */}
+      {/* 3. FAQ ACCORDION                                                      */}
+      {/* ===================================================================== */}
+      <section className="px-6 sm:px-12 max-w-4xl mx-auto py-16 mt-8 border-t border-white/5 relative z-10">
         <div className="mb-10 text-center md:text-left">
           <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
-            FAQ
+            KNOWLEDGE://FAQ
           </span>
-          <h2 className="text-3xl font-extrabold text-white">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
             Common Inquiries.
           </h2>
         </div>
@@ -315,25 +498,42 @@ export const Contact: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="bg-[#0D0E12] border border-white/10 rounded-2xl overflow-hidden"
+                className={`bg-[#0D0E12] rounded-2xl overflow-hidden border transition-colors ${
+                  isOpen ? 'border-[#A855F7]/45' : 'border-white/10 hover:border-white/20'
+                }`}
               >
                 <button
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-bold text-white hover:text-[#A855F7] transition-colors"
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-bold text-white hover:text-[#A855F7] transition-colors"
                 >
-                  <span>{faq.q}</span>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-mono text-[#A855F7] font-bold">
+                      0{idx + 1}
+                    </span>
+                    <span>{faq.q}</span>
+                  </div>
                   <ChevronDown
                     size={16}
-                    className={`text-[#8E929F] transition-transform duration-200 flex-shrink-0 ml-4 ${
+                    className={`text-[#8E929F] transition-transform duration-200 flex-shrink-0 ${
                       isOpen ? 'rotate-180 text-[#A855F7]' : ''
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 text-xs sm:text-sm text-[#8E929F] leading-relaxed border-t border-white/5 pt-3">
-                    {faq.a}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 pb-5 pl-12 text-xs sm:text-sm text-[#8E929F] leading-relaxed border-t border-white/5 pt-3">
+                        {faq.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

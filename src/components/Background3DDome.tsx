@@ -163,142 +163,550 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
         }
       }
     } else if (shape === 'chart') {
-      // Four solid filled bars (full volume, not just a thin core) + a
-      // thick filled arrow wedge instead of a single-pixel-wide line.
-      const barHeights = [0.85, 1.55, 2.2, 2.8];
-      const barX = [-1.4, -0.47, 0.47, 1.4];
-      const barWidth = 0.42;
-      const barDepth = 0.42;
-      const barTotal = Math.floor(count * 0.72);
-      const arrowTotal = count - barTotal;
+      // Iconic 3D Growth Trend & Ascending Metric Chart:
+      // 1. Horizontal X-axis grounding baseline
+      // 2. 4 solid volumetric ascending bars with front/back/lateral faces and top caps
+      // 3. Dynamic upward-sweeping exponential trendline floating in front (z = 0.26)
+      // 4. Prominent 3D notched chevron arrowhead pointing up-right into the future
+      const barHeights = [0.65, 1.25, 1.85, 2.45];
+      const barX = [-1.25, -0.42, 0.42, 1.25];
+      const barWidth = 0.48;
+      const barDepth = 0.40;
+      const yBase = -1.50;
 
-      for (let i = 0; i < barTotal; i++) {
+      const baseLineTotal = Math.floor(count * 0.06);
+      const barTotal = Math.floor(count * 0.44);
+      const curveTotal = Math.floor(count * 0.32);
+      const arrowTotal = count - baseLineTotal - barTotal - curveTotal;
+
+      // 1. Grounding X-Axis Baseline
+      for (let i = 0; i < baseLineTotal; i++) {
         const i3 = i * 3;
+        const [u, v] = h2(i);
+        positions[i3] = (u - 0.5) * 3.1 - 0.05;
+        positions[i3 + 1] = yBase + (v - 0.5) * 0.08 - 0.04;
+        positions[i3 + 2] = (halton(i + 1, 5) - 0.5) * 0.25;
+      }
+
+      // 2. Four Ascending Volumetric Architectural Bars
+      for (let i = 0; i < barTotal; i++) {
+        const i3 = (baseLineTotal + i) * 3;
         const barIdx = Math.floor(halton(i + 1, 13) * 4) % 4;
         const hgt = barHeights[barIdx];
-        const [hu, hv] = h2(i);
-        const hh = halton(i + 1, 19);
-        positions[i3] = barX[barIdx] + (hu - 0.5) * barWidth;
-        positions[i3 + 1] = -1.4 + hh * hgt;
-        positions[i3 + 2] = (hv - 0.5) * barDepth;
+        const bx = barX[barIdx] - 0.05;
+        const [u, v] = h2(i);
+        const isFace = halton(i + 1, 7) < 0.74;
+
+        if (isFace) {
+          const face = Math.floor(halton(i + 1, 11) * 5) % 5;
+          if (face === 0) {
+            // Front face
+            positions[i3] = bx + (u - 0.5) * barWidth;
+            positions[i3 + 1] = yBase + v * hgt;
+            positions[i3 + 2] = barDepth / 2;
+          } else if (face === 1) {
+            // Back face
+            positions[i3] = bx + (u - 0.5) * barWidth;
+            positions[i3 + 1] = yBase + v * hgt;
+            positions[i3 + 2] = -barDepth / 2;
+          } else if (face === 2) {
+            // Left lateral face
+            positions[i3] = bx - barWidth / 2;
+            positions[i3 + 1] = yBase + v * hgt;
+            positions[i3 + 2] = (u - 0.5) * barDepth;
+          } else if (face === 3) {
+            // Right lateral face
+            positions[i3] = bx + barWidth / 2;
+            positions[i3 + 1] = yBase + v * hgt;
+            positions[i3 + 2] = (u - 0.5) * barDepth;
+          } else {
+            // Top cap
+            positions[i3] = bx + (u - 0.5) * barWidth;
+            positions[i3 + 1] = yBase + hgt;
+            positions[i3 + 2] = (v - 0.5) * barDepth;
+          }
+        } else {
+          // Soft volumetric interior core
+          positions[i3] = bx + (u - 0.5) * barWidth * 0.8;
+          positions[i3 + 1] = yBase + v * hgt;
+          positions[i3 + 2] = (halton(i + 1, 17) - 0.5) * barDepth * 0.8;
+        }
       }
+
+      // 3. Dynamic Upward Exponential Growth Curve
+      const curveOffset = baseLineTotal + barTotal;
+      for (let i = 0; i < curveTotal; i++) {
+        const i3 = (curveOffset + i) * 3;
+        const [t, hu] = h2(i);
+        const cx = -1.60 + t * 2.85;
+        const cy = -1.15 + 1.10 * t + 1.25 * (t * t);
+
+        const tx = 2.85;
+        const ty = 1.10 + 2.5 * t;
+        const tlen = Math.sqrt(tx * tx + ty * ty);
+        const nx = -ty / tlen;
+        const ny = tx / tlen;
+
+        const angle = hu * Math.PI * 2;
+        const r = Math.sqrt(halton(i + 1, 19)) * 0.12;
+        positions[i3] = cx + nx * Math.cos(angle) * r;
+        positions[i3 + 1] = cy + ny * Math.cos(angle) * r;
+        positions[i3 + 2] = 0.26 + Math.sin(angle) * r;
+      }
+
+      // 4. Bold 3D Notched Chevron Arrowhead at the Summit
+      const arrowOffset = curveOffset + curveTotal;
+      const P0_x = -1.60 + 2.85;       // 1.25
+      const P0_y = -1.15 + 1.10 + 1.25; // 1.20
+      const P0_z = 0.26;
+
+      const tx = 2.85;
+      const ty = 1.10 + 2.5; // 3.60
+      const tlen = Math.sqrt(tx * tx + ty * ty);
+      const ux = tx / tlen;
+      const uy = ty / tlen;
+      const nx = -uy;
+      const ny = ux;
+
+      const arrowLen = 0.75;
+      const baseW = 0.56;
+      const baseD = 0.28;
 
       for (let i = 0; i < arrowTotal; i++) {
-        const i3 = (barTotal + i) * 3;
-        const [ht, hu] = h2(i);
-        const t = ht;
-        // Thick wedge cross-section (width tapers slightly toward the tip)
-        const spread = 0.22 * (1 - t * 0.4);
-        const perp = (hu - 0.5) * spread;
-        const dirX = 3.1, dirY = 2.2;
-        const len = Math.sqrt(dirX * dirX + dirY * dirY);
-        const nx = -dirY / len, ny = dirX / len;
-        positions[i3] = -1.45 + t * dirX + nx * perp;
-        positions[i3 + 1] = -0.9 + t * dirY + ny * perp;
-        positions[i3 + 2] = (halton(i + 1, 23) - 0.5) * 0.4;
+        const i3 = (arrowOffset + i) * 3;
+        const [u, v] = h2(i);
+        // Area-uniform triangle parameter: s in [0, 1] from base to tip
+        const s = 1.0 - Math.sqrt(Math.max(0.0, 1.0 - u));
+        const localW = baseW * (1.0 - s);
+        const localD = baseD * (1.0 - s);
+        const w = (v - 0.5) * localW;
+        const d = (halton(i + 1, 23) - 0.5) * localD;
+
+        // Chevron barb pull-back near outer corners
+        const barbPull = (1.0 - s) * (Math.abs(w) / (baseW * 0.5)) * 0.18;
+        const along = s * arrowLen - barbPull;
+
+        positions[i3] = P0_x + ux * along + nx * w;
+        positions[i3 + 1] = P0_y + uy * along + ny * w;
+        positions[i3 + 2] = P0_z + d;
       }
     } else if (shape === 'medical') {
-      // Thick double-helix TUBES (real cross-sectional radius) connected
-      // by short filled discs instead of hairline rungs — every part of
-      // this shape has genuine volume, nothing is a single-point-wide line.
-      const turns = 5;
-      const radius = 1.08;
-      const span = 3.2;
-      const tubeRadius = 0.11;
-      const rungEvery = 7;
-      const rungRadius = 0.1;
+      // True DNA double helix.
+      //
+      // Build two helical backbone curves 180° apart around a shared
+      // central axis (the Y axis), each one a real TUBE (area-uniform
+      // disc cross-section around the local curve, oriented using the
+      // helix's own Frenet-ish frame so the tube doesn't look flattened
+      // at any rotation). Base-pair rungs are short filled cylinders
+      // placed at evenly-spaced rungs along the axis, each one actually
+      // spanning from backbone 1 to backbone 2 (not just a vague disc).
+      const turns = 0.9;
+      const helixRadius = 0.5;
+      const span = 3.5;
+      const tubeRadius = 0.085;
+      const rungCount = 14;
+      const rungTubeRadius = 0.05;
 
-      for (let i = 0; i < count; i++) {
-        const i3 = i * 3;
-        const isRung = i % rungEvery === 0;
-        const t = (i / count) * Math.PI * 2 * turns;
-        const yBase = (i / count - 0.5) * span;
-        const [hu, hv] = h2(i);
+      // Split the budget: most particles form the two backbone tubes,
+      // the rest form the connecting rungs.
+      const backboneFrac = 0.62;
+      const backboneTotal = Math.floor(count * backboneFrac);
+      const rungTotal = count - backboneTotal;
+      const perStrand = Math.floor(backboneTotal / 2);
 
-        if (isRung) {
-          // Short filled disc bridging the two strands, with real radius
-          // in all 3 dimensions rather than a 1D line between them.
-          const u = (hu - 0.5) * 2; // -1..1 across the gap
-          const discAngle = hv * Math.PI * 2;
-          const discR = halton(i + 1, 17) * rungRadius;
-          positions[i3] = Math.cos(t) * radius * u + Math.cos(discAngle) * discR;
-          positions[i3 + 1] = yBase + Math.sin(discAngle) * discR;
-          positions[i3 + 2] = Math.sin(t) * radius * u;
-        } else {
-          // Tube cross-section: uniform disc of real radius around the
-          // helical centerline (sqrt for area-uniform fill).
-          const strand = i % 2 === 0 ? 1 : -1;
-          const crossAngle = hu * Math.PI * 2;
-          const crossR = Math.sqrt(hv) * tubeRadius;
-          const cx = Math.cos(t) * radius * strand;
-          const cz = Math.sin(t) * radius * strand;
-          // Offset perpendicular to the tube's local tangent direction
-          positions[i3] = cx + Math.cos(crossAngle) * crossR;
-          positions[i3 + 1] = yBase + Math.sin(crossAngle) * crossR * 0.6;
-          positions[i3 + 2] = cz + Math.cos(crossAngle + 1.2) * crossR;
+      // Helix centerline + local tangent/normal, parameterized by t in [0,1]
+      // along the full span. angleOffset distinguishes the two strands
+      // (0 and PI => opposite sides of the same double helix).
+      const angleAt = (t: number) => t * Math.PI * 2 * turns;
+      const centerAt = (t: number, angleOffset: number): [number, number, number] => {
+        const a = angleAt(t) + angleOffset;
+        const y = (t - 0.5) * span;
+        return [Math.cos(a) * helixRadius, y, Math.sin(a) * helixRadius];
+      };
+      // Analytic tangent of the helix centerline (d/dt of centerAt).
+      const tangentAt = (t: number, angleOffset: number): [number, number, number] => {
+        const a = angleAt(t) + angleOffset;
+        const dadt = Math.PI * 2 * turns;
+        const dx = -Math.sin(a) * helixRadius * dadt;
+        const dy = span;
+        const dz = Math.cos(a) * helixRadius * dadt;
+        const len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+        return [dx / len, dy / len, dz / len];
+      };
+
+      for (let strand = 0; strand < 2; strand++) {
+        const angleOffset = strand === 0 ? 0 : Math.PI;
+        for (let i = 0; i < perStrand; i++) {
+          const globalI = strand * perStrand + i;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i);
+          const t = hu; // position along the strand, 0..1 (uniform via Halton)
+          const [cx, cy, cz] = centerAt(t, angleOffset);
+          const [tx, ty, tz] = tangentAt(t, angleOffset);
+
+          // Build an orthonormal frame (tangent, n1, n2) to place a
+          // uniform disc cross-section around the centerline — this is
+          // what makes it a real 3D tube rather than a flat ribbon.
+          const upHint: [number, number, number] = Math.abs(ty) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+          let n1x = ty * upHint[2] - tz * upHint[1];
+          let n1y = tz * upHint[0] - tx * upHint[2];
+          let n1z = tx * upHint[1] - ty * upHint[0];
+          const n1len = Math.sqrt(n1x * n1x + n1y * n1y + n1z * n1z) || 1;
+          n1x /= n1len; n1y /= n1len; n1z /= n1len;
+          const n2x = ty * n1z - tz * n1y;
+          const n2y = tz * n1x - tx * n1z;
+          const n2z = tx * n1y - ty * n1x;
+
+          const crossAngle = hv * Math.PI * 2;
+          const crossR = Math.sqrt(halton(i + 1, 17)) * tubeRadius;
+          const ox = Math.cos(crossAngle) * crossR;
+          const oy = Math.sin(crossAngle) * crossR;
+
+          positions[i3] = cx + n1x * ox + n2x * oy;
+          positions[i3 + 1] = cy + n1y * ox + n2y * oy;
+          positions[i3 + 2] = cz + n1z * ox + n2z * oy;
+        }
+      }
+
+      // Base-pair rungs: evenly spaced along the axis, each a short tube
+      // running straight from strand A's point to strand B's point at
+      // that same t, so the rungs visibly bridge the two backbones.
+      const perRung = Math.max(1, Math.floor(rungTotal / rungCount));
+      for (let r = 0; r < rungCount; r++) {
+        const t = (r + 0.5) / rungCount;
+        const a = centerAt(t, 0);
+        const b = centerAt(t, Math.PI);
+        const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
+        const len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+        const ux = dx / len, uy = dy / len, uz = dz / len;
+        // Perpendicular basis around the rung's own axis for a round tube.
+        const upHint: [number, number, number] = Math.abs(uy) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+        let p1x = uy * upHint[2] - uz * upHint[1];
+        let p1y = uz * upHint[0] - ux * upHint[2];
+        let p1z = ux * upHint[1] - uy * upHint[0];
+        const p1len = Math.sqrt(p1x * p1x + p1y * p1y + p1z * p1z) || 1;
+        p1x /= p1len; p1y /= p1len; p1z /= p1len;
+        const p2x = uy * p1z - uz * p1y;
+        const p2y = uz * p1x - ux * p1z;
+        const p2z = ux * p1y - uy * p1x;
+
+        for (let i = 0; i < perRung; i++) {
+          const globalI = backboneTotal + r * perRung + i;
+          if (globalI >= count) break;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i + r * 97);
+          const along = hu * len;
+          const angle = hv * Math.PI * 2;
+          const rr = Math.sqrt(halton(i + 1, 19)) * rungTubeRadius;
+          const ox = Math.cos(angle) * rr;
+          const oy = Math.sin(angle) * rr;
+          positions[i3] = a[0] + ux * along + p1x * ox + p2x * oy;
+          positions[i3 + 1] = a[1] + uy * along + p1y * ox + p2y * oy;
+          positions[i3 + 2] = a[2] + uz * along + p1z * ox + p2z * oy;
         }
       }
     } else if (shape === 'ai') {
-      // Neural constellation: filled spherical hub clusters connected by
-      // soft, thick "glow cylinders" (real cross-sectional spread) rather
-      // than thin filament lines — closer to a nebula of linked nodes.
-      const hubPositions: [number, number, number][] = [
-        [-1.1, -0.9, -0.8], [1.1, -0.9, -0.8], [-1.1, 0.9, -0.8], [1.1, 0.9, -0.8],
-        [-0.9, -0.9, 0.8], [0.9, -0.9, 0.8], [-0.9, 0.9, 0.8], [0.9, 0.9, 0.8],
-      ];
-      const links: [number, number][] = [
-        [0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6],
-        [3, 7], [4, 5], [4, 6], [5, 7], [6, 7],
-      ];
-      const hubTotal = Math.floor(count * 0.4);
-      const linkTotal = count - hubTotal;
+      // 3D Deep Neural Network (Multi-Layer Perceptron Graph):
+      // A classic, authentic deep learning network with 5 vertical layers of glowing
+      // neuron nodes interconnected by volumetric synaptic axon filaments.
+      // - Layer 0 (Input Layer): 4 neurons at X = -1.50
+      // - Layer 1 (Hidden Layer 1): 6 neurons at X = -0.75
+      // - Layer 2 (Deep Core Layer): 6 neurons at X = 0.00
+      // - Layer 3 (Hidden Layer 3): 6 neurons at X = +0.75
+      // - Layer 4 (Output Layer): 4 neurons at X = +1.50
+      // Total: 26 spherical neuron cell bodies, 120 inter-layer synaptic connection beams.
+      const layerSizes = [4, 6, 6, 6, 4];
+      const layerX = [-1.50, -0.75, 0.00, 0.75, 1.50];
 
-      for (let i = 0; i < hubTotal; i++) {
-        const i3 = i * 3;
-        const hubIdx = Math.floor(halton(i + 1, 13) * hubPositions.length) % hubPositions.length;
-        const hub = hubPositions[hubIdx];
-        const [hu, hv] = h2(i);
-        const theta = hu * Math.PI * 2;
-        const phi = Math.acos(2 * hv - 1);
-        const r = Math.pow(halton(i + 1, 5), 1 / 3) * 0.32;
-        positions[i3] = hub[0] + r * Math.sin(phi) * Math.cos(theta);
-        positions[i3 + 1] = hub[1] + r * Math.cos(phi);
-        positions[i3 + 2] = hub[2] + r * Math.sin(phi) * Math.sin(theta);
+      // Generate 3D coordinates for all 26 neurons
+      const neurons: [number, number, number][] = [];
+      const layerNodeIndices: number[][] = [];
+
+      let currNodeIdx = 0;
+      for (let l = 0; l < layerSizes.length; l++) {
+        const size = layerSizes[l];
+        const lx = layerX[l];
+        const indices: number[] = [];
+        for (let n = 0; n < size; n++) {
+          const spacing = size === 6 ? 0.52 : 0.72;
+          const y = (n - (size - 1) / 2.0) * spacing;
+          // Subtle 3D parallax depth so layers separate cleanly when rotating
+          const z = Math.sin(l * 1.3 + n * 1.7) * 0.28;
+          neurons.push([lx, y, z]);
+          indices.push(currNodeIdx);
+          currNodeIdx++;
+        }
+        layerNodeIndices.push(indices);
       }
 
-      for (let i = 0; i < linkTotal; i++) {
-        const i3 = (hubTotal + i) * 3;
-        const linkIdx = Math.floor(halton(i + 1, 13) * links.length) % links.length;
-        const [a, b] = links[linkIdx];
-        const [ht, hu] = h2(i);
-        const t = ht;
-        const ax = hubPositions[a], bx = hubPositions[b];
-        const dx = bx[0] - ax[0], dy = bx[1] - ax[1], dz = bx[2] - ax[2];
-        const len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
-        // An arbitrary perpendicular basis to give the link real thickness
-        const px = -dy / len, py = dx / len, pz = 0;
-        const qx = (dy * pz - dz * py), qy = (dz * px - dx * pz), qz = (dx * py - dy * px);
-        const angle = hu * Math.PI * 2;
-        const spread = Math.sqrt(halton(i + 1, 17)) * 0.05;
-        positions[i3] = ax[0] + dx * t + (px * Math.cos(angle) + qx * Math.sin(angle)) * spread;
-        positions[i3 + 1] = ax[1] + dy * t + (py * Math.cos(angle) + qy * Math.sin(angle)) * spread;
-        positions[i3 + 2] = ax[2] + dz * t + (pz * Math.cos(angle) + qz * Math.sin(angle)) * spread;
+      // Build all synaptic connections bridging adjacent layers (24 + 36 + 36 + 24 = 120 links)
+      const links: [number, number][] = [];
+      for (let l = 0; l < layerSizes.length - 1; l++) {
+        const fromNodes = layerNodeIndices[l];
+        const toNodes = layerNodeIndices[l + 1];
+        for (let fn = 0; fn < fromNodes.length; fn++) {
+          for (let tn = 0; tn < toNodes.length; tn++) {
+            links.push([fromNodes[fn], toNodes[tn]]);
+          }
+        }
+      }
+
+      const totalNeurons = neurons.length; // 26
+      const totalLinks = links.length;     // 120
+
+      // Budget: 40% of particles for the 26 glowing spherical neuron bodies,
+      // 60% for the 120 inter-layer synaptic connection filaments.
+      const nodeTotal = Math.floor(count * 0.40);
+      const synapseTotal = count - nodeTotal;
+
+      // 1. Spherical Neuron Bodies (40% particles)
+      const perNeuron = Math.floor(nodeTotal / totalNeurons);
+      for (let n = 0; n < totalNeurons; n++) {
+        const [nx, ny, nz] = neurons[n];
+        for (let i = 0; i < perNeuron; i++) {
+          const globalI = n * perNeuron + i;
+          if (globalI >= nodeTotal) break;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i + n * 101);
+          const theta = hu * Math.PI * 2;
+          const phi = Math.acos(2 * hv - 1);
+          // Volume-uniform sphere fill, radius 0.11
+          const r = Math.cbrt(halton(i + 1, 7)) * 0.11;
+          positions[i3] = nx + r * Math.sin(phi) * Math.cos(theta);
+          positions[i3 + 1] = ny + r * Math.cos(phi);
+          positions[i3 + 2] = nz + r * Math.sin(phi) * Math.sin(theta);
+        }
+      }
+
+      // 2. Synaptic Connection Filaments (60% particles)
+      const perLink = Math.floor(synapseTotal / totalLinks);
+      for (let l = 0; l < totalLinks; l++) {
+        const [aIdx, bIdx] = links[l];
+        const [ax, ay, az] = neurons[aIdx];
+        const [bx, by, bz] = neurons[bIdx];
+
+        const dx = bx - ax;
+        const dy = by - ay;
+        const dz = bz - az;
+        const lenLink = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+        const ux = dx / lenLink;
+        const uy = dy / lenLink;
+        const uz = dz / lenLink;
+
+        // Normal frame perpendicular to the synaptic link
+        const upHint: [number, number, number] = Math.abs(uz) < 0.9 ? [0, 0, 1] : [0, 1, 0];
+        let p1x = uy * upHint[2] - uz * upHint[1];
+        let p1y = uz * upHint[0] - ux * upHint[2];
+        let p1z = ux * upHint[1] - uy * upHint[0];
+        const p1len = Math.sqrt(p1x * p1x + p1y * p1y + p1z * p1z) || 1;
+        p1x /= p1len; p1y /= p1len; p1z /= p1len;
+
+        const p2x = uy * p1z - uz * p1y;
+        const p2y = uz * p1x - ux * p1z;
+        const p2z = ux * p1y - uy * p1x;
+
+        for (let i = 0; i < perLink; i++) {
+          const globalI = nodeTotal + l * perLink + i;
+          if (globalI >= count) break;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i + l * 83);
+          const along = hu * lenLink;
+          const angle = hv * Math.PI * 2;
+          const rWire = Math.sqrt(halton(i + 1, 13)) * 0.024;
+          const ox = Math.cos(angle) * rWire;
+          const oy = Math.sin(angle) * rWire;
+
+          positions[i3] = ax + ux * along + p1x * ox + p2x * oy;
+          positions[i3 + 1] = ay + uy * along + p1y * ox + p2y * oy;
+          positions[i3 + 2] = az + uz * along + p1z * ox + p2z * oy;
+        }
       }
     } else {
-      // 'iot' and default: smooth solid torus. Already a filled tube
-      // volume (area-uniform over u and sqrt-correct over the disc
-      // cross-section), so it has no thin-line regions.
-      const R = 1.35;
-      const tubeR = 0.4;
-      for (let i = 0; i < count; i++) {
+      // 3D Gyroscopic IoT Constellation & Telemetry Matrix:
+      // A high-tech, futuristic representation of IoT & Cloud Systems:
+      // 1. Central Smart Silicon Microcontroller Chip with 8 radiating bus pins
+      // 2. Three grand interlocking gyroscopic orbital telemetry rings (inclined at 0, +55, -55 deg)
+      // 3. Six glowing satellite sensor nodes orbiting on the rings
+      // 4. Concentric spherical RF wireless telemetry ripple shell (MQTT broadcast)
+      // 5. Six high-throughput laser telemetry data beams bridging processor to sensors
+      const chipTotal = Math.floor(count * 0.20);
+      const ringsTotal = Math.floor(count * 0.38);
+      const satsTotal = Math.floor(count * 0.14);
+      const rippleTotal = Math.floor(count * 0.12);
+      const beamsTotal = count - chipTotal - ringsTotal - satsTotal - rippleTotal;
+
+      // 1. Central Silicon Processor Chip (die + 8 contact pins)
+      const chipBody = Math.floor(chipTotal * 0.70);
+      const pinTotal = chipTotal - chipBody;
+      for (let i = 0; i < chipBody; i++) {
         const i3 = i * 3;
         const [hu, hv] = h2(i);
-        const u = hu * Math.PI * 2;
-        const v = hv * Math.PI * 2;
-        const r = Math.sqrt(halton(i + 1, 5)) * tubeR;
-        positions[i3] = (R + r * Math.cos(v)) * Math.cos(u);
-        positions[i3 + 1] = (R + r * Math.cos(v)) * Math.sin(u);
-        positions[i3 + 2] = r * Math.sin(v);
+        const isSurface = halton(i + 1, 5) < 0.65;
+        if (isSurface) {
+          const face = Math.floor(halton(i + 1, 7) * 6) % 6;
+          const u = (hu - 0.5) * 0.72;
+          const v = (hv - 0.5) * 0.72;
+          const w = 0.18;
+          if (face === 0) { positions[i3] = u; positions[i3 + 1] = v; positions[i3 + 2] = w; }
+          else if (face === 1) { positions[i3] = u; positions[i3 + 1] = v; positions[i3 + 2] = -w; }
+          else if (face === 2) { positions[i3] = u; positions[i3 + 1] = 0.36; positions[i3 + 2] = (v / 0.72) * 0.18; }
+          else if (face === 3) { positions[i3] = u; positions[i3 + 1] = -0.36; positions[i3 + 2] = (v / 0.72) * 0.18; }
+          else if (face === 4) { positions[i3] = 0.36; positions[i3 + 1] = u; positions[i3 + 2] = (v / 0.72) * 0.18; }
+          else { positions[i3] = -0.36; positions[i3 + 1] = u; positions[i3 + 2] = (v / 0.72) * 0.18; }
+        } else {
+          positions[i3] = (hu - 0.5) * 0.65;
+          positions[i3 + 1] = (hv - 0.5) * 0.65;
+          positions[i3 + 2] = (halton(i + 1, 11) - 0.5) * 0.28;
+        }
+      }
+
+      // 8 Radiating Contact Pins
+      for (let i = 0; i < pinTotal; i++) {
+        const i3 = (chipBody + i) * 3;
+        const pinIdx = Math.floor(halton(i + 1, 13) * 8) % 8;
+        const ang = pinIdx * (Math.PI / 4.0);
+        const [hu, hv] = h2(i + 333);
+        const dist = 0.36 + hu * 0.22;
+        positions[i3] = Math.cos(ang) * dist - Math.sin(ang) * (hv - 0.5) * 0.05;
+        positions[i3 + 1] = Math.sin(ang) * dist + Math.cos(ang) * (hv - 0.5) * 0.05;
+        positions[i3 + 2] = (halton(i + 1, 17) - 0.5) * 0.08;
+      }
+
+      // 2. Three Interlocking Gyroscopic Orbital Rings
+      const rad55 = (55.0 * Math.PI) / 180.0;
+      const ringNormals: [number, number, number][] = [
+        [0.0, 1.0, 0.0],
+        [Math.sin(rad55), Math.cos(rad55), 0.0],
+        [-Math.sin(rad55), Math.cos(rad55), 0.0],
+      ];
+      const ringRadius = 1.70;
+      const tubeR = 0.040;
+      const perRing = Math.floor(ringsTotal / ringNormals.length);
+      const satellites: [number, number, number][] = [];
+
+      for (let rIdx = 0; rIdx < ringNormals.length; rIdx++) {
+        const norm = ringNormals[rIdx];
+        const nlen = Math.sqrt(norm[0] * norm[0] + norm[1] * norm[1] + norm[2] * norm[2]) || 1;
+        const nx = norm[0] / nlen, ny = norm[1] / nlen, nz = norm[2] / nlen;
+
+        const upHint: [number, number, number] = Math.abs(nz) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+        let ux = ny * upHint[2] - nz * upHint[1];
+        let uy = nz * upHint[0] - nx * upHint[2];
+        let uz = nx * upHint[1] - ny * upHint[0];
+        const ulen = Math.sqrt(ux * ux + uy * uy + uz * uz) || 1;
+        ux /= ulen; uy /= ulen; uz /= ulen;
+
+        const vx = ny * uz - nz * uy;
+        const vy = nz * ux - nx * uz;
+        const vz = nx * uy - ny * ux;
+
+        // 2 satellites per ring at opposite angles
+        const satAngles = [rIdx * 0.50 + 0.2, rIdx * 0.50 + 0.2 + Math.PI];
+        for (let s = 0; s < satAngles.length; s++) {
+          const sa = satAngles[s];
+          satellites.push([
+            (ux * Math.cos(sa) + vx * Math.sin(sa)) * ringRadius,
+            (uy * Math.cos(sa) + vy * Math.sin(sa)) * ringRadius,
+            (uz * Math.cos(sa) + vz * Math.sin(sa)) * ringRadius,
+          ]);
+        }
+
+        for (let i = 0; i < perRing; i++) {
+          const globalI = chipTotal + rIdx * perRing + i;
+          if (globalI >= chipTotal + ringsTotal) break;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i + rIdx * 1117);
+          const theta = hu * Math.PI * 2;
+          const ringPx = (ux * Math.cos(theta) + vx * Math.sin(theta)) * ringRadius;
+          const ringPy = (uy * Math.cos(theta) + vy * Math.sin(theta)) * ringRadius;
+          const ringPz = (uz * Math.cos(theta) + vz * Math.sin(theta)) * ringRadius;
+
+          const angle = hv * Math.PI * 2;
+          const rTube = Math.sqrt(halton(i + 1, 19)) * tubeR;
+          const tx = -ux * Math.sin(theta) + vx * Math.cos(theta);
+          const ty = -uy * Math.sin(theta) + vy * Math.cos(theta);
+          const tz = -uz * Math.sin(theta) + vz * Math.cos(theta);
+
+          const tn2x = ty * nz - tz * ny;
+          const tn2y = tz * nx - tx * nz;
+          const tn2z = tx * ny - ty * nx;
+
+          const offX = nx * Math.cos(angle) * rTube + tn2x * Math.sin(angle) * rTube;
+          const offY = ny * Math.cos(angle) * rTube + tn2y * Math.sin(angle) * rTube;
+          const offZ = nz * Math.cos(angle) * rTube + tn2z * Math.sin(angle) * rTube;
+
+          positions[i3] = ringPx + offX;
+          positions[i3 + 1] = ringPy + offY;
+          positions[i3 + 2] = ringPz + offZ;
+        }
+      }
+
+      // 3. Six Satellite Sensor Nodes (smart edge devices)
+      const satCount = satellites.length;
+      const perSat = Math.floor(satsTotal / satCount);
+      for (let sIdx = 0; sIdx < satCount; sIdx++) {
+        const [sx, sy, sz] = satellites[sIdx];
+        for (let i = 0; i < perSat; i++) {
+          const globalI = chipTotal + ringsTotal + sIdx * perSat + i;
+          if (globalI >= chipTotal + ringsTotal + satsTotal) break;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i + sIdx * 577);
+          const theta = hu * Math.PI * 2;
+          const phi = Math.acos(2 * hv - 1);
+          const r = 0.13 * Math.cbrt(halton(i + 1, 23));
+          positions[i3] = sx + r * Math.sin(phi) * Math.cos(theta);
+          positions[i3 + 1] = sy + r * Math.cos(phi);
+          positions[i3 + 2] = sz + r * Math.sin(phi) * Math.sin(theta);
+        }
+      }
+
+      // 4. Concentric Spherical RF Wireless Telemetry Ripple Shell (MQTT broadcast at R = 0.95)
+      const rippleR = 0.95;
+      for (let i = 0; i < rippleTotal; i++) {
+        const globalI = chipTotal + ringsTotal + satsTotal + i;
+        const i3 = globalI * 3;
+        const [hu, hv] = h2(i + 991);
+        const theta = hu * Math.PI * 2;
+        const phi = Math.acos(2 * hv - 1);
+        const r = rippleR + (halton(i + 1, 29) - 0.5) * 0.06;
+        positions[i3] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i3 + 1] = r * Math.cos(phi);
+        positions[i3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      }
+
+      // 5. Telemetry Laser Beams bridging processor to each sensor node
+      const perBeam = Math.floor(beamsTotal / satCount);
+      for (let sIdx = 0; sIdx < satCount; sIdx++) {
+        const [sx, sy, sz] = satellites[sIdx];
+        const lenB = Math.sqrt(sx * sx + sy * sy + sz * sz) || 1;
+        const uDirX = sx / lenB, uDirY = sy / lenB, uDirZ = sz / lenB;
+
+        const upHint: [number, number, number] = Math.abs(uDirY) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+        let p1x = uDirY * upHint[2] - uDirZ * upHint[1];
+        let p1y = uDirZ * upHint[0] - uDirX * upHint[2];
+        let p1z = uDirX * upHint[1] - uDirY * upHint[0];
+        const p1len = Math.sqrt(p1x * p1x + p1y * p1y + p1z * p1z) || 1;
+        p1x /= p1len; p1y /= p1len; p1z /= p1len;
+
+        const p2x = uDirY * p1z - uDirZ * p1y;
+        const p2y = uDirZ * p1x - uDirX * p1z;
+        const p2z = uDirX * p1y - uDirY * p1x;
+
+        for (let i = 0; i < perBeam; i++) {
+          const globalI = chipTotal + ringsTotal + satsTotal + rippleTotal + sIdx * perBeam + i;
+          if (globalI >= count) break;
+          const i3 = globalI * 3;
+          const [hu, hv] = h2(i + sIdx * 787);
+          const along = 0.48 + hu * (lenB - 0.48 - 0.13);
+          const angle = hv * Math.PI * 2;
+          const rw = Math.sqrt(halton(i + 1, 31)) * 0.022;
+          const ox = Math.cos(angle) * rw;
+          const oy = Math.sin(angle) * rw;
+
+          positions[i3] = uDirX * along + p1x * ox + p2x * oy;
+          positions[i3 + 1] = uDirY * along + p1y * ox + p2y * oy;
+          positions[i3 + 2] = uDirZ * along + p1z * ox + p2z * oy;
+        }
       }
     }
 
