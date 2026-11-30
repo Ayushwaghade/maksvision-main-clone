@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import logoWhite from '../logo-white.svg';
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -71,6 +72,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete, onStartReveal 
 
               {/* Status at bottom */}
               <div className="relative z-10">
+                <img src={logoWhite} alt="MaksVision logo" className="h-8 w-auto mb-4 opacity-90" />
                 <div className="w-full bg-white/10 h-[2px] rounded-full overflow-hidden mb-3">
                   <div
                     className="h-full bg-[#A855F7] transition-all duration-100"

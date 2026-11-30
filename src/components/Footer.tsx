@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Clock, Mail, MapPin } from 'lucide-react';
 import { FaLinkedin, FaInstagram, FaWhatsapp, FaGithub } from 'react-icons/fa';
 import AstronautVisual from './AstronautVisual';
+import logoWhite from '../logo-white.svg';
 
 export const Footer: React.FC = () => {
   const [time, setTime] = useState<string>('');
@@ -82,7 +83,8 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-white/5">
           {/* Column 1: Brand & Live Clock */}
           <div className="md:col-span-4 space-y-4">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
+              <img src={logoWhite} alt="MaksVision logo" className="h-7 w-auto" />
               <span className="font-extrabold text-xl tracking-tight text-white">MAKSVISION</span>
               <span className="w-2 h-2 rounded-full bg-[#A855F7] animate-pulse" />
             </div>

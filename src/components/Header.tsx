@@ -13,6 +13,7 @@ import {
   X 
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import logoWhite from '../logo-white.svg';
 
 export const Header: React.FC = () => {
   const location = useLocation();
@@ -60,8 +61,13 @@ export const Header: React.FC = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Brand Wordmark on Left */}
-        <Link to="/" className="flex items-center space-x-2 group">
+        {/* Brand Logo & Wordmark on Left */}
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <img
+            src={logoWhite}
+            alt="MaksVision logo"
+            className="h-6 w-auto transition-transform duration-300 group-hover:scale-105"
+          />
           <span className="text-lg font-bold tracking-tight text-white group-hover:text-[#A855F7] transition-colors">
             MAKSVISION<span className="text-[#A855F7]">.</span>
           </span>
