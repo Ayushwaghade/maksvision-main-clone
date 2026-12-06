@@ -240,7 +240,7 @@ export const About: React.FC = () => {
   const currentStep = playbookSteps[activePlaybookStep];
 
   return (
-    <div className="relative min-h-screen bg-[#050507] text-white pt-28 pb-24 overflow-hidden">
+    <div className="relative min-h-screen bg-[#050507] text-white pt-22 sm:pt-24 lg:pt-28 pb-16 lg:pb-24 overflow-hidden">
       {/* Top Scroll Telemetry Laser */}
       <motion.div
         style={{ scaleX }}
@@ -251,33 +251,33 @@ export const About: React.FC = () => {
       <motion.div
         animate={{ y: [0, -24, 0], scale: [1, 1.06, 1] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-12 right-10 w-[520px] h-[520px] rounded-full bg-[#A855F7]/12 blur-3xl pointer-events-none"
+        className="absolute top-12 right-0 lg:right-10 w-64 h-64 sm:w-96 sm:h-96 lg:w-[520px] lg:h-[520px] rounded-full bg-[#A855F7]/12 blur-3xl pointer-events-none"
       />
       <motion.div
         animate={{ y: [0, 26, 0], x: [0, 16, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-[1150px] -left-32 w-[500px] h-[500px] rounded-full bg-[#7E22CE]/10 blur-3xl pointer-events-none"
+        className="absolute top-[1150px] -left-24 lg:-left-32 w-64 h-64 sm:w-96 sm:h-96 lg:w-[500px] lg:h-[500px] rounded-full bg-[#7E22CE]/10 blur-3xl pointer-events-none"
       />
 
       {/* ===================================================================== */}
       {/* 1. HERO SECTION                                                       */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-10 relative z-10">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto py-8 lg:py-10 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#0D0E12] border border-[#A855F7]/30 text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold mb-5"
+          className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-md bg-[#0D0E12] border border-[#A855F7]/30 text-[10px] sm:text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold mb-4 lg:mb-5 max-w-full"
         >
-          <Sparkles size={13} className="animate-pulse" />
-          <span>COMPANY://MAKSVISION EDUTECH &amp; IT SERVICES</span>
+          <Sparkles size={13} className="animate-pulse shrink-0" />
+          <span className="truncate">COMPANY://MAKSVISION EDUTECH &amp; IT SERVICES</span>
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08 }}
-          className="text-4xl sm:text-6xl font-light tracking-[-0.03em] max-w-4xl text-white leading-tight"
+          className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-[-0.03em] max-w-4xl text-white leading-tight"
         >
           We're a design-led AI &amp; digital studio turning <br className="hidden md:inline" />
           <span className="font-extrabold text-white">complex challenges into </span>
@@ -289,7 +289,7 @@ export const About: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.16 }}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 lg:mt-10"
         >
           {[
             { label: 'Integrated Wings', value: '02', sub: 'IT Services × TechEd' },
@@ -312,24 +312,24 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. THE DUAL-ENGINE FLYWHEEL (IT SERVICES × EDUTECH)                   */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-14 relative z-10">
-        <div className="bg-[#0D0E12] border border-white/10 rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 border-b border-white/10 pb-6">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto py-10 lg:py-14 relative z-10">
+        <div className="bg-[#0D0E12] border border-white/10 rounded-2xl lg:rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden shadow-2xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 lg:mb-8 border-b border-white/10 pb-5 lg:pb-6">
             <div>
-              <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold flex items-center gap-2">
-                <RefreshCw size={13} className="animate-spin" style={{ animationDuration: '8s' }} />
+              <span className="text-[11px] sm:text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold flex items-center gap-2">
+                <RefreshCw size={13} className="animate-spin shrink-0" style={{ animationDuration: '8s' }} />
                 <span>ARCHITECTURE://THE DUAL-ENGINE MODEL</span>
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white mt-1">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-1">
                 One Vision. Two Connected Wings.
               </h2>
             </div>
 
             {/* Interactive Wing Switcher */}
-            <div className="inline-flex bg-[#050507] border border-white/10 p-1 rounded-lg">
+            <div className="inline-flex w-full md:w-auto justify-center bg-[#050507] border border-white/10 p-1 rounded-lg">
               <button
                 onClick={() => setActiveEngine('studio')}
-                className={`px-4 py-2 rounded-md text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
+                className={`flex-1 md:flex-initial justify-center px-3 sm:px-4 py-2 rounded-md text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
                   activeEngine === 'studio'
                     ? 'bg-[#A855F7] text-white shadow-md shadow-[#A855F7]/30'
                     : 'text-[#8E929F] hover:text-white'
@@ -340,7 +340,7 @@ export const About: React.FC = () => {
               </button>
               <button
                 onClick={() => setActiveEngine('edutech')}
-                className={`px-4 py-2 rounded-md text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
+                className={`flex-1 md:flex-initial justify-center px-3 sm:px-4 py-2 rounded-md text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
                   activeEngine === 'edutech'
                     ? 'bg-emerald-500 text-black shadow-md shadow-emerald-500/30'
                     : 'text-[#8E929F] hover:text-white'
@@ -384,7 +384,7 @@ export const About: React.FC = () => {
             </div>
 
             {/* Right: Animated Wing Details */}
-            <div className="lg:col-span-7 bg-[#050507] border border-white/10 rounded-2xl p-6 sm:p-8 min-h-[260px] flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-[#050507] border border-white/10 rounded-2xl p-5 sm:p-6 lg:p-8 min-h-0 lg:min-h-[260px] flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeEngine}
@@ -431,16 +431,16 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 3. FOOTPRINT & REGIONAL CORRIDOR                                      */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-12 relative z-10">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto py-8 lg:py-12 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45 }}
-          className="bg-[#0D0E12] border border-white/10 rounded-3xl p-8 sm:p-12 relative overflow-hidden"
+          className="bg-[#0D0E12] border border-white/10 rounded-2xl lg:rounded-3xl p-5 sm:p-8 lg:p-12 relative overflow-hidden"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div className="lg:col-span-5 space-y-3 sm:space-y-4">
               <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold flex items-center gap-2">
                 <Globe2 size={13} />
                 <span>Operational Footprint</span>
@@ -449,13 +449,13 @@ export const About: React.FC = () => {
                 Rooted in Maharashtra. <br />
                 Shipping Everywhere.
               </h3>
-              <p className="text-sm text-[#8E929F] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#8E929F] leading-relaxed">
                 Founded by engineers and educators, we set out to make modern software engineering practical, accessible, and deeply human — partnering with academic campuses across Khamgaon, Nashik, Jalgaon &amp; Shegaon while serving remote software teams.
               </p>
             </div>
 
             {/* Dotted Matrix Map Graphic with animated connection arcs */}
-            <div className="lg:col-span-7 h-64 sm:h-72 relative flex items-center justify-center bg-black/50 rounded-2xl border border-white/5 p-6 overflow-hidden">
+            <div className="lg:col-span-7 h-auto sm:h-64 lg:h-72 relative flex items-center justify-center bg-black/50 rounded-2xl border border-white/5 py-7 px-4 sm:p-6 overflow-hidden">
               <div
                 className="absolute inset-0 opacity-20"
                 style={{
@@ -464,8 +464,8 @@ export const About: React.FC = () => {
                 }}
               />
 
-              {/* Animated horizontal pulse track connecting the 3 hubs */}
-              <svg className="absolute inset-x-10 top-1/2 -translate-y-4 w-[calc(100%-5rem)] h-12 pointer-events-none" viewBox="0 0 100 20" preserveAspectRatio="none">
+              {/* Animated horizontal pulse track connecting the 3 hubs (sm & up) */}
+              <svg className="hidden sm:block absolute inset-x-10 top-1/2 -translate-y-4 w-[calc(100%-5rem)] h-12 pointer-events-none" viewBox="0 0 100 20" preserveAspectRatio="none">
                 <motion.path
                   d="M 10 10 Q 30 2 50 10 T 90 10"
                   fill="none"
@@ -477,7 +477,7 @@ export const About: React.FC = () => {
                 />
               </svg>
 
-              <div className="relative z-10 w-full h-full flex items-center justify-around">
+              <div className="relative z-10 w-full h-full flex flex-col sm:flex-row gap-6 sm:gap-2 items-center justify-around">
                 <div className="flex flex-col items-center">
                   <div className="relative flex items-center justify-center">
                     <span className="w-5 h-5 rounded-full bg-[#A855F7]/75 animate-ping" />
@@ -513,17 +513,17 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 4. MILESTONE TIMELINE (2025 -> 2026+)                                 */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-6xl mx-auto py-16 relative z-10">
-        <div className="mb-12 text-center md:text-left">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-6xl mx-auto py-10 lg:py-16 relative z-10">
+        <div className="mb-8 lg:mb-12 text-center md:text-left">
           <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
             TRAJECTORY://2025 – 2026+
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
             How MaksVision Evolved.
           </h2>
         </div>
 
-        <div className="relative pl-6 sm:pl-10 border-l border-[#A855F7]/30 space-y-8">
+        <div className="relative pl-6 sm:pl-10 border-l border-[#A855F7]/30 space-y-6 lg:space-y-8">
           {milestones.map((m, idx) => (
             <motion.div
               key={m.phase}
@@ -531,7 +531,7 @@ export const About: React.FC = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="relative bg-[#0D0E12] border border-white/10 hover:border-[#A855F7]/45 rounded-2xl p-6 sm:p-7 transition-colors group"
+              className="relative bg-[#0D0E12] border border-white/10 hover:border-[#A855F7]/45 rounded-2xl p-5 sm:p-6 lg:p-7 transition-colors group"
             >
               {/* Glowing Node Dot on Spine */}
               <span className="absolute -left-[31px] sm:-left-[47px] top-7 w-3.5 h-3.5 rounded-full bg-[#050507] border-2 border-[#A855F7] group-hover:bg-[#A855F7] group-hover:shadow-[0_0_14px_#A855F7] transition-all" />
@@ -560,58 +560,58 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 5. INTERACTIVE "REQUIREMENT TO RELEASE" EXECUTION PLAYBOOK            */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-14 relative z-10">
-        <div className="bg-[#0D0E12] border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto py-10 lg:py-14 relative z-10">
+        <div className="bg-[#0D0E12] border border-white/10 rounded-2xl lg:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-2xl space-y-6 lg:space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-white/10 pb-5 lg:pb-6">
             <div>
-              <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold flex items-center gap-2">
+              <span className="text-[11px] sm:text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold flex items-center gap-2">
                 <GitBranch size={13} />
                 <span>PLAYBOOK://REQUIREMENT TO RELEASE</span>
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white mt-1">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-1">
                 Our Engineering Execution Workflow
               </h2>
             </div>
-            <span className="text-xs font-mono text-white/50">Click any stage to inspect deliverables</span>
+            <span className="text-[11px] sm:text-xs font-mono text-white/50">Tap any stage to inspect deliverables</span>
           </div>
 
           {/* 4 Step Selector Pills */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
             {playbookSteps.map((step, idx) => {
               const isActive = activePlaybookStep === idx;
               return (
                 <button
                   key={step.num}
                   onClick={() => setActivePlaybookStep(idx)}
-                  className={`text-left p-4 rounded-2xl border transition-all ${
+                  className={`text-left p-3 sm:p-4 rounded-xl lg:rounded-2xl border transition-all ${
                     isActive
                       ? 'bg-[#A855F7]/15 border-[#A855F7] shadow-[0_0_20px_rgba(168,85,247,0.2)]'
                       : 'bg-[#050507] border-white/10 hover:border-white/25'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs font-mono font-bold text-[#A855F7]">
+                  <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono font-bold text-[#A855F7]">
                     <span>STAGE {step.num}</span>
                     {isActive && <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />}
                   </div>
-                  <div className="text-sm font-bold text-white mt-1">{step.label}</div>
+                  <div className="text-xs sm:text-sm font-bold text-white mt-1">{step.label}</div>
                 </button>
               );
             })}
           </div>
 
           {/* Terminal Execution View */}
-          <div className="bg-[#050507] border border-white/10 rounded-2xl p-6 font-mono">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-5 text-[11px] text-white/50">
-              <div className="flex items-center gap-2">
-                <Terminal size={13} className="text-[#A855F7]" />
-                <span>$ {currentStep.cmd}</span>
+          <div className="bg-[#050507] border border-white/10 rounded-2xl p-4 sm:p-6 font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 mb-4 sm:mb-5 text-[10px] sm:text-[11px] text-white/50">
+              <div className="flex items-center gap-2 min-w-0">
+                <Terminal size={13} className="text-[#A855F7] shrink-0" />
+                <span className="truncate">$ {currentStep.cmd}</span>
                 <motion.span
                   animate={{ opacity: [1, 0, 1] }}
                   transition={{ duration: 0.9, repeat: Infinity }}
-                  className="inline-block w-1.5 h-3.5 bg-[#A855F7]"
+                  className="inline-block w-1.5 h-3.5 bg-[#A855F7] shrink-0"
                 />
               </div>
-              <span className="text-emerald-400">STEP {currentStep.num} / 04</span>
+              <span className="text-emerald-400 shrink-0">STEP {currentStep.num} / 04</span>
             </div>
 
             <AnimatePresence mode="wait">
@@ -647,13 +647,13 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 6. TECHNOLOGY STACK MATRIX                                            */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-14 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto py-10 lg:py-14 relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 lg:mb-8">
           <div>
             <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
               STACK://WHAT WE SHIP &amp; TEACH
             </span>
-            <h2 className="text-3xl font-extrabold text-white">Engineering Stack Matrix</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">Engineering Stack Matrix</h2>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -661,7 +661,7 @@ export const About: React.FC = () => {
               <button
                 key={dom}
                 onClick={() => setSelectedStackDomain(dom)}
-                className={`px-4 py-2 rounded-lg text-xs font-mono transition-all border ${
+                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-mono transition-all border ${
                   selectedStackDomain === dom
                     ? 'bg-[#A855F7] text-white border-[#A855F7] shadow-md shadow-[#A855F7]/25'
                     : 'bg-[#0D0E12] text-[#8E929F] border-white/10 hover:text-white'
@@ -705,17 +705,17 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 7. 3-COLUMN VALUE PILLARS                                             */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-14 relative z-10">
-        <div className="mb-10">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto py-10 lg:py-14 relative z-10">
+        <div className="mb-8 lg:mb-10">
           <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
             Key Highlights
           </span>
-          <h2 className="text-3xl font-extrabold text-white">Our Core Pillars.</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">Our Core Pillars.</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 border border-white/10 rounded-2xl bg-[#0D0E12] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 border border-white/10 rounded-2xl bg-[#0D0E12] overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-white/10">
           {valuePillars.map((p) => (
-            <div key={p.badge} className="p-8 sm:p-10 space-y-4 hover:bg-white/[0.02] transition-colors">
+            <div key={p.badge} className="p-6 sm:p-8 lg:p-10 space-y-3 sm:space-y-4 hover:bg-white/[0.02] transition-colors">
               <span className="text-xs font-mono text-[#A855F7] font-bold block">{p.badge}</span>
               <h3 className="text-xl font-bold text-white">{p.title}</h3>
               <p className="text-sm text-[#8E929F] leading-relaxed">{p.desc}</p>
@@ -727,12 +727,12 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 8. CORE BELIEFS ("HOW WE THINK")                                      */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-5xl mx-auto py-14 relative z-10">
-        <div className="mb-10 text-center md:text-left">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-5xl mx-auto py-10 lg:py-14 relative z-10">
+        <div className="mb-8 lg:mb-10 text-center md:text-left">
           <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
             Core Beliefs
           </span>
-          <h2 className="text-3xl font-extrabold text-white">How We Think.</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">How We Think.</h2>
         </div>
 
         <div className="border-t border-white/10 divide-y divide-white/10">
@@ -743,7 +743,7 @@ export const About: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.35, delay: idx * 0.06 }}
-              className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline group hover:pl-2 transition-all"
+              className="py-5 lg:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-baseline group hover:pl-2 transition-all"
             >
               <div className="md:col-span-5 flex items-center space-x-3">
                 <span className="text-xs font-mono text-[#A855F7] font-bold">{b.id}</span>
@@ -762,10 +762,10 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 9. BOTTOM EXPLORE STRIP                                               */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto pt-6 relative z-10">
-        <div className="rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-[#16162C] via-[#211E4E] to-[#121324] border border-[#A855F7]/30 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center md:text-left">
-            <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-bold flex items-center justify-center md:justify-start gap-2">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto pt-4 lg:pt-6 relative z-10">
+        <div className="rounded-2xl lg:rounded-3xl p-6 sm:p-8 lg:p-10 bg-gradient-to-r from-[#16162C] via-[#211E4E] to-[#121324] border border-[#A855F7]/30 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 text-center lg:text-left">
+            <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-bold flex items-center justify-center lg:justify-start gap-2">
               <Rocket size={13} />
               <span>Ready to Collaborate?</span>
             </span>
@@ -773,17 +773,17 @@ export const About: React.FC = () => {
               See Our Systems &amp; Campus Footprint Live.
             </h3>
           </div>
-          <div className="flex flex-wrap gap-3 justify-center">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center w-full lg:w-auto">
             <Link
               to="/ourwork"
-              className="btn-editorial px-6 py-3 bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#A855F7]/30 transition-all flex items-center gap-1.5"
+              className="btn-editorial w-full sm:w-auto justify-center px-6 py-3 bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#A855F7]/30 transition-all flex items-center gap-1.5"
             >
               <span>Selected Builds</span>
               <ArrowUpRight size={14} />
             </Link>
             <Link
               to="/activities"
-              className="btn-editorial px-6 py-3 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/10 transition-all flex items-center gap-1.5"
+              className="btn-editorial w-full sm:w-auto justify-center px-6 py-3 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/10 transition-all flex items-center gap-1.5"
             >
               <Compass size={14} />
               <span>Campus Activities</span>

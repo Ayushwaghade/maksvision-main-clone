@@ -52,7 +52,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete, onStartReveal 
           </div>
 
           {/* Minimalist container */}
-          <div className="relative z-10 w-full max-w-4xl px-8 flex justify-end items-center">
+          <div className="relative z-10 w-full max-w-4xl px-5 sm:px-8 flex justify-center md:justify-end items-center">
             {/* Vertical Indigo Gradient Progress Card (as seen in video) */}
             <div className="w-56 sm:w-64 h-80 sm:h-96 rounded-2xl bg-[#0D0E12] border border-white/10 p-6 flex flex-col justify-between relative overflow-hidden shadow-2xl">
               {/* Vertical fill gradient */}

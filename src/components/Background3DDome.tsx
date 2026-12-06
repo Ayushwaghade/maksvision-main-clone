@@ -718,13 +718,31 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
     const container = containerRef.current;
 
     const scene = new THREE.Scene();
+    const isDesktop = () => window.innerWidth >= 1024;
+    const isTablet = () => window.innerWidth >= 768 && window.innerWidth < 1024;
+
+    const getResponsiveCameraZ = () => {
+      if (isDesktop()) return 7.0;
+      const aspect = window.innerHeight > 0 ? window.innerWidth / window.innerHeight : 0.6;
+      return isTablet()
+        ? Math.max(7.4, 7.0 / Math.max(aspect, 0.72))
+        : Math.max(8.4, 7.2 / Math.max(aspect, 0.56));
+    };
+
     const camera = new THREE.PerspectiveCamera(
       45,
       window.innerWidth / window.innerHeight,
       0.1,
       100
     );
-    camera.position.z = 7.0;
+    camera.position.z = getResponsiveCameraZ();
+
+    // Initialize centered mobile/tablet scale before first frame renders
+    if (!isDesktop()) {
+      const initScale = isTablet() ? 0.8 : 0.68;
+      sceneStateRef.current.targetScale = initScale;
+      sceneStateRef.current.currentScale = initScale;
+    }
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -892,6 +910,31 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
       const progress = totalHeight > 0 ? scrollY / totalHeight : 0;
       const currentShape = activeShapeRef.current;
 
+      if (!isDesktop()) {
+        // Mobile & Tablet (< 1024px): keep 3D geometry centered horizontally so shapes
+        // never clip off portrait edges, gently floating & blending behind content
+        const baseScale = isTablet() ? 0.8 : 0.68;
+        if (currentShape !== 'sphere') {
+          sceneStateRef.current.targetPos.set(0, 0.15, 0);
+          sceneStateRef.current.targetScale = isTablet() ? 0.76 : 0.64;
+        } else if (progress < 0.16) {
+          const t = progress / 0.16;
+          sceneStateRef.current.targetPos.set(0, THREE.MathUtils.lerp(0.18, 0.05, t), 0);
+          sceneStateRef.current.targetScale = THREE.MathUtils.lerp(baseScale, baseScale + 0.04, t);
+        } else if (progress < 0.62) {
+          sceneStateRef.current.targetPos.set(0, 0.08, 0);
+          sceneStateRef.current.targetScale = isTablet() ? 0.76 : 0.64;
+        } else if (progress < 0.85) {
+          const t = (progress - 0.62) / 0.23;
+          sceneStateRef.current.targetPos.set(0, THREE.MathUtils.lerp(0.08, -0.85, t), 0.2);
+          sceneStateRef.current.targetScale = THREE.MathUtils.lerp(isTablet() ? 0.76 : 0.64, isTablet() ? 0.95 : 0.8, t);
+        } else {
+          sceneStateRef.current.targetPos.set(0, -1.45, 0.35);
+          sceneStateRef.current.targetScale = isTablet() ? 1.05 : 0.88;
+        }
+        return;
+      }
+
       if (currentShape !== 'sphere') {
         // When on our services, place the cube/shape shifted to the left and centered in the sticky column
         sceneStateRef.current.targetPos.set(-2.55, 0.25, 0);
@@ -929,9 +972,11 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
 
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
+      camera.position.z = getResponsiveCameraZ();
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       material.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio, 2);
+      handleScroll();
     };
     window.addEventListener('resize', handleResize);
 
@@ -1079,7 +1124,8 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
         }
       }
 
-      material.uniforms.uBaseSize.value = 0.12 + Math.sin(elapsedTime * 2.2) * 0.005;
+      const baseDotSize = window.innerWidth < 768 ? 0.095 : window.innerWidth < 1024 ? 0.105 : 0.12;
+      material.uniforms.uBaseSize.value = baseDotSize + Math.sin(elapsedTime * 2.2) * 0.005;
       material.uniforms.uTime.value = elapsedTime;
 
       renderer.render(scene, camera);
@@ -1113,15 +1159,20 @@ export const Background3DDome: React.FC<Background3DDomeProps> = ({
       velocityRef.current.fill(0);
     }
     if (activeShape !== 'sphere') {
-      sceneStateRef.current.targetPos.set(-2.55, 0.25, 0);
-      sceneStateRef.current.targetScale = 0.88;
+      if (window.innerWidth >= 1024) {
+        sceneStateRef.current.targetPos.set(-2.55, 0.25, 0);
+        sceneStateRef.current.targetScale = 0.88;
+      } else {
+        sceneStateRef.current.targetPos.set(0, 0.15, 0);
+        sceneStateRef.current.targetScale = window.innerWidth >= 768 ? 0.76 : 0.64;
+      }
     }
   }, [activeShape]);
 
   return (
     <div
       ref={containerRef}
-      className={className}
+      className={`${className} opacity-80 md:opacity-90 lg:opacity-100`}
       aria-hidden="true"
     />
   );

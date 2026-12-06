@@ -148,7 +148,7 @@ export const Activities: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#050507] text-white pt-24 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-[#050507] text-white pt-20 sm:pt-22 lg:pt-24 pb-14 lg:pb-20 relative overflow-hidden">
       {/* Top Scroll Telemetry Progress Laser */}
       <motion.div
         style={{ scaleX }}
@@ -159,39 +159,39 @@ export const Activities: React.FC = () => {
       <motion.div
         animate={{ y: [0, -24, 0], scale: [1, 1.06, 1] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[950px] h-[420px] bg-gradient-to-b from-[#A855F7]/20 via-[#7E22CE]/5 to-transparent blur-3xl pointer-events-none rounded-full"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[360px] sm:w-[680px] lg:w-[950px] h-[240px] sm:h-[320px] lg:h-[420px] bg-gradient-to-b from-[#A855F7]/20 via-[#7E22CE]/5 to-transparent blur-3xl pointer-events-none rounded-full"
       />
       <motion.div
         animate={{ y: [0, 30, 0], x: [0, 18, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-[950px] -left-44 w-[520px] h-[520px] bg-[#9333EA]/10 blur-3xl pointer-events-none rounded-full"
+        className="absolute top-[950px] -left-24 lg:-left-44 w-64 h-64 lg:w-[520px] lg:h-[520px] bg-[#9333EA]/10 blur-3xl pointer-events-none rounded-full"
       />
       <motion.div
         animate={{ y: [0, -28, 0], x: [0, -20, 0] }}
         transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-[2000px] -right-44 w-[560px] h-[560px] bg-[#581C87]/15 blur-3xl pointer-events-none rounded-full"
+        className="absolute top-[2000px] -right-24 lg:-right-44 w-64 h-64 lg:w-[560px] lg:h-[560px] bg-[#581C87]/15 blur-3xl pointer-events-none rounded-full"
       />
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         {/* ===================================================================== */}
         {/* ACT I: HERO & LIVE TELEMETRY STATS                                    */}
         {/* ===================================================================== */}
-        <section className="text-center max-w-4xl mx-auto pt-4 pb-10 space-y-6">
+        <section className="text-center max-w-4xl mx-auto pt-4 pb-8 lg:pb-10 space-y-5 lg:space-y-6">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#0D0E12] border border-[#A855F7]/35 text-[11px] font-mono uppercase tracking-widest text-[#A855F7]"
+            className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-md bg-[#0D0E12] border border-[#A855F7]/35 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-[#A855F7] max-w-full"
           >
-            <Radio size={13} className="text-[#A855F7] animate-pulse" />
-            <span>ECOSYSTEM://WORKSHOPS • MOUs • INTERNSHIPS</span>
+            <Radio size={13} className="text-[#A855F7] animate-pulse shrink-0" />
+            <span className="truncate">ECOSYSTEM://WORKSHOPS • MOUs • INTERNSHIPS</span>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08]"
+            className="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.08]"
           >
             From Campus Labs to{' '}
             <span className="text-gradient-indigo">Production Code.</span>
@@ -211,25 +211,25 @@ export const Activities: React.FC = () => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.22 }}
-            className="flex flex-wrap items-center justify-center gap-3 pt-2"
+            className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-2"
           >
             <button
               onClick={() => scrollToSection('event-decks')}
-              className="px-5 py-2.5 rounded-lg bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#A855F7]/30 transition-all flex items-center gap-2"
+              className="px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-[#A855F7] hover:bg-[#9333EA] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#A855F7]/30 transition-all flex items-center gap-2"
             >
               <BookOpen size={14} />
               <span>Workshops & Sessions</span>
             </button>
             <button
               onClick={() => scrollToSection('mou-vault')}
-              className="px-5 py-2.5 rounded-lg bg-[#0D0E12] hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/10 transition-all flex items-center gap-2"
+              className="px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-[#0D0E12] hover:bg-white/10 text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider border border-white/10 transition-all flex items-center gap-2"
             >
               <Handshake size={14} className="text-emerald-400" />
               <span>MoU Vault (3)</span>
             </button>
             <button
               onClick={() => scrollToSection('internship-terminal')}
-              className="px-5 py-2.5 rounded-lg bg-[#0D0E12] hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/10 transition-all flex items-center gap-2"
+              className="px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-lg bg-[#0D0E12] hover:bg-white/10 text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider border border-white/10 transition-all flex items-center gap-2"
             >
               <Briefcase size={14} className="text-[#A855F7]" />
               <span>Internship Terminal</span>
@@ -238,7 +238,7 @@ export const Activities: React.FC = () => {
         </section>
 
         {/* Telemetry Metric HUD */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12 lg:mb-16">
           {[
             { label: 'Workshops & Sessions', value: '10+', sub: 'GenAI, RAG, Flutter, Python, SDLC', icon: <Zap size={17} className="text-[#A855F7]" /> },
             { label: 'Signed Institutional MoUs', value: '03', sub: 'Sandip Univ • Kurha • Bodwad', icon: <Handshake size={17} className="text-emerald-400" /> },
@@ -270,25 +270,25 @@ export const Activities: React.FC = () => {
         {/* ===================================================================== */}
         {/* ACT I.B: CAMPUS TELEMETRY RADAR (INTERACTIVE NODE CONSTELLATION)      */}
         {/* ===================================================================== */}
-        <section className="mb-20">
-          <div className="bg-[#0D0E12] border border-white/10 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-white/5 pb-5">
+        <section className="mb-14 lg:mb-20">
+          <div className="bg-[#0D0E12] border border-white/10 rounded-2xl lg:rounded-3xl p-4 sm:p-6 lg:p-8 relative overflow-hidden shadow-2xl">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 lg:mb-6 border-b border-white/5 pb-5">
               <div>
-                <span className="text-[11px] font-mono tracking-widest text-[#A855F7] uppercase font-semibold flex items-center gap-2">
+                <span className="text-[10px] sm:text-[11px] font-mono tracking-widest text-[#A855F7] uppercase font-semibold flex items-center gap-2">
                   <Compass size={13} />
                   <span>CAMPUS TELEMETRY RADAR // INTERACTIVE FOOTPRINT</span>
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white mt-1">
                   Select a Campus Node to Filter Activities
                 </h2>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
                 {radarNodes.map((node) => (
                   <button
                     key={node.id}
                     onClick={() => setSelectedRegion(node.id)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all border ${
+                    className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono transition-all border ${
                       selectedRegion === node.id
                         ? 'bg-[#A855F7] text-white border-[#A855F7] shadow-md shadow-[#A855F7]/30'
                         : 'bg-white/[0.03] text-[#8E929F] border-white/10 hover:text-white'
@@ -300,9 +300,9 @@ export const Activities: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
               {/* Left: Constellation Map Visual */}
-              <div className="lg:col-span-7 relative h-[280px] sm:h-[320px] rounded-2xl bg-[#050507] border border-white/10 overflow-hidden">
+              <div className="lg:col-span-7 relative h-[230px] sm:h-[290px] lg:h-[320px] rounded-2xl bg-[#050507] border border-white/10 overflow-hidden">
                 {/* Subtle Radar Grid */}
                 <div
                   className="absolute inset-0 opacity-20 pointer-events-none"
@@ -406,7 +406,7 @@ export const Activities: React.FC = () => {
                           </div>
                           {/* Label Pill */}
                           <div
-                            className={`mt-2 px-2.5 py-1 rounded-md text-[10px] font-mono whitespace-nowrap border backdrop-blur-md transition-all ${
+                            className={`mt-1.5 sm:mt-2 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[9px] sm:text-[10px] font-mono whitespace-nowrap border backdrop-blur-md transition-all ${
                               isFocused
                                 ? 'bg-[#A855F7] text-white border-white/40 font-bold shadow-lg'
                                 : 'bg-[#0D0E12]/90 text-white/85 border-white/15 group-hover:border-[#A855F7]'
@@ -419,13 +419,13 @@ export const Activities: React.FC = () => {
                     );
                   })}
 
-                <div className="absolute bottom-3 left-3 text-[10px] font-mono text-white/40">
+                <div className="absolute bottom-2.5 left-3 right-3 text-[9px] sm:text-[10px] font-mono text-white/40 truncate">
                   MAHARASHTRA ACADEMIC CORRIDOR // CLICK NODE TO LOCK
                 </div>
               </div>
 
               {/* Right: Locked Node Telemetry Readout */}
-              <div className="lg:col-span-5 bg-[#050507] border border-white/10 rounded-2xl p-6 min-h-[270px] flex flex-col justify-center">
+              <div className="lg:col-span-5 bg-[#050507] border border-white/10 rounded-2xl p-4 sm:p-6 min-h-0 lg:min-h-[270px] flex flex-col justify-center">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeRadar.id}
@@ -482,22 +482,22 @@ export const Activities: React.FC = () => {
         {/* ===================================================================== */}
         {/* ACT II: 3D FANNED EVENT DECKS (WORKSHOPS, LECTURES & INDUCTIONS)      */}
         {/* ===================================================================== */}
-        <section id="event-decks" className="mb-24 space-y-8 scroll-mt-24">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/10 pb-6">
+        <section id="event-decks" className="mb-16 lg:mb-24 space-y-6 lg:space-y-8 scroll-mt-24">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/10 pb-5 lg:pb-6">
             <div>
               <span className="text-[11px] font-mono tracking-widest text-[#A855F7] uppercase font-semibold">
                 DECKS://WORKSHOPS & GUEST LECTURES
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-1">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-1">
                 Hands-On Sessions & Campus Events
               </h2>
               <p className="text-xs sm:text-sm text-[#8E929F] mt-1">
-                Hover any card to fan the gallery stack — click to open live session slides &amp; classroom photos.
+                Tap any card to open live session slides &amp; classroom photos.
               </p>
             </div>
 
             {/* Domain & Region Filter Controls */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               {selectedRegion !== 'All' && (
                 <button
                   onClick={() => setSelectedRegion('All')}
@@ -540,7 +540,7 @@ export const Activities: React.FC = () => {
               </button>
             </div>
           ) : (
-            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-2">
+            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 pt-2">
               <AnimatePresence mode="popLayout">
                 {filteredEvents.map((ev, idx) => (
                   <motion.div
@@ -553,11 +553,11 @@ export const Activities: React.FC = () => {
                     whileHover={{ y: -6 }}
                     whileTap={{ scale: 0.985 }}
                     onClick={() => openRetrospective(ev)}
-                    className="group cursor-pointer flex flex-col justify-between bg-[#0D0E12] border border-white/10 hover:border-[#A855F7]/50 rounded-3xl p-5 transition-colors duration-300 shadow-xl"
+                    className="group cursor-pointer flex flex-col justify-between bg-[#0D0E12] border border-white/10 hover:border-[#A855F7]/50 rounded-2xl lg:rounded-3xl p-4 sm:p-5 transition-colors duration-300 shadow-xl"
                   >
                   <div>
                     {/* 3D Fanned Photo Stack */}
-                    <div className="relative h-64 mb-5 flex items-center justify-center">
+                    <div className="relative h-52 sm:h-60 lg:h-64 mb-4 sm:mb-5 flex items-center justify-center">
                       {/* Back Card Left */}
                       {ev.photos.length > 1 && (
                         <div className="absolute inset-x-4 top-2 bottom-2 rounded-2xl overflow-hidden border border-white/10 bg-[#14151c] -rotate-3 group-hover:-rotate-6 group-hover:-translate-x-3 transition-all duration-300 opacity-50">
@@ -663,14 +663,14 @@ export const Activities: React.FC = () => {
         {/* ===================================================================== */}
         {/* ACT III: HOLOGRAPHIC MoU VAULT (3 VERIFIED ACCORDS)                   */}
         {/* ===================================================================== */}
-        <section id="mou-vault" className="mb-24 space-y-8 scroll-mt-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+        <section id="mou-vault" className="mb-16 lg:mb-24 space-y-6 lg:space-y-8 scroll-mt-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-5 lg:pb-6">
             <div>
               <span className="text-[11px] font-mono tracking-widest text-emerald-400 uppercase font-semibold flex items-center gap-2">
                 <ShieldCheck size={14} />
                 <span>VAULT://SIGNED ACADEMIC MOUs</span>
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-1">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-1">
                 Holographic MoU Partnership Vault
               </h2>
               <p className="text-xs sm:text-sm text-[#8E929F] mt-1">
@@ -680,14 +680,14 @@ export const Activities: React.FC = () => {
 
             <button
               onClick={() => setShowMoUModal(true)}
-              className="btn-editorial px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold uppercase tracking-wider shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-2 shrink-0"
+              className="btn-editorial w-full sm:w-auto justify-center px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold uppercase tracking-wider shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-2 shrink-0"
             >
               <Handshake size={14} />
               <span>Request Institutional MoU</span>
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
             {mouRecords.map((mou, idx) => (
               <motion.div
                 key={mou.id}
@@ -696,12 +696,14 @@ export const Activities: React.FC = () => {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: idx * 0.1 }}
                 whileHover={{ y: -6 }}
-                className="group relative rounded-3xl p-[1px] bg-gradient-to-br from-white/15 via-emerald-500/20 to-[#A855F7]/25 hover:from-emerald-400 hover:via-[#A855F7] hover:to-emerald-400 transition-all duration-500 shadow-2xl"
+                className={`group relative rounded-2xl lg:rounded-3xl p-[1px] bg-gradient-to-br from-white/15 via-emerald-500/20 to-[#A855F7]/25 hover:from-emerald-400 hover:via-[#A855F7] hover:to-emerald-400 transition-all duration-500 shadow-2xl ${
+                  idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+                }`}
               >
-                <div className="bg-[#0D0E12] rounded-[23px] p-5 h-full flex flex-col justify-between space-y-5">
+                <div className="bg-[#0D0E12] rounded-[15px] lg:rounded-[23px] p-4 sm:p-5 h-full flex flex-col justify-between space-y-4 lg:space-y-5">
                   <div className="space-y-4">
                     {/* Holographic Badge Row */}
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950/50 border border-emerald-500/30 px-2.5 py-1 rounded-md tracking-wider">
                         {mou.tier}
                       </span>
@@ -716,7 +718,7 @@ export const Activities: React.FC = () => {
                           caption: `MoU Signing — ${mou.college} (${mou.branchOrDetails})`,
                         })
                       }
-                      className="relative h-56 rounded-2xl overflow-hidden border border-white/10 cursor-pointer group/img bg-[#050507]"
+                      className="relative h-48 sm:h-52 lg:h-56 rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 cursor-pointer group/img bg-[#050507]"
                     >
                       <img
                         src={mou.image}
@@ -763,17 +765,17 @@ export const Activities: React.FC = () => {
         {/* ===================================================================== */}
         {/* ACT IV: NEXTGEN INTERNSHIP TERMINAL & VERIFIED ALUMNI SPOTLIGHT       */}
         {/* ===================================================================== */}
-        <section id="internship-terminal" className="mb-24 space-y-10 scroll-mt-24">
+        <section id="internship-terminal" className="mb-16 lg:mb-24 space-y-8 lg:space-y-10 scroll-mt-24">
           {/* Terminal Banner + Verified Certificate Photo */}
-          <div className="bg-[#0D0E12] border border-white/10 rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="bg-[#0D0E12] border border-white/10 rounded-2xl lg:rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden shadow-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
               {/* Left: Terminal Pipeline */}
-              <div className="lg:col-span-7 space-y-5">
+              <div className="lg:col-span-7 space-y-4 sm:space-y-5">
                 <span className="text-[11px] font-mono uppercase tracking-widest text-[#A855F7] font-semibold flex items-center gap-2">
                   <Terminal size={14} />
                   <span>PIPELINE://MAKSVISION-INTERNSHIPS</span>
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight">
                   Real Sprints. Real Mentors.{' '}
                   <span className="text-gradient-indigo">Verified Certification.</span>
                 </h2>
@@ -782,24 +784,24 @@ export const Activities: React.FC = () => {
                 </p>
 
                 {/* Terminal 4-Stage Live Pipeline */}
-                <div className="bg-[#050507] border border-white/10 rounded-2xl p-4 font-mono text-xs space-y-3">
-                  <div className="flex items-center justify-between pb-2 border-b border-white/5 text-[10px] text-white/40">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
-                      <span className="ml-2 flex items-center gap-1">
+                <div className="bg-[#050507] border border-white/10 rounded-2xl p-3.5 sm:p-4 font-mono text-xs space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/5 text-[10px] text-white/40">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500/70 shrink-0" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70 shrink-0" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70 shrink-0" />
+                      <span className="ml-1.5 sm:ml-2 flex items-center gap-1 truncate">
                         maksvision-cohort-pipeline.sh
                         <motion.span
                           animate={{ opacity: [1, 0, 1] }}
                           transition={{ duration: 0.9, repeat: Infinity }}
-                          className="inline-block w-1.5 h-3 bg-[#A855F7] ml-0.5"
+                          className="inline-block w-1.5 h-3 bg-[#A855F7] ml-0.5 shrink-0"
                         />
                       </span>
                     </div>
-                    <span className="text-emerald-400">RUNNING STAGE 0{activeStage + 1}</span>
+                    <span className="text-emerald-400 shrink-0">RUNNING STAGE 0{activeStage + 1}</span>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
                     {[
                       { step: '01. APPLY', label: 'Portfolio & Git' },
                       { step: '02. SPRINT', label: '48h Architecture' },
@@ -835,7 +837,7 @@ export const Activities: React.FC = () => {
                 <div className="pt-1 flex flex-wrap gap-3">
                   <button
                     onClick={() => setShowApplyModal(true)}
-                    className="btn-editorial px-6 py-3 bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#A855F7]/30 transition-all flex items-center gap-2"
+                    className="btn-editorial w-full sm:w-auto justify-center px-6 py-3 bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#A855F7]/30 transition-all flex items-center gap-2"
                   >
                     <span>Apply for Next Cohort</span>
                     <ArrowUpRight size={14} />
@@ -846,7 +848,7 @@ export const Activities: React.FC = () => {
               {/* Right: Verified Cohort Certificate Proof Card */}
               <div className="lg:col-span-5">
                 <div className="bg-[#050507] border border-[#A855F7]/35 rounded-2xl p-4 space-y-3 shadow-2xl">
-                  <div className="flex items-center justify-between text-[10px] font-mono">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono">
                     <span className="text-[#A855F7] font-bold uppercase tracking-wider flex items-center gap-1">
                       <Award size={12} /> Verified Intern Cohort
                     </span>
@@ -861,7 +863,7 @@ export const Activities: React.FC = () => {
                           'Internship Completion Certificate Distribution — MaksVision Edutech & AI Story Software Pvt. Ltd. (Khushi Amle, Prajakta Sadgar, Nitin Panzade)',
                       })
                     }
-                    className="relative h-60 rounded-xl overflow-hidden border border-white/10 cursor-pointer group"
+                    className="relative h-48 sm:h-56 lg:h-60 rounded-xl overflow-hidden border border-white/10 cursor-pointer group"
                   >
                     <img
                       src="/activities/internships/certificates.jpg"
@@ -954,25 +956,25 @@ export const Activities: React.FC = () => {
         {/* ===================================================================== */}
         {/* ACT V: DUAL-TRACK KINETIC PHOTO MARQUEE (LIVE ENERGY STRIP)           */}
         {/* ===================================================================== */}
-        <section className="mb-20 space-y-6">
+        <section className="mb-14 lg:mb-20 space-y-5 lg:space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-[11px] font-mono uppercase tracking-widest text-[#A855F7] font-semibold">
               ARCHIVE://LIVE MOMENTS FEED
             </span>
-            <h2 className="text-3xl font-extrabold text-white">Across Auditoriums, Labs & Stages</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">Across Auditoriums, Labs & Stages</h2>
             <p className="text-xs text-[#8E929F]">
-              Hover to pause any frame — click any photo to inspect full-size.
+              Tap any photo to inspect full-size.
             </p>
           </div>
 
-          <div className="marquee-group space-y-4 overflow-hidden py-3 -mx-6 sm:-mx-10 marquee-mask">
+          <div className="marquee-group space-y-3 sm:space-y-4 overflow-hidden py-3 -mx-4 sm:-mx-6 lg:-mx-10 marquee-mask">
             {/* Row 1: Scrolls Left */}
-            <div className="animate-marquee-left gap-4">
+            <div className="animate-marquee-left gap-3 sm:gap-4">
               {[...marqueeTopRow, ...marqueeTopRow].map((item, idx) => (
                 <div
                   key={`top-${idx}`}
                   onClick={() => setLightboxPhoto(item)}
-                  className="relative w-72 h-44 rounded-2xl overflow-hidden border border-white/10 hover:border-[#A855F7] bg-[#0D0E12] shrink-0 cursor-pointer group transition-all"
+                  className="relative w-52 h-32 sm:w-64 sm:h-40 lg:w-72 lg:h-44 rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 hover:border-[#A855F7] bg-[#0D0E12] shrink-0 cursor-pointer group transition-all"
                 >
                   <img
                     src={item.src}
@@ -981,7 +983,7 @@ export const Activities: React.FC = () => {
                     className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
-                  <span className="absolute bottom-2.5 left-3 right-3 text-[11px] font-mono text-white truncate">
+                  <span className="absolute bottom-2 left-2.5 right-2.5 text-[10px] lg:text-[11px] font-mono text-white truncate">
                     {item.caption}
                   </span>
                 </div>
@@ -989,12 +991,12 @@ export const Activities: React.FC = () => {
             </div>
 
             {/* Row 2: Scrolls Right */}
-            <div className="animate-marquee-right gap-4">
+            <div className="animate-marquee-right gap-3 sm:gap-4">
               {[...marqueeBottomRow, ...marqueeBottomRow].map((item, idx) => (
                 <div
                   key={`bot-${idx}`}
                   onClick={() => setLightboxPhoto(item)}
-                  className="relative w-72 h-44 rounded-2xl overflow-hidden border border-white/10 hover:border-[#A855F7] bg-[#0D0E12] shrink-0 cursor-pointer group transition-all"
+                  className="relative w-52 h-32 sm:w-64 sm:h-40 lg:w-72 lg:h-44 rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 hover:border-[#A855F7] bg-[#0D0E12] shrink-0 cursor-pointer group transition-all"
                 >
                   <img
                     src={item.src}
@@ -1003,7 +1005,7 @@ export const Activities: React.FC = () => {
                     className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
-                  <span className="absolute bottom-2.5 left-3 right-3 text-[11px] font-mono text-white truncate">
+                  <span className="absolute bottom-2 left-2.5 right-2.5 text-[10px] lg:text-[11px] font-mono text-white truncate">
                     {item.caption}
                   </span>
                 </div>
@@ -1015,7 +1017,7 @@ export const Activities: React.FC = () => {
         {/* ===================================================================== */}
         {/* FINAL CTA BANNER (CAMPUS OBSIDIAN × EMERALD GRID SURFACE)             */}
         {/* ===================================================================== */}
-        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-[#071311] via-[#0A0E14] to-[#080B10] border border-emerald-500/25 text-center relative overflow-hidden shadow-2xl">
+        <div className="rounded-2xl lg:rounded-3xl p-6 sm:p-10 lg:p-12 bg-gradient-to-br from-[#071311] via-[#0A0E14] to-[#080B10] border border-emerald-500/25 text-center relative overflow-hidden shadow-2xl">
           {/* Subtle architectural grid & emerald/cyan radial accents */}
           <div
             className="absolute inset-0 opacity-[0.14] pointer-events-none"
@@ -1025,14 +1027,14 @@ export const Activities: React.FC = () => {
               backgroundSize: '32px 32px',
             }}
           />
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-52 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[320px] sm:w-[460px] lg:w-[520px] h-52 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-20 right-10 w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 space-y-5">
+          <div className="relative z-10 space-y-4 lg:space-y-5">
             <span className="text-[11px] font-mono tracking-widest text-emerald-400 uppercase font-bold block">
               INVITE MAKSVISION TO YOUR CAMPUS
             </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
               Host a Workshop or Sign an{' '}
               <span className="bg-gradient-to-r from-white via-emerald-300 to-teal-400 bg-clip-text text-transparent">
                 Academic MoU.
@@ -1041,17 +1043,17 @@ export const Activities: React.FC = () => {
             <p className="text-xs sm:text-sm text-[#8E929F] max-w-xl mx-auto leading-relaxed">
               Bring industry-led Generative AI bootcamps, RAG guest lectures, Flutter labs, or structured internship tracks directly to your engineering institution.
             </p>
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
               <button
                 onClick={() => setShowMoUModal(true)}
-                className="btn-editorial px-7 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold uppercase tracking-wider shadow-xl shadow-emerald-500/20 transition-all hover:scale-105 flex items-center gap-2"
+                className="btn-editorial w-full sm:w-auto justify-center px-7 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold uppercase tracking-wider shadow-xl shadow-emerald-500/20 transition-all hover:scale-105 flex items-center gap-2"
               >
                 <Handshake size={14} />
                 <span>Request MoU / Workshop</span>
               </button>
               <button
                 onClick={() => setShowApplyModal(true)}
-                className="btn-editorial px-7 py-3.5 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/15 transition-all flex items-center gap-2"
+                className="btn-editorial w-full sm:w-auto justify-center px-7 py-3.5 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/15 transition-all flex items-center gap-2"
               >
                 <Briefcase size={14} />
                 <span>Apply for Internship</span>
@@ -1106,7 +1108,7 @@ export const Activities: React.FC = () => {
 
               {/* Main Swipeable Photo Viewer */}
               <div className="space-y-3">
-                <div className="relative h-72 sm:h-[420px] rounded-2xl overflow-hidden bg-[#050507] border border-white/10 flex items-center justify-center">
+                <div className="relative h-56 sm:h-72 lg:h-[420px] rounded-2xl overflow-hidden bg-[#050507] border border-white/10 flex items-center justify-center">
                   <img
                     src={activeEvent.photos[activePhotoIdx].src}
                     alt={activeEvent.photos[activePhotoIdx].caption}
@@ -1245,7 +1247,7 @@ export const Activities: React.FC = () => {
               >
                 <X size={18} />
               </button>
-              <div className="h-[65vh] rounded-2xl overflow-hidden bg-[#050507] flex items-center justify-center">
+              <div className="h-[50vh] sm:h-[65vh] rounded-2xl overflow-hidden bg-[#050507] flex items-center justify-center">
                 <img
                   src={lightboxPhoto.src}
                   alt={lightboxPhoto.caption}

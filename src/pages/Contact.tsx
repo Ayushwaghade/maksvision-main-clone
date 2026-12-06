@@ -136,21 +136,21 @@ export const Contact: React.FC = () => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#050507] text-white pt-28 pb-24 overflow-hidden">
+    <div className="relative min-h-screen bg-[#050507] text-white pt-22 sm:pt-24 lg:pt-28 pb-16 lg:pb-24 overflow-hidden">
       {/* Ambient Theme Glows */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[820px] h-[380px] bg-gradient-to-b from-[#A855F7]/18 via-[#7E22CE]/5 to-transparent blur-3xl pointer-events-none rounded-full" />
-      <div className="absolute top-[720px] -left-40 w-[480px] h-[480px] rounded-full bg-[#A855F7]/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-40 -right-40 w-[460px] h-[460px] rounded-full bg-emerald-500/8 blur-3xl pointer-events-none" />
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[360px] sm:w-[640px] lg:w-[820px] h-[240px] sm:h-[320px] lg:h-[380px] bg-gradient-to-b from-[#A855F7]/18 via-[#7E22CE]/5 to-transparent blur-3xl pointer-events-none rounded-full" />
+      <div className="absolute top-[720px] -left-24 lg:-left-40 w-64 h-64 lg:w-[480px] lg:h-[480px] rounded-full bg-[#A855F7]/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-40 -right-24 lg:-right-40 w-64 h-64 lg:w-[460px] lg:h-[460px] rounded-full bg-emerald-500/8 blur-3xl pointer-events-none" />
 
       {/* ===================================================================== */}
       {/* 1. HERO                                                               */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto pt-8 pb-8 relative z-10">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto pt-4 lg:pt-8 pb-6 lg:pb-8 relative z-10 text-center md:text-left">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#0D0E12] border border-[#A855F7]/35 text-[11px] font-mono tracking-widest text-[#A855F7] uppercase font-semibold mb-5"
+          className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-md bg-[#0D0E12] border border-[#A855F7]/35 text-[10px] sm:text-[11px] font-mono tracking-widest text-[#A855F7] uppercase font-semibold mb-4 lg:mb-5"
         >
           <Sparkles size={13} className="animate-pulse" />
           <span>DISPATCH://DIRECT ENGINEERING DESK</span>
@@ -160,7 +160,7 @@ export const Contact: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08 }}
-          className="text-4xl sm:text-6xl font-light tracking-[-0.03em] max-w-4xl text-white leading-tight"
+          className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-[-0.03em] max-w-4xl text-white leading-tight"
         >
           Let's create something <br className="hidden md:inline" />
           <span className="font-extrabold text-gradient-indigo">that matters.</span>
@@ -170,7 +170,7 @@ export const Contact: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.14 }}
-          className="text-sm sm:text-base text-[#8E929F] max-w-xl mt-4 leading-relaxed"
+          className="text-sm sm:text-base text-[#8E929F] max-w-xl mt-4 mx-auto md:mx-0 leading-relaxed"
         >
           Have an ambitious 3D web system, AI product, campus workshop, or capstone build in mind? Connect directly with our engineering desk.
         </motion.p>
@@ -179,19 +179,19 @@ export const Contact: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. CONTACT CONSOLE SPLIT                                              */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto py-6 lg:py-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Info Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-5 space-y-6"
+            className="lg:col-span-5 space-y-5 lg:space-y-6"
           >
             {/* Direct Contact Terminal Card */}
-            <div className="bg-[#0D0E12] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
-              <div className="flex items-center justify-between pb-4 border-b border-white/10">
+            <div className="bg-[#0D0E12] border border-white/10 rounded-2xl lg:rounded-3xl p-5 sm:p-6 lg:p-8 space-y-5 lg:space-y-6 shadow-2xl relative overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
@@ -316,7 +316,7 @@ export const Contact: React.FC = () => {
                 </span>
                 <span className="text-[10px] font-mono text-[#A855F7]">04 ACTIVE</span>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {channels.map((ch) => (
                   <a
                     key={ch.name}
@@ -352,7 +352,7 @@ export const Contact: React.FC = () => {
             transition={{ duration: 0.45, delay: 0.08 }}
             className="lg:col-span-7"
           >
-            <div className="bg-[#0D0E12] border border-white/10 rounded-3xl p-7 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div className="bg-[#0D0E12] border border-white/10 rounded-2xl lg:rounded-3xl p-5 sm:p-7 lg:p-10 shadow-2xl relative overflow-hidden">
               <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#A855F7]/10 blur-3xl pointer-events-none" />
 
               {submitted ? (
@@ -390,7 +390,7 @@ export const Contact: React.FC = () => {
                     <label className="text-xs font-mono uppercase tracking-wider text-[#8E929F] block mb-2.5">
                       Select Focus Track
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                       {inquiryTracks.map((track) => {
                         const isSelected = formData.subject === track.id;
                         return (
@@ -398,7 +398,7 @@ export const Contact: React.FC = () => {
                             key={track.id}
                             type="button"
                             onClick={() => setFormData((prev) => ({ ...prev, subject: track.id }))}
-                            className={`px-3 py-2.5 rounded-lg text-xs font-mono text-left transition-all border ${
+                            className={`px-3 py-2.5 rounded-lg text-[11px] sm:text-xs font-mono text-left transition-all border ${
                               isSelected
                                 ? 'bg-[#A855F7]/20 text-white border-[#A855F7] shadow-md shadow-[#A855F7]/20 font-semibold'
                                 : 'bg-[#050507] text-[#8E929F] border-white/10 hover:text-white hover:border-white/25'
@@ -482,12 +482,12 @@ export const Contact: React.FC = () => {
       {/* ===================================================================== */}
       {/* 3. FAQ ACCORDION                                                      */}
       {/* ===================================================================== */}
-      <section className="px-6 sm:px-12 max-w-4xl mx-auto py-16 mt-8 border-t border-white/5 relative z-10">
-        <div className="mb-10 text-center md:text-left">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-4xl mx-auto py-12 lg:py-16 mt-4 lg:mt-8 border-t border-white/5 relative z-10">
+        <div className="mb-8 lg:mb-10 text-center md:text-left">
           <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
             KNOWLEDGE://FAQ
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
             Common Inquiries.
           </h2>
         </div>
@@ -504,10 +504,10 @@ export const Contact: React.FC = () => {
               >
                 <button
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-bold text-white hover:text-[#A855F7] transition-colors"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 sm:gap-4 text-sm sm:text-base font-bold text-white hover:text-[#A855F7] transition-colors"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono text-[#A855F7] font-bold">
+                  <div className="flex items-start sm:items-center gap-3">
+                    <span className="text-xs font-mono text-[#A855F7] font-bold mt-0.5 sm:mt-0 shrink-0">
                       0{idx + 1}
                     </span>
                     <span>{faq.q}</span>
@@ -528,7 +528,7 @@ export const Contact: React.FC = () => {
                       transition={{ duration: 0.22 }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 pb-5 pl-12 text-xs sm:text-sm text-[#8E929F] leading-relaxed border-t border-white/5 pt-3">
+                      <div className="px-4 sm:px-5 pb-4 sm:pb-5 pl-10 sm:pl-12 text-xs sm:text-sm text-[#8E929F] leading-relaxed border-t border-white/5 pt-3">
                         {faq.a}
                       </div>
                     </motion.div>

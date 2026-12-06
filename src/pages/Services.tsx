@@ -105,29 +105,29 @@ export const Services: React.FC = () => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#050507] text-white pt-28 pb-24">
+    <div className="relative min-h-screen bg-[#050507] text-white pt-22 sm:pt-24 lg:pt-28 pb-16 lg:pb-24 overflow-x-hidden">
       {/* Hero */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-12 text-center md:text-left">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto py-8 lg:py-12 text-center md:text-left">
         <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-3">
           Our Capabilities
         </span>
-        <h1 className="text-4xl sm:text-6xl font-light tracking-[-0.03em] max-w-4xl text-white leading-tight">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-[-0.03em] max-w-4xl text-white leading-tight">
           Comprehensive digital & engineering <br className="hidden md:inline" />
           <span className="font-extrabold text-white">services for modern </span>
           <span className="font-extrabold text-gradient-indigo">enterprises.</span>
         </h1>
-        <p className="text-sm sm:text-base text-[#8E929F] max-w-2xl mt-4 leading-relaxed">
+        <p className="text-sm sm:text-base text-[#8E929F] max-w-2xl mt-4 mx-auto md:mx-0 leading-relaxed">
           From concept prototyping to mission-critical software deployment, we deliver high-impact digital solutions.
         </p>
       </section>
 
       {/* Services Grid (6 Cards) */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto py-8 lg:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
           {serviceOfferings.map((svc) => (
             <div
               key={svc.id}
-              className="bg-[#0D0E12] border border-white/10 rounded-2xl p-7 flex flex-col justify-between hover:border-[#A855F7]/50 transition-all duration-300 group"
+              className="bg-[#0D0E12] border border-white/10 rounded-2xl p-5 sm:p-6 lg:p-7 flex flex-col justify-between hover:border-[#A855F7]/50 transition-all duration-300 group"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -182,21 +182,21 @@ export const Services: React.FC = () => {
       </section>
 
       {/* 4-Step Methodology */}
-      <section className="px-6 sm:px-12 max-w-7xl mx-auto py-20 border-t border-white/5">
-        <div className="mb-12">
+      <section className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto py-12 lg:py-20 border-t border-white/5">
+        <div className="mb-8 lg:mb-12">
           <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
             Process
           </span>
-          <h2 className="text-3xl font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
             How We Deliver.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {processFlow.map((p) => (
             <div
               key={p.num}
-              className="bg-[#0D0E12] border border-white/10 rounded-2xl p-6 relative group hover:border-[#A855F7]/40 transition-colors"
+              className="bg-[#0D0E12] border border-white/10 rounded-2xl p-5 sm:p-6 relative group hover:border-[#A855F7]/40 transition-colors"
             >
               <div className="text-4xl font-extrabold font-mono text-white/10 group-hover:text-[#A855F7]/30 transition-colors mb-3">
                 {p.num}

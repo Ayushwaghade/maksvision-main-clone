@@ -31,7 +31,7 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
     if (typeof window === 'undefined') return 250;
     const vh = window.innerHeight;
     const vw = window.innerWidth;
-    const containerTop = vw >= 640 ? 96 : 80;
+    const containerTop = vw >= 1024 ? 96 : vw >= 640 ? 80 : 64;
     const padding = vw >= 640 ? 16 : 8;
     const textHalfHeight = (0.15 * vw) / 2;
     return Math.max(0, (vh / 2) - (containerTop + padding) - textHalfHeight);
@@ -253,7 +253,7 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#050507] text-white selection:bg-[#A855F7]/30 selection:text-white pt-24 sm:pt-28">
+    <div className="relative min-h-screen bg-[#050507] text-white selection:bg-[#A855F7]/30 selection:text-white pt-20 sm:pt-24 lg:pt-28 overflow-x-hidden">
       {/* ========================================================================= */}
       {/* LAYER 1 (BOTTOM): HERO BACKGROUND BRAND TEXT (BEHIND 3D SPHERE)           */}
       {/* Smoothly glides from loading screen center into aligned homepage position  */}
@@ -263,7 +263,7 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
         initial={isLoaded ? false : { y: startOffset }}
         animate={{ y: isLoaded ? 0 : startOffset }}
         transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute top-20 sm:top-24 left-0 right-0 pointer-events-none select-none z-0 overflow-hidden pt-2 sm:pt-4 flex items-center justify-center"
+        className="absolute top-16 sm:top-20 lg:top-24 left-0 right-0 pointer-events-none select-none z-0 overflow-hidden pt-2 sm:pt-4 flex items-center justify-center"
       >
         <span className="watermark-text text-[15vw] tracking-tighter block leading-none w-full text-center whitespace-nowrap opacity-40">
           MAKSVISION
@@ -280,28 +280,28 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
       {/* ========================================================================= */}
       {/* LAYER 3 (TOP): HERO SECTION (ABOVE 3D SPHERE)                             */}
       {/* ========================================================================= */}
-      <section className="relative z-20 min-h-[calc(100vh-7rem)] flex flex-col justify-between px-6 sm:px-12 max-w-7xl mx-auto pt-4 pb-10">
+      <section className="relative z-20 min-h-[calc(100svh-5rem)] lg:min-h-[calc(100vh-7rem)] flex flex-col justify-between px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto pt-2 lg:pt-4 pb-8 lg:pb-10">
         {/* Hero Top Spacer */}
-        <div className="h-4" />
+        <div className="h-2 lg:h-4" />
 
         {/* Hero Centered Headline (In front of 3D particle globe, shifted to bottom) */}
         <motion.div
           initial={isLoaded ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 24 }}
           transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-20 text-center max-w-4xl mx-auto my-auto py-8 sm:py-12 translate-y-6 sm:translate-y-10"
+          className="relative z-20 text-center max-w-4xl mx-auto my-auto py-6 sm:py-8 lg:py-12 translate-y-2 sm:translate-y-4 lg:translate-y-10 bg-[radial-gradient(ellipse_at_center,rgba(5,5,7,0.52)_0%,transparent_72%)] lg:bg-none"
         >
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-[-0.03em] leading-[1.08] text-white drop-shadow-[0_4px_24px_rgba(5,5,7,0.95)]">
+          <h1 className="text-[2.15rem] sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-[-0.03em] leading-[1.08] text-white drop-shadow-[0_4px_24px_rgba(5,5,7,0.95)]">
             Building <span className="font-extrabold text-white">Digital Solutions</span> <br />
             <span className="font-extrabold text-gradient-indigo">That Matter.</span>
           </h1>
         </motion.div>
 
-        {/* Hero Bottom Split: Value Prop + Pill CTA on Left | 3-Column Metrics on Right */}
-        <div className="relative z-20 grid grid-cols-1 md:grid-cols-12 gap-8 items-end pt-8 border-t border-white/5">
-          {/* Bottom Left: Short 2-line value proposition + Indigo Pill CTA */}
+        {/* Hero Bottom Split: Value Prop + CTA on Left | 3-Column Metrics on Right */}
+        <div className="relative z-20 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end pt-6 lg:pt-8 border-t border-white/5 bg-[#050507]/55 backdrop-blur-sm lg:bg-transparent lg:backdrop-blur-none rounded-xl lg:rounded-none px-3 py-3 md:px-0 md:py-0">
+          {/* Bottom Left: Short 2-line value proposition + Indigo CTA */}
           <div className="md:col-span-6 space-y-4 text-center md:text-left">
-            <p className="text-sm text-[#8E929F] max-w-sm leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-[#8E929F] max-w-sm mx-auto md:mx-0 leading-relaxed font-normal">
               An engineering-led digital studio turning complex challenges into high-performance 3D web systems.
             </p>
             <Link
@@ -316,28 +316,28 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
           </div>
 
           {/* Bottom Right: 3-Column Metric Bar with Tabular Numerals */}
-          <div className="md:col-span-6 grid grid-cols-3 gap-4 border-l-0 md:border-l border-white/5 md:pl-8 text-center md:text-left">
+          <div className="md:col-span-6 grid grid-cols-3 gap-2 sm:gap-4 border-l-0 md:border-l border-white/5 md:pl-8 text-center md:text-left pt-2 md:pt-0">
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums font-mono">
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tabular-nums font-mono">
                 50<span className="text-[#A855F7]">+</span>
               </div>
-              <div className="text-[11px] uppercase tracking-wider text-[#8E929F] mt-1 font-semibold">
+              <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8E929F] mt-1 font-semibold">
                 Projects Delivered
               </div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums font-mono">
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tabular-nums font-mono">
                 100<span className="text-[#A855F7]">%</span>
               </div>
-              <div className="text-[11px] uppercase tracking-wider text-[#8E929F] mt-1 font-semibold">
+              <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8E929F] mt-1 font-semibold">
                 Client Satisfaction
               </div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums font-mono">
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tabular-nums font-mono">
                 24<span className="text-[#A855F7]">/7</span>
               </div>
-              <div className="text-[11px] uppercase tracking-wider text-[#8E929F] mt-1 font-semibold">
+              <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8E929F] mt-1 font-semibold">
                 Support Available
               </div>
             </div>
@@ -348,16 +348,16 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
       {/* ========================================================================= */}
       {/* 2. INTERACTIVE SERVICES SHOWCASE (SPLIT STICKY LAYOUT)                   */}
       {/* ========================================================================= */}
-      <section ref={servicesSectionRef} className="relative z-20 py-32 px-6 sm:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Sticky 3D Particle Canvas that morphs shapes */}
-          <div className="lg:col-span-5 sticky top-32 h-[420px] flex flex-col justify-between p-6 pointer-events-none">
-            <div className="w-fit px-3.5 py-1.5 rounded-md bg-[#0D0E12] border border-white/10 text-xs font-mono text-[#A855F7] flex items-center gap-2">
+      <section ref={servicesSectionRef} className="relative z-20 py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          {/* Left Column: Sticky 3D Particle Canvas HUD on Desktop | Compact Bar on Mobile/Tablet */}
+          <div className="lg:col-span-5 relative lg:sticky lg:top-32 h-auto lg:h-[420px] flex flex-col justify-between gap-3 lg:gap-0 p-0 lg:p-6 pointer-events-none">
+            <div className="w-fit px-3.5 py-1.5 rounded-md bg-[#0D0E12]/90 backdrop-blur-md lg:backdrop-blur-none border border-white/10 text-xs font-mono text-[#A855F7] flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] animate-pulse" />
               <span>3D MESH://{activeShape.toUpperCase()}</span>
             </div>
 
-            <div className="bg-[#0D0E12]/80 backdrop-blur-md p-4 rounded-xl border border-white/10 pointer-events-auto">
+            <div className="bg-[#0D0E12]/80 backdrop-blur-md p-3.5 sm:p-4 rounded-xl border border-white/10 pointer-events-auto">
               <span className="text-[10px] font-mono tracking-widest text-[#8E929F] uppercase block mb-1">
                 Active Service Representation:
               </span>
@@ -369,7 +369,7 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
 
           {/* Right Column: Cards (Active card has vibrant indigo vertical gradient) */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="mb-8">
+            <div className="mb-6 lg:mb-8">
               <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
                 Capabilities
               </span>
@@ -392,9 +392,9 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
                     setActiveServiceIndex(idx);
                     setActiveShape(svc.shape);
                   }}
-                  className={`cursor-pointer rounded-2xl p-6 sm:p-7 transition-all duration-300 ${
+                  className={`cursor-pointer rounded-2xl p-5 sm:p-6 lg:p-7 transition-all duration-300 ${
                     isActive
-                      ? 'card-active-gradient shadow-2xl scale-[1.01]'
+                      ? 'card-active-gradient shadow-2xl lg:scale-[1.01]'
                       : 'card-inactive-dark'
                   }`}
                 >
@@ -451,8 +451,8 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
       {/* ========================================================================= */}
       {/* 3. SELECTED BUILDS (INTERACTIVE NUMBERED LIST + DEVICE PREVIEW)           */}
       {/* ========================================================================= */}
-      <section className="relative z-20 py-32 px-6 sm:px-12 max-w-7xl mx-auto">
-        <div className="mb-14">
+      <section className="relative z-20 py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="mb-8 lg:mb-14">
           <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
             Engineering &amp; R&amp;D
           </span>
@@ -461,7 +461,7 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
           {/* Left Side: Clean Numbered List */}
           <div className="lg:col-span-6 space-y-2">
             {selectedBuilds.map((cs, index) => {
@@ -471,16 +471,16 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
                   key={cs.id}
                   onMouseEnter={() => setHoveredCaseIndex(index)}
                   onClick={() => setHoveredCaseIndex(index)}
-                  className={`cursor-pointer rounded-xl p-5 border transition-all duration-200 flex items-center justify-between ${
+                  className={`cursor-pointer rounded-xl p-4 lg:p-5 border transition-all duration-200 flex items-center justify-between ${
                     isHovered
-                      ? 'bg-[#0D0E12] border-[#A855F7]/50 pl-7'
-                      : 'bg-transparent border-white/5 hover:border-white/15'
+                      ? 'bg-[#0D0E12] border-[#A855F7]/50 pl-5 lg:pl-7'
+                      : 'bg-[#0D0E12]/60 lg:bg-transparent border-white/5 hover:border-white/15'
                   }`}
                 >
-                  <div className="flex items-center space-x-4">
-                    <span className="text-xs font-mono text-[#8E929F] font-bold">{cs.id}</span>
-                    <div>
-                      <h4 className="text-base font-bold text-white">{cs.client}</h4>
+                  <div className="flex items-center space-x-3 sm:space-x-4 min-w-0">
+                    <span className="text-xs font-mono text-[#8E929F] font-bold shrink-0">{cs.id}</span>
+                    <div className="min-w-0">
+                      <h4 className="text-sm sm:text-base font-bold text-white truncate">{cs.client}</h4>
                       <div className="flex flex-wrap gap-1.5 mt-1">
                         {cs.tags.map((tag) => (
                           <span
@@ -496,7 +496,7 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
 
                   <ArrowUpRight
                     size={16}
-                    className={`transition-all duration-200 ${
+                    className={`shrink-0 transition-all duration-200 ${
                       isHovered ? 'text-[#A855F7] translate-x-1 -translate-y-1 opacity-100' : 'text-transparent opacity-0'
                     }`}
                   />
@@ -506,41 +506,41 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
           </div>
 
           {/* Right Side: Floating Device Mockup Frame */}
-          <div className="lg:col-span-6 bg-[#0D0E12] border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden min-h-[380px]">
+          <div className="lg:col-span-6 bg-[#0D0E12] border border-white/10 rounded-2xl p-5 sm:p-6 lg:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden min-h-[300px] lg:min-h-[380px]">
             {/* Window bar */}
-            <div className="flex items-center justify-between border-b border-white/5 pb-4">
-              <div className="flex items-center space-x-2">
+            <div className="flex items-center justify-between gap-2 border-b border-white/5 pb-4">
+              <div className="flex items-center space-x-2 shrink-0">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
                 <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
               </div>
-              <span className="text-[11px] font-mono text-[#8E929F]">
+              <span className="text-[10px] sm:text-[11px] font-mono text-[#8E929F] truncate">
                 maksvision://builds/{selectedBuilds[hoveredCaseIndex].client.toLowerCase().replace(/\s+/g, '-')}
               </span>
             </div>
 
             {/* Screen Content preview */}
-            <div className="py-8 my-auto space-y-4">
-              <span className="text-[10px] font-mono tracking-widest text-[#A855F7] uppercase font-semibold px-2.5 py-1 rounded bg-[#A855F7]/10 border border-[#A855F7]/20">
+            <div className="py-6 lg:py-8 my-auto space-y-3 sm:space-y-4">
+              <span className="text-[10px] font-mono tracking-widest text-[#A855F7] uppercase font-semibold px-2.5 py-1 rounded bg-[#A855F7]/10 border border-[#A855F7]/20 inline-block">
                 {selectedBuilds[hoveredCaseIndex].badge}
               </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+              <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white">
                 {selectedBuilds[hoveredCaseIndex].title}
               </h3>
-              <p className="text-sm text-[#8E929F] leading-relaxed max-w-md">
+              <p className="text-xs sm:text-sm text-[#8E929F] leading-relaxed max-w-md">
                 {selectedBuilds[hoveredCaseIndex].desc}
               </p>
-              <div className="pt-2 text-xs font-mono text-emerald-400 font-bold">
+              <div className="pt-1 lg:pt-2 text-xs font-mono text-emerald-400 font-bold">
                 ✓ {selectedBuilds[hoveredCaseIndex].metric}
               </div>
             </div>
 
             {/* Frame Footer */}
-            <div className="pt-4 border-t border-white/5 flex items-center justify-between">
+            <div className="pt-4 border-t border-white/5 flex items-center justify-between gap-3">
               <span className="text-xs text-[#8E929F]">Full System Breakdown</span>
               <Link
                 to="/ourwork"
-                className="text-xs font-semibold text-[#A855F7] hover:underline flex items-center gap-1"
+                className="text-xs font-semibold text-[#A855F7] hover:underline flex items-center gap-1 shrink-0"
               >
                 <span>Explore All Builds</span>
                 <ArrowUpRight size={13} />
@@ -553,8 +553,8 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
       {/* ========================================================================= */}
       {/* 4. TESTIMONIALS (ASYMMETRIC BENTO GRID) & MONOCHROME LOGO MARQUEE        */}
       {/* ========================================================================= */}
-      <section className="relative z-20 py-32 px-6 sm:px-12 max-w-7xl mx-auto">
-        <div className="mb-14">
+      <section className="relative z-20 py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="mb-10 lg:mb-14">
           <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold block mb-2">
             Endorsements
           </span>
@@ -565,11 +565,13 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
         </div>
 
         {/* Asymmetric Bento Grid of Dark Cards with Oversized Quotation Marks */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 mb-14 lg:mb-24">
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className="bg-[#0D0E12] border border-white/10 rounded-2xl p-7 flex flex-col justify-between hover:border-white/20 transition-colors"
+              className={`bg-[#0D0E12] border border-white/10 rounded-2xl p-5 sm:p-6 lg:p-7 flex flex-col justify-between hover:border-white/20 transition-colors ${
+                idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+              }`}
             >
               <div>
                 <span className="text-5xl font-serif text-[#A855F7] leading-none block mb-2">
@@ -589,13 +591,13 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
         </div>
 
         {/* Seamless Infinite Horizontal Marquee of Real Partners */}
-        <div className="pt-8 text-center">
-          <span className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold block mb-8">
+        <div className="pt-4 lg:pt-8 text-center">
+          <span className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold block mb-6 lg:mb-8">
             Academic &amp; Ecosystem Collaborations
           </span>
 
           <div className="overflow-hidden relative select-none marquee-mask">
-            <div className="flex space-x-16 animate-marquee whitespace-nowrap py-3">
+            <div className="flex space-x-10 lg:space-x-16 animate-marquee whitespace-nowrap py-3">
               {[
                 'SITRC Nashik',
                 'Sandip University',
@@ -609,14 +611,14 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
               ].map((logo, idx) => (
                 <div
                   key={idx}
-                  className="text-lg font-bold tracking-tight text-[#8E929F]/70 hover:text-white transition-colors cursor-default font-sans"
+                  className="text-sm sm:text-base lg:text-lg font-bold tracking-tight text-[#8E929F]/70 hover:text-white transition-colors cursor-default font-sans"
                 >
                   {logo}
                 </div>
               ))}
             </div>
 
-            <div className="flex space-x-16 animate-marquee whitespace-nowrap py-3" aria-hidden="true">
+            <div className="flex space-x-10 lg:space-x-16 animate-marquee whitespace-nowrap py-3" aria-hidden="true">
               {[
                 'SITRC Nashik',
                 'Sandip University',
@@ -630,7 +632,7 @@ export const Home: React.FC<HomeProps> = ({ isLoaded = true }) => {
               ].map((logo, idx) => (
                 <div
                   key={`repeat-${idx}`}
-                  className="text-lg font-bold tracking-tight text-[#8E929F]/70 hover:text-white transition-colors cursor-default font-sans"
+                  className="text-sm sm:text-base lg:text-lg font-bold tracking-tight text-[#8E929F]/70 hover:text-white transition-colors cursor-default font-sans"
                 >
                   {logo}
                 </div>

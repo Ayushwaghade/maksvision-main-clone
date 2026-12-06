@@ -151,17 +151,17 @@ export const OurWork: React.FC = () => {
       : allProjects.filter((p) => p.category === filter);
 
   return (
-    <div className="relative min-h-screen bg-[#050507] text-white pt-24 sm:pt-28 pb-20 overflow-hidden">
+    <div className="relative min-h-screen bg-[#050507] text-white pt-22 sm:pt-24 lg:pt-28 pb-14 lg:pb-20 overflow-hidden">
       {/* Ambient background glow */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-[#A855F7]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-16 lg:top-20 left-1/2 -translate-x-1/2 w-[340px] sm:w-[540px] lg:w-[700px] h-[220px] sm:h-[320px] lg:h-[400px] bg-[#A855F7]/15 rounded-full blur-[90px] lg:blur-[140px] pointer-events-none" />
 
       {/* Hero */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-12 text-center relative z-10">
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md text-xs font-mono font-semibold uppercase tracking-widest bg-[#0D0E12] border border-[#A855F7]/30 text-[#A855F7] mb-5">
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-8 lg:py-12 text-center relative z-10">
+        <span className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-md text-[10px] sm:text-xs font-mono font-semibold uppercase tracking-widest bg-[#0D0E12] border border-[#A855F7]/30 text-[#A855F7] mb-4 lg:mb-5">
           <Layers size={13} />
           <span>Selected Builds &amp; R&amp;D Showcase</span>
         </span>
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4 lg:mb-6">
           Engineering Builds &amp;{' '}
           <span className="text-gradient-indigo">Verified Outcomes.</span>
         </h1>
@@ -170,13 +170,13 @@ export const OurWork: React.FC = () => {
         </p>
 
         {/* Filter Buttons */}
-        <div className="flex items-center justify-center mt-10">
-          <div className="bg-[#0D0E12] p-1.5 rounded-lg border border-white/10 flex flex-wrap justify-center items-center gap-1.5">
+        <div className="flex items-center justify-center mt-8 lg:mt-10">
+          <div className="bg-[#0D0E12] p-1 sm:p-1.5 rounded-lg border border-white/10 flex flex-wrap justify-center items-center gap-1 sm:gap-1.5">
             {(['All', 'R&D & Internal', 'Capstone Systems'] as const).map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-5 py-2 rounded-md text-xs font-semibold uppercase tracking-wider transition-all duration-300 ${
+                className={`px-3 sm:px-5 py-1.5 sm:py-2 rounded-md text-[11px] sm:text-xs font-semibold uppercase tracking-wider transition-all duration-300 ${
                   filter === cat
                     ? 'bg-[#A855F7] text-white shadow-lg shadow-[#A855F7]/30'
                     : 'text-[#8E929F] hover:text-white'
@@ -202,7 +202,7 @@ export const OurWork: React.FC = () => {
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
                 whileHover={{ y: -5 }}
-                className="bg-[#0D0E12] rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-[#A855F7]/45 flex flex-col justify-between transition-colors shadow-xl"
+                className="bg-[#0D0E12] rounded-2xl lg:rounded-3xl p-5 sm:p-6 lg:p-7 border border-white/10 hover:border-[#A855F7]/45 flex flex-col justify-between transition-colors shadow-xl"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4 gap-2">
@@ -263,21 +263,21 @@ export const OurWork: React.FC = () => {
       </section>
 
       {/* Student Success Stories */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-20 border-t border-white/5 relative z-10">
-        <div className="text-center max-w-xl mx-auto mb-14">
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-14 lg:py-20 border-t border-white/5 relative z-10">
+        <div className="text-center max-w-xl mx-auto mb-10 lg:mb-14">
           <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#A855F7] mb-2 block">
             Student Outcomes
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
             Student <span className="text-gradient-indigo">Success Stories.</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
           {studentFeedback.map((student, idx) => (
             <div
               key={idx}
-              className="bg-[#0D0E12] rounded-3xl p-7 border border-white/10 hover:border-[#A855F7]/35 flex flex-col justify-between transition-colors"
+              className="bg-[#0D0E12] rounded-2xl lg:rounded-3xl p-5 sm:p-6 lg:p-7 border border-white/10 hover:border-[#A855F7]/35 flex flex-col justify-between transition-colors"
             >
               <div>
                 <div className="flex items-center space-x-1 text-amber-400 mb-4">

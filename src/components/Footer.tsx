@@ -28,33 +28,33 @@ export const Footer: React.FC = () => {
   }, []);
 
   return (
-    <footer className="relative bg-[#050507] pt-12 pb-0 overflow-hidden select-none">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
+    <footer className="relative bg-[#050507] pt-8 lg:pt-12 pb-0 overflow-hidden select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         {/* ========================================================================= */}
         {/* CTA BANNER WITH ASTRONAUT & DARK PURPLE/INDIGO SILK WAVE CONTAINER       */}
         {/* ========================================================================= */}
-        <div className="relative rounded-3xl p-8 sm:p-14 mb-20 overflow-hidden bg-gradient-to-r from-[#16162C] via-[#211E4E] to-[#121324] border border-white/10 shadow-2xl">
+        <div className="relative rounded-2xl lg:rounded-3xl p-6 sm:p-10 lg:p-14 mb-12 lg:mb-20 overflow-hidden bg-gradient-to-r from-[#16162C] via-[#211E4E] to-[#121324] border border-white/10 shadow-2xl">
           {/* Ambient silk wave glows */}
-          <div className="absolute -left-20 -top-20 w-96 h-96 rounded-full bg-[#A855F7]/25 blur-3xl pointer-events-none" />
-          <div className="absolute right-10 bottom-0 w-80 h-80 rounded-full bg-[#9333EA]/20 blur-3xl pointer-events-none" />
+          <div className="absolute -left-20 -top-20 w-60 h-60 lg:w-96 lg:h-96 rounded-full bg-[#A855F7]/25 blur-3xl pointer-events-none" />
+          <div className="absolute right-10 bottom-0 w-52 h-52 lg:w-80 lg:h-80 rounded-full bg-[#9333EA]/20 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left text & CTA */}
-            <div className="lg:col-span-8 space-y-6 text-center lg:text-left">
+            <div className="lg:col-span-8 space-y-5 lg:space-y-6 text-center lg:text-left">
               <span className="text-xs font-mono tracking-widest text-[#A855F7] uppercase font-semibold">
                 Start a Conversation
               </span>
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
                 Let's Create Something <br />
                 <span className="text-gradient-indigo">That Matters.</span>
               </h2>
-              <p className="text-sm text-[#8E929F] max-w-lg leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#8E929F] max-w-lg mx-auto lg:mx-0 leading-relaxed">
                 Whether launching a pioneering AI platform, enterprise software, or mentoring the next generation of engineers — we're ready.
               </p>
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
                 <Link
                   to="/contact"
-                  className="btn-editorial group inline-flex items-center gap-3 px-7 py-3.5 bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-xl shadow-[#A855F7]/30 hover:scale-105"
+                  className="btn-editorial group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-xl shadow-[#A855F7]/30 hover:scale-105"
                 >
                   <span>Start Project</span>
                   <div className="w-6 h-6 rounded-[2px] bg-white/20 flex items-center justify-center transition-transform group-hover:rotate-45">
@@ -63,7 +63,7 @@ export const Footer: React.FC = () => {
                 </Link>
                 <Link
                   to="/ourwork"
-                  className="btn-editorial px-6 py-3.5 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/10 transition-colors"
+                  className="btn-editorial w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/10 transition-colors"
                 >
                   Explore Our Work ↗
                 </Link>
@@ -72,7 +72,7 @@ export const Footer: React.FC = () => {
 
             {/* Right: Floating Astronaut in Space Visual */}
             <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <AstronautVisual className="w-64 h-64 sm:w-80 sm:h-80" />
+              <AstronautVisual className="w-44 h-44 sm:w-60 sm:h-60 lg:w-80 lg:h-80" />
             </div>
           </div>
         </div>
@@ -80,9 +80,9 @@ export const Footer: React.FC = () => {
         {/* ========================================================================= */}
         {/* 4-COLUMN FOOTER NAVIGATION & LIVE CLOCK TELEMETRY                         */}
         {/* ========================================================================= */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-white/5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 lg:pb-16 border-b border-white/5">
           {/* Column 1: Brand & Live Clock */}
-          <div className="md:col-span-4 space-y-4">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <div className="flex items-center gap-2.5">
               <img src={logoWhite} alt="MaksVision logo" className="h-7 w-auto" />
               <span className="font-extrabold text-xl tracking-tight text-white">MAKSVISION</span>
@@ -115,7 +115,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 2: Services */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold">
               Services
             </h4>
@@ -130,7 +130,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 3: Builds & Campus */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold">
               Ecosystem &amp; Builds
             </h4>
@@ -144,7 +144,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 4: Social Channels */}
-          <div className="md:col-span-2 space-y-3">
+          <div className="sm:col-span-2 lg:col-span-2 space-y-3">
             <h4 className="text-xs font-mono tracking-widest text-[#8E929F] uppercase font-semibold">
               Social
             </h4>
@@ -196,10 +196,10 @@ export const Footer: React.FC = () => {
         {/* ========================================================================= */}
         {/* BOTTOM COPYRIGHT & VERSION BAR                                            */}
         {/* ========================================================================= */}
-        <div className="relative pt-10 pb-4 flex flex-col items-center">
-          <div className="w-full flex justify-between items-center text-xs text-[#8E929F]">
+        <div className="relative pt-6 lg:pt-10 pb-4 flex flex-col items-center">
+          <div className="w-full flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left text-[11px] sm:text-xs text-[#8E929F]">
             <p>© 2025 MaksVision Edu Tech and IT Services. All rights reserved.</p>
-            <p className="font-mono text-[11px]">VERSION://3.0.0_3D</p>
+            <p className="font-mono text-[10px] sm:text-[11px]">VERSION://3.0.0_3D</p>
           </div>
         </div>
       </div>
@@ -207,7 +207,7 @@ export const Footer: React.FC = () => {
       {/* ========================================================================= */}
       {/* FULL-WIDTH WATERMARK LOGO WITH LEFT/RIGHT PADDING & ZERO VERTICAL PADDING */}
       {/* ========================================================================= */}
-      <div className="w-full px-8 sm:px-14 md:px-20 lg:px-28 overflow-hidden pointer-events-none select-none leading-none" aria-hidden="true">
+      <div className="w-full px-4 sm:px-10 md:px-16 lg:px-28 overflow-hidden pointer-events-none select-none leading-none" aria-hidden="true">
         <svg
           viewBox="0 0 1000 112"
           className="w-full h-auto block"

@@ -54,21 +54,21 @@ export const Header: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 px-6 sm:px-10 transition-all duration-300 border-b ${
+      className={`fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 lg:px-10 transition-all duration-300 border-b ${
         isScrolled
-          ? 'py-3.5 bg-[#050507]/[0.05] backdrop-blur-2xl backdrop-saturate-150 border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.2)]'
-          : 'py-5 bg-transparent border-transparent'
+          ? 'py-3 lg:py-3.5 bg-[#050507]/[0.05] backdrop-blur-2xl backdrop-saturate-150 border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.2)]'
+          : 'py-4 lg:py-5 bg-transparent border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
         {/* Brand Logo & Wordmark on Left */}
-        <Link to="/" className="flex items-center gap-2.5 group">
+        <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
           <img
             src={logoWhite}
             alt="MaksVision logo"
-            className="h-6 w-auto transition-transform duration-300 group-hover:scale-105"
+            className="h-5 sm:h-6 w-auto transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="text-lg font-bold tracking-tight text-white group-hover:text-[#A855F7] transition-colors">
+          <span className="text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-[#A855F7] transition-colors">
             MAKSVISION<span className="text-[#A855F7]">.</span>
           </span>
         </Link>
@@ -197,7 +197,8 @@ export const Header: React.FC = () => {
         {/* Mobile menu toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-[#8E929F] hover:text-white"
+          aria-label="Toggle navigation menu"
+          className="md:hidden p-2 -mr-1 text-[#8E929F] hover:text-white transition-colors"
         >
           {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -210,23 +211,29 @@ export const Header: React.FC = () => {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="md:hidden mt-3 bg-[#0D0E12] border border-white/10 rounded-2xl p-5 space-y-3"
+            className="md:hidden mt-3 bg-[#0D0E12]/95 backdrop-blur-2xl border border-white/15 rounded-2xl p-5 space-y-1 shadow-2xl"
           >
-            {navLinks.map((l) => (
-              <Link
-                key={l.label}
-                to={l.path}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-sm text-[#8E929F] hover:text-white py-1.5"
-              >
-                {l.label}
-              </Link>
-            ))}
-            <div className="pt-2">
+            {navLinks.map((l) => {
+              const isActive = location.pathname === l.path;
+              return (
+                <Link
+                  key={l.label}
+                  to={l.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between text-sm py-2.5 border-b border-white/5 last:border-b-0 transition-colors ${
+                    isActive ? 'text-white font-semibold' : 'text-[#8E929F] hover:text-white'
+                  }`}
+                >
+                  <span>{l.label}</span>
+                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7]" />}
+                </Link>
+              );
+            })}
+            <div className="pt-3">
               <Link
                 to="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="btn-editorial w-full py-2.5 bg-[#A855F7] text-white text-xs font-semibold flex items-center justify-center gap-2"
+                className="btn-editorial w-full py-3 bg-[#A855F7] text-white text-xs font-semibold flex items-center justify-center gap-2"
               >
                 Start Your Project <ArrowUpRight size={13} />
               </Link>
